@@ -175,6 +175,9 @@ options(
     saveEdgeSpecies = True,
     keepIrreversible = True,
     verboseComments = False,
+    generateRMSYAML = True,
+    generateCanteraYAML1 = True,
+    generateCanteraYAML2 = True,
 )
     
 
