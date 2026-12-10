@@ -1698,7 +1698,12 @@ class CoreEdgeReactionModel:
 
         logging.info("Adding seed mechanism {0} to model core...".format(seed_mechanism))
 
-        seed_mechanism = database.kinetics.libraries[seed_mechanism]
+        if seed_mechanism in database.kinetics.libraries:
+            seed_mechanism = database.kinetics.libraries[seed_mechanism]
+        elif seed_mechanism in database.kinetics.external_library_labels:
+            seed_mechanism = database.kinetics.libraries[database.kinetics.external_library_labels[seed_mechanism]]
+        else:
+            raise ValueError(f'Seed mechanism {seed_mechanism} not found.')
 
         rxns = seed_mechanism.get_library_reactions()
 
