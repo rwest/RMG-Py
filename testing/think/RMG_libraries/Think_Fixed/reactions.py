@@ -4593,78 +4593,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.710e+04, 's^-1'),
-        n = 2.24,
-        Ea = (57900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (7.500e+19, 's^-1'),
-        n = -3.79,
-        Ea = (13100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (1.030e+34, 's^-1'),
-        n = -8.02,
-        Ea = (17220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (2.960e+32, 's^-1'),
-        n = -6.92,
-        Ea = (24420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (2.120e+34, 's^-1'),
-        n = -7.75,
-        Ea = (17700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (3.760e+38, 's^-1'),
-        n = -8.36,
-        Ea = (28690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (5.840e+33, 's^-1'),
-        n = -7.2,
-        Ea = (18180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.530e+61, 's^-1'),
-        n = -14.6,
-        Ea = (43220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (5.820e+31, 's^-1'),
-        n = -6.2,
-        Ea = (18470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.390e+151, 's^-1'),
-        n = -40.33,
-        Ea = (99390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (2.800e+12, 's^-1'),
-        n = 0.0,
-        Ea = (13150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (2.220e+37, 's^-1'),
-        n = -7.65,
-        Ea = (21720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.710e+04, 's^-1'),
+            n = 2.24,
+            Ea = (57900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (7.500e+19, 's^-1'),
+            n = -3.79,
+            Ea = (13100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.030e+34, 's^-1'),
+            n = -8.02,
+            Ea = (17220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (2.960e+32, 's^-1'),
+            n = -6.92,
+            Ea = (24420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.120e+34, 's^-1'),
+            n = -7.75,
+            Ea = (17700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (3.760e+38, 's^-1'),
+            n = -8.36,
+            Ea = (28690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.840e+33, 's^-1'),
+            n = -7.2,
+            Ea = (18180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.530e+61, 's^-1'),
+            n = -14.6,
+            Ea = (43220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.820e+31, 's^-1'),
+            n = -6.2,
+            Ea = (18470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.390e+151, 's^-1'),
+            n = -40.33,
+            Ea = (99390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.800e+12, 's^-1'),
+            n = 0.0,
+            Ea = (13150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (2.220e+37, 's^-1'),
+            n = -7.65,
+            Ea = (21720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -4685,73 +4709,87 @@ entry(
         n = -4.69,
         Ea = (41610.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (0.000e+00, 's^-1'),
-        n = 0.0,
-        Ea = (0.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.150e+48, 's^-1'),
-        n = -11.6,
-        Ea = (54470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (9.020e+17, 's^-1'),
-        n = -3.22,
-        Ea = (38140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (4.350e+47, 's^-1'),
-        n = -11.06,
-        Ea = (55840.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (1.230e+17, 's^-1'),
-        n = -2.75,
-        Ea = (38550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (7.950e+43, 's^-1'),
-        n = -9.64,
-        Ea = (56040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (9.890e+13, 's^-1'),
-        n = -1.61,
-        Ea = (38180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (5.140e+23, 's^-1'),
-        n = -3.52,
-        Ea = (46870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (9.510e+00, 's^-1'),
-        n = -7.24,
-        Ea = (1184.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.700e+28, 's^-1'),
-        n = -4.59,
-        Ea = (51600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (3.950e+05, 's^-1'),
-        n = 1.31,
-        Ea = (36590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        ),  # at P = 0.000987 atm
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.150e+48, 's^-1'),
+            n = -11.6,
+            Ea = (54470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (9.020e+17, 's^-1'),
+            n = -3.22,
+            Ea = (38140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.350e+47, 's^-1'),
+            n = -11.06,
+            Ea = (55840.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (1.230e+17, 's^-1'),
+            n = -2.75,
+            Ea = (38550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.950e+43, 's^-1'),
+            n = -9.64,
+            Ea = (56040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (9.890e+13, 's^-1'),
+            n = -1.61,
+            Ea = (38180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.140e+23, 's^-1'),
+            n = -3.52,
+            Ea = (46870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (9.510e+00, 's^-1'),
+            n = -7.24,
+            Ea = (1184.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.700e+28, 's^-1'),
+            n = -4.59,
+            Ea = (51600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (3.950e+05, 's^-1'),
+            n = 1.31,
+            Ea = (36590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -4765,78 +4803,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.970e+93, 's^-1'),
-        n = -26.12,
-        Ea = (65310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (2.220e+41, 's^-1'),
-        n = -17.8,
-        Ea = (18980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (5.290e+40, 's^-1'),
-        n = -9.39,
-        Ea = (48060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (9.490e+16, 's^-1'),
-        n = -4.28,
-        Ea = (32480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (6.890e+49, 's^-1'),
-        n = -11.74,
-        Ea = (56000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (4.200e+25, 's^-1'),
-        n = -4.98,
-        Ea = (42860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (2.140e+45, 's^-1'),
-        n = -10.06,
-        Ea = (58310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (2.690e+21, 's^-1'),
-        n = -3.63,
-        Ea = (43090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (4.100e+30, 's^-1'),
-        n = -5.55,
-        Ea = (54520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (5.670e+17, 's^-1'),
-        n = -2.74,
-        Ea = (42430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (7.470e+30, 's^-1'),
-        n = -5.45,
-        Ea = (60120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (3.880e+03, 's^-1'),
-        n = 1.87,
-        Ea = (40080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.970e+93, 's^-1'),
+            n = -26.12,
+            Ea = (65310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (2.220e+41, 's^-1'),
+            n = -17.8,
+            Ea = (18980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.290e+40, 's^-1'),
+            n = -9.39,
+            Ea = (48060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (9.490e+16, 's^-1'),
+            n = -4.28,
+            Ea = (32480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.890e+49, 's^-1'),
+            n = -11.74,
+            Ea = (56000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (4.200e+25, 's^-1'),
+            n = -4.98,
+            Ea = (42860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.140e+45, 's^-1'),
+            n = -10.06,
+            Ea = (58310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (2.690e+21, 's^-1'),
+            n = -3.63,
+            Ea = (43090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.100e+30, 's^-1'),
+            n = -5.55,
+            Ea = (54520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (5.670e+17, 's^-1'),
+            n = -2.74,
+            Ea = (42430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.470e+30, 's^-1'),
+            n = -5.45,
+            Ea = (60120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (3.880e+03, 's^-1'),
+            n = 1.87,
+            Ea = (40080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -5399,138 +5461,182 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.900e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (67.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.001 atm (term 1)
-        Arrhenius(
-            A = (7.250e+14, 'cm^3/(mol*s)'),
-        n = -0.23,
-        Ea = (2220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.001 atm (term 2)
-        Arrhenius(
-            A = (3.900e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (67.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.003 atm (term 1)
-        Arrhenius(
-            A = (7.250e+14, 'cm^3/(mol*s)'),
-        n = -0.23,
-        Ea = (2220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.003 atm (term 2)
-        Arrhenius(
-            A = (3.900e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (67.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (7.250e+14, 'cm^3/(mol*s)'),
-        n = -0.23,
-        Ea = (2220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.900e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (67.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 1)
-        Arrhenius(
-            A = (7.250e+14, 'cm^3/(mol*s)'),
-        n = -0.23,
-        Ea = (2220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 2)
-        Arrhenius(
-            A = (3.970e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (81.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (7.250e+14, 'cm^3/(mol*s)'),
-        n = -0.23,
-        Ea = (2241.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.510e+14, 'cm^3/(mol*s)'),
-        n = -0.2,
-        Ea = (199.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 1)
-        Arrhenius(
-            A = (5.570e+14, 'cm^3/(mol*s)'),
-        n = -0.21,
-        Ea = (2260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 2)
-        Arrhenius(
-            A = (1.620e+59, 'cm^3/(mol*s)'),
-        n = -16.67,
-        Ea = (7216.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (5.180e+14, 'cm^3/(mol*s)'),
-        n = -0.13,
-        Ea = (731.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.580e+18, 'cm^3/(mol*s)'),
-        n = -1.26,
-        Ea = (3057.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 1)
-        Arrhenius(
-            A = (3.700e+11, 'cm^3/(mol*s)'),
-        n = 0.7,
-        Ea = (-233.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 2)
-        Arrhenius(
-            A = (8.500e+22, 'cm^3/(mol*s)'),
-        n = -2.56,
-        Ea = (6492.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.590e+12, 'cm^3/(mol*s)'),
-        n = 0.5,
-        Ea = (666.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.520e+23, 'cm^3/(mol*s)'),
-        n = -2.71,
-        Ea = (8376.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 1)
-        Arrhenius(
-            A = (6.530e+11, 'cm^3/(mol*s)'),
-        n = 0.64,
-        Ea = (914.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 2)
-        Arrhenius(
-            A = (2.050e+23, 'cm^3/(mol*s)'),
-        n = -2.46,
-        Ea = (9901.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.540e+12, 'cm^3/(mol*s)'),
-        n = 0.34,
-        Ea = (1388.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (67.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.001 atm (term 1)
+            Arrhenius(
+                A = (7.250e+14, 'cm^3/(mol*s)'),
+            n = -0.23,
+            Ea = (2220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.001 atm (term 2)
+            ],
+        ),  # at P = 0.001 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (67.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.003 atm (term 1)
+            Arrhenius(
+                A = (7.250e+14, 'cm^3/(mol*s)'),
+            n = -0.23,
+            Ea = (2220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.003 atm (term 2)
+            ],
+        ),  # at P = 0.003 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (67.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (7.250e+14, 'cm^3/(mol*s)'),
+            n = -0.23,
+            Ea = (2220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (67.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 1)
+            Arrhenius(
+                A = (7.250e+14, 'cm^3/(mol*s)'),
+            n = -0.23,
+            Ea = (2220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 2)
+            ],
+        ),  # at P = 0.03 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.970e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (81.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (7.250e+14, 'cm^3/(mol*s)'),
+            n = -0.23,
+            Ea = (2241.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.510e+14, 'cm^3/(mol*s)'),
+            n = -0.2,
+            Ea = (199.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 1)
+            Arrhenius(
+                A = (5.570e+14, 'cm^3/(mol*s)'),
+            n = -0.21,
+            Ea = (2260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 2)
+            ],
+        ),  # at P = 0.3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.620e+59, 'cm^3/(mol*s)'),
+            n = -16.67,
+            Ea = (7216.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (5.180e+14, 'cm^3/(mol*s)'),
+            n = -0.13,
+            Ea = (731.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.580e+18, 'cm^3/(mol*s)'),
+            n = -1.26,
+            Ea = (3057.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 1)
+            Arrhenius(
+                A = (3.700e+11, 'cm^3/(mol*s)'),
+            n = 0.7,
+            Ea = (-233.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 2)
+            ],
+        ),  # at P = 3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.500e+22, 'cm^3/(mol*s)'),
+            n = -2.56,
+            Ea = (6492.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.590e+12, 'cm^3/(mol*s)'),
+            n = 0.5,
+            Ea = (666.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.520e+23, 'cm^3/(mol*s)'),
+            n = -2.71,
+            Ea = (8376.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 1)
+            Arrhenius(
+                A = (6.530e+11, 'cm^3/(mol*s)'),
+            n = 0.64,
+            Ea = (914.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 2)
+            ],
+        ),  # at P = 30 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.050e+23, 'cm^3/(mol*s)'),
+            n = -2.46,
+            Ea = (9901.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.540e+12, 'cm^3/(mol*s)'),
+            n = 0.34,
+            Ea = (1388.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -6991,102 +7097,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.500e+06, 'cm^3/(mol*s)'),
-        n = 1.19,
-        Ea = (12880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.940e-04, 'cm^3/(mol*s)'),
-        n = 4.16,
-        Ea = (7736.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.160e+08, 'cm^3/(mol*s)'),
-        n = 0.77,
-        Ea = (13600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.140e-03, 'cm^3/(mol*s)'),
-        n = 3.81,
-        Ea = (8394.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.200e+07, 'cm^3/(mol*s)'),
-        n = 1.09,
-        Ea = (13050.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (5.440e-04, 'cm^3/(mol*s)'),
-        n = 4.09,
-        Ea = (8044.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.020e+07, 'cm^3/(mol*s)'),
-        n = 0.98,
-        Ea = (13310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.480e-04, 'cm^3/(mol*s)'),
-        n = 4.19,
-        Ea = (8203.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.980e+74, 'cm^3/(mol*s)'),
-        n = -16.33,
-        Ea = (109200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (6.570e+04, 'cm^3/(mol*s)'),
-        n = 1.85,
-        Ea = (12360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (7.500e+14, 'cm^3/(mol*s)'),
-        n = -1.17,
-        Ea = (18350.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.920e-01, 'cm^3/(mol*s)'),
-        n = 3.38,
-        Ea = (10590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (8.630e+18, 'cm^3/(mol*s)'),
-        n = -2.27,
-        Ea = (22230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.950e+00, 'cm^3/(mol*s)'),
-        n = 3.17,
-        Ea = (11740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (5.780e+18, 'cm^3/(mol*s)'),
-        n = -2.09,
-        Ea = (24350.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.100e-01, 'cm^3/(mol*s)'),
-        n = 3.52,
-        Ea = (11980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.500e+06, 'cm^3/(mol*s)'),
+            n = 1.19,
+            Ea = (12880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.940e-04, 'cm^3/(mol*s)'),
+            n = 4.16,
+            Ea = (7736.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.160e+08, 'cm^3/(mol*s)'),
+            n = 0.77,
+            Ea = (13600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.140e-03, 'cm^3/(mol*s)'),
+            n = 3.81,
+            Ea = (8394.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.200e+07, 'cm^3/(mol*s)'),
+            n = 1.09,
+            Ea = (13050.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (5.440e-04, 'cm^3/(mol*s)'),
+            n = 4.09,
+            Ea = (8044.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.020e+07, 'cm^3/(mol*s)'),
+            n = 0.98,
+            Ea = (13310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.480e-04, 'cm^3/(mol*s)'),
+            n = 4.19,
+            Ea = (8203.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.980e+74, 'cm^3/(mol*s)'),
+            n = -16.33,
+            Ea = (109200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (6.570e+04, 'cm^3/(mol*s)'),
+            n = 1.85,
+            Ea = (12360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.500e+14, 'cm^3/(mol*s)'),
+            n = -1.17,
+            Ea = (18350.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.920e-01, 'cm^3/(mol*s)'),
+            n = 3.38,
+            Ea = (10590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.630e+18, 'cm^3/(mol*s)'),
+            n = -2.27,
+            Ea = (22230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.950e+00, 'cm^3/(mol*s)'),
+            n = 3.17,
+            Ea = (11740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.780e+18, 'cm^3/(mol*s)'),
+            n = -2.09,
+            Ea = (24350.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.100e-01, 'cm^3/(mol*s)'),
+            n = 3.52,
+            Ea = (11980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -7411,66 +7549,86 @@ entry(
         Ea = (11099.0, 'cal/mol'),
         T0 = (1, 'K'),
         ),  # at P = 0.01 atm
-        Arrhenius(
-            A = (6.020e+37, 'cm^3/(mol*s)'),
-        n = -9.76,
-        Ea = (1995.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 1)
-        Arrhenius(
-            A = (4.960e+37, 'cm^3/(mol*s)'),
-        n = -8.68,
-        Ea = (5355.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 2)
-        Arrhenius(
-            A = (6.020e+37, 'cm^3/(mol*s)'),
-        n = -9.65,
-        Ea = (2363.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.560e+35, 'cm^3/(mol*s)'),
-        n = -7.79,
-        Ea = (5017.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.020e+37, 'cm^3/(mol*s)'),
-        n = -8.14,
-        Ea = (8043.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (7.290e+31, 'cm^3/(mol*s)'),
-        n = -6.91,
-        Ea = (2855.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (6.020e+37, 'cm^3/(mol*s)'),
-        n = -7.77,
-        Ea = (10736.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.020e+26, 'cm^3/(mol*s)'),
-        n = -4.87,
-        Ea = (2297.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.020e+37, 'cm^3/(mol*s)'),
-        n = -7.44,
-        Ea = (14269.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.790e+19, 'cm^3/(mol*s)'),
-        n = -2.41,
-        Ea = (1011.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+37, 'cm^3/(mol*s)'),
+            n = -9.76,
+            Ea = (1995.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 1)
+            Arrhenius(
+                A = (4.960e+37, 'cm^3/(mol*s)'),
+            n = -8.68,
+            Ea = (5355.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 2)
+            ],
+        ),  # at P = 0.025 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+37, 'cm^3/(mol*s)'),
+            n = -9.65,
+            Ea = (2363.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.560e+35, 'cm^3/(mol*s)'),
+            n = -7.79,
+            Ea = (5017.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+37, 'cm^3/(mol*s)'),
+            n = -8.14,
+            Ea = (8043.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (7.290e+31, 'cm^3/(mol*s)'),
+            n = -6.91,
+            Ea = (2855.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+37, 'cm^3/(mol*s)'),
+            n = -7.77,
+            Ea = (10736.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.020e+26, 'cm^3/(mol*s)'),
+            n = -4.87,
+            Ea = (2297.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+37, 'cm^3/(mol*s)'),
+            n = -7.44,
+            Ea = (14269.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.790e+19, 'cm^3/(mol*s)'),
+            n = -2.41,
+            Ea = (1011.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -8007,66 +8165,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.013, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.300e+53, 'cm^3/(mol*s)'),
-        n = -11.88,
-        Ea = (35927.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 1)
-        Arrhenius(
-            A = (2.250e+10, 'cm^3/(mol*s)'),
-        n = -0.15,
-        Ea = (-791.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 2)
-        Arrhenius(
-            A = (4.960e+12, 'cm^3/(mol*s)'),
-        n = -0.79,
-        Ea = (877.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.800e+61, 'cm^3/(mol*s)'),
-        n = -14.17,
-        Ea = (43492.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (3.590e+13, 'cm^3/(mol*s)'),
-        n = -0.88,
-        Ea = (3074.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (6.020e+03, 'cm^3/(mol*s)'),
-        n = -10.0,
-        Ea = (199.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (4.380e+20, 'cm^3/(mol*s)'),
-        n = -2.85,
-        Ea = (8516.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (6.020e+03, 'cm^3/(mol*s)'),
-        n = -10.0,
-        Ea = (199.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.900e+30, 'cm^3/(mol*s)'),
-        n = -5.51,
-        Ea = (16616.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.020e+03, 'cm^3/(mol*s)'),
-        n = -10.0,
-        Ea = (199.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.300e+53, 'cm^3/(mol*s)'),
+            n = -11.88,
+            Ea = (35927.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 1)
+            Arrhenius(
+                A = (2.250e+10, 'cm^3/(mol*s)'),
+            n = -0.15,
+            Ea = (-791.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 2)
+            ],
+        ),  # at P = 0.013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.960e+12, 'cm^3/(mol*s)'),
+            n = -0.79,
+            Ea = (877.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.800e+61, 'cm^3/(mol*s)'),
+            n = -14.17,
+            Ea = (43492.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.590e+13, 'cm^3/(mol*s)'),
+            n = -0.88,
+            Ea = (3074.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (6.020e+03, 'cm^3/(mol*s)'),
+            n = -10.0,
+            Ea = (199.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.380e+20, 'cm^3/(mol*s)'),
+            n = -2.85,
+            Ea = (8516.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (6.020e+03, 'cm^3/(mol*s)'),
+            n = -10.0,
+            Ea = (199.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.900e+30, 'cm^3/(mol*s)'),
+            n = -5.51,
+            Ea = (16616.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.020e+03, 'cm^3/(mol*s)'),
+            n = -10.0,
+            Ea = (199.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -9315,78 +9493,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.290e+53, 's^-1'),
-        n = -13.16,
-        Ea = (53130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (3.110e+35, 's^-1'),
-        n = -8.14,
-        Ea = (42500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (3.440e+53, 's^-1'),
-        n = -12.82,
-        Ea = (54820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.210e+36, 's^-1'),
-        n = -8.06,
-        Ea = (44050.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (1.180e+53, 's^-1'),
-        n = -12.37,
-        Ea = (56880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (2.690e+32, 's^-1'),
-        n = -6.63,
-        Ea = (44760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (6.350e+49, 's^-1'),
-        n = -11.06,
-        Ea = (58330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (2.180e+29, 's^-1'),
-        n = -5.57,
-        Ea = (45310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (1.250e+47, 's^-1'),
-        n = -9.92,
-        Ea = (61260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (5.080e+21, 's^-1'),
-        n = -3.11,
-        Ea = (44540.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.080e+46, 's^-1'),
-        n = -9.23,
-        Ea = (67030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (8.620e+10, 's^-1'),
-        n = 0.34,
-        Ea = (42910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.290e+53, 's^-1'),
+            n = -13.16,
+            Ea = (53130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (3.110e+35, 's^-1'),
+            n = -8.14,
+            Ea = (42500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.440e+53, 's^-1'),
+            n = -12.82,
+            Ea = (54820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.210e+36, 's^-1'),
+            n = -8.06,
+            Ea = (44050.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.180e+53, 's^-1'),
+            n = -12.37,
+            Ea = (56880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (2.690e+32, 's^-1'),
+            n = -6.63,
+            Ea = (44760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.350e+49, 's^-1'),
+            n = -11.06,
+            Ea = (58330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (2.180e+29, 's^-1'),
+            n = -5.57,
+            Ea = (45310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.250e+47, 's^-1'),
+            n = -9.92,
+            Ea = (61260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (5.080e+21, 's^-1'),
+            n = -3.11,
+            Ea = (44540.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.080e+46, 's^-1'),
+            n = -9.23,
+            Ea = (67030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (8.620e+10, 's^-1'),
+            n = 0.34,
+            Ea = (42910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -9400,78 +9602,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.590e+89, 's^-1'),
-        n = -25.32,
-        Ea = (48450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (9.330e+36, 's^-1'),
-        n = -8.67,
-        Ea = (28850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.090e+76, 's^-1'),
-        n = -20.65,
-        Ea = (45250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (3.100e+34, 's^-1'),
-        n = -7.58,
-        Ea = (28900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (4.020e+58, 's^-1'),
-        n = -14.65,
-        Ea = (40580.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (1.450e+30, 's^-1'),
-        n = -5.98,
-        Ea = (28290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (3.880e+50, 's^-1'),
-        n = -11.77,
-        Ea = (39680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (2.290e+25, 's^-1'),
-        n = -4.29,
-        Ea = (27450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (4.160e+39, 's^-1'),
-        n = -8.09,
-        Ea = (37310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (7.830e+23, 's^-1'),
-        n = -3.76,
-        Ea = (27220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (2.450e+30, 's^-1'),
-        n = -5.13,
-        Ea = (35070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (5.820e+16, 's^-1'),
-        n = -1.34,
-        Ea = (25670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.590e+89, 's^-1'),
+            n = -25.32,
+            Ea = (48450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (9.330e+36, 's^-1'),
+            n = -8.67,
+            Ea = (28850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.090e+76, 's^-1'),
+            n = -20.65,
+            Ea = (45250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (3.100e+34, 's^-1'),
+            n = -7.58,
+            Ea = (28900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.020e+58, 's^-1'),
+            n = -14.65,
+            Ea = (40580.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (1.450e+30, 's^-1'),
+            n = -5.98,
+            Ea = (28290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.880e+50, 's^-1'),
+            n = -11.77,
+            Ea = (39680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (2.290e+25, 's^-1'),
+            n = -4.29,
+            Ea = (27450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.160e+39, 's^-1'),
+            n = -8.09,
+            Ea = (37310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (7.830e+23, 's^-1'),
+            n = -3.76,
+            Ea = (27220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.450e+30, 's^-1'),
+            n = -5.13,
+            Ea = (35070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (5.820e+16, 's^-1'),
+            n = -1.34,
+            Ea = (25670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -9598,66 +9824,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.00132, 0.0395, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.670e+48, 'cm^3/(mol*s)'),
-        n = -12.541,
-        Ea = (18206.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 1)
-        Arrhenius(
-            A = (1.120e+43, 'cm^3/(mol*s)'),
-        n = -11.304,
-        Ea = (13080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 2)
-        Arrhenius(
-            A = (1.060e+49, 'cm^3/(mol*s)'),
-        n = -12.035,
-        Ea = (20001.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 1)
-        Arrhenius(
-            A = (7.290e+39, 'cm^3/(mol*s)'),
-        n = -9.88,
-        Ea = (13164.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 2)
-        Arrhenius(
-            A = (7.670e+47, 'cm^3/(mol*s)'),
-        n = -11.169,
-        Ea = (22366.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.600e+33, 'cm^3/(mol*s)'),
-        n = -7.462,
-        Ea = (12416.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.810e+45, 'cm^3/(mol*s)'),
-        n = -10.03,
-        Ea = (23769.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.850e+27, 'cm^3/(mol*s)'),
-        n = -5.385,
-        Ea = (11455.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.040e+40, 'cm^3/(mol*s)'),
-        n = -8.254,
-        Ea = (24214.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.660e+21, 'cm^3/(mol*s)'),
-        n = -3.175,
-        Ea = (10241.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.670e+48, 'cm^3/(mol*s)'),
+            n = -12.541,
+            Ea = (18206.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 1)
+            Arrhenius(
+                A = (1.120e+43, 'cm^3/(mol*s)'),
+            n = -11.304,
+            Ea = (13080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 2)
+            ],
+        ),  # at P = 0.00132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.060e+49, 'cm^3/(mol*s)'),
+            n = -12.035,
+            Ea = (20001.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 1)
+            Arrhenius(
+                A = (7.290e+39, 'cm^3/(mol*s)'),
+            n = -9.88,
+            Ea = (13164.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 2)
+            ],
+        ),  # at P = 0.0395 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.670e+47, 'cm^3/(mol*s)'),
+            n = -11.169,
+            Ea = (22366.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.600e+33, 'cm^3/(mol*s)'),
+            n = -7.462,
+            Ea = (12416.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.810e+45, 'cm^3/(mol*s)'),
+            n = -10.03,
+            Ea = (23769.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.850e+27, 'cm^3/(mol*s)'),
+            n = -5.385,
+            Ea = (11455.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.040e+40, 'cm^3/(mol*s)'),
+            n = -8.254,
+            Ea = (24214.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.660e+21, 'cm^3/(mol*s)'),
+            n = -3.175,
+            Ea = (10241.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -9671,66 +9917,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.820e+57, 'cm^3/(mol*s)'),
-        n = -14.34,
-        Ea = (17091.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.150e+45, 'cm^3/(mol*s)'),
-        n = -11.13,
-        Ea = (6145.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.840e+59, 'cm^3/(mol*s)'),
-        n = -14.36,
-        Ea = (18427.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.830e+45, 'cm^3/(mol*s)'),
-        n = -10.68,
-        Ea = (6639.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.130e+58, 'cm^3/(mol*s)'),
-        n = -13.55,
-        Ea = (20355.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.300e+40, 'cm^3/(mol*s)'),
-        n = -8.77,
-        Ea = (5864.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (8.480e+52, 'cm^3/(mol*s)'),
-        n = -11.63,
-        Ea = (20677.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.270e+32, 'cm^3/(mol*s)'),
-        n = -6.14,
-        Ea = (4318.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.080e+47, 'cm^3/(mol*s)'),
-        n = -9.85,
-        Ea = (22055.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.280e+24, 'cm^3/(mol*s)'),
-        n = -3.49,
-        Ea = (2530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.820e+57, 'cm^3/(mol*s)'),
+            n = -14.34,
+            Ea = (17091.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.150e+45, 'cm^3/(mol*s)'),
+            n = -11.13,
+            Ea = (6145.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.840e+59, 'cm^3/(mol*s)'),
+            n = -14.36,
+            Ea = (18427.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.830e+45, 'cm^3/(mol*s)'),
+            n = -10.68,
+            Ea = (6639.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.130e+58, 'cm^3/(mol*s)'),
+            n = -13.55,
+            Ea = (20355.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.300e+40, 'cm^3/(mol*s)'),
+            n = -8.77,
+            Ea = (5864.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.480e+52, 'cm^3/(mol*s)'),
+            n = -11.63,
+            Ea = (20677.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.270e+32, 'cm^3/(mol*s)'),
+            n = -6.14,
+            Ea = (4318.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.080e+47, 'cm^3/(mol*s)'),
+            n = -9.85,
+            Ea = (22055.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.280e+24, 'cm^3/(mol*s)'),
+            n = -3.49,
+            Ea = (2530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -9744,66 +10010,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.450e+51, 'cm^3/(mol*s)'),
-        n = -13.12,
-        Ea = (14153.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (6.160e+40, 'cm^3/(mol*s)'),
-        n = -10.5,
-        Ea = (5428.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.380e+54, 'cm^3/(mol*s)'),
-        n = -13.55,
-        Ea = (16473.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.930e+41, 'cm^3/(mol*s)'),
-        n = -10.3,
-        Ea = (6189.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.350e+54, 'cm^3/(mol*s)'),
-        n = -12.97,
-        Ea = (18862.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.810e+37, 'cm^3/(mol*s)'),
-        n = -8.55,
-        Ea = (5521.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.730e+47, 'cm^3/(mol*s)'),
-        n = -10.78,
-        Ea = (14232.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.260e+37, 'cm^3/(mol*s)'),
-        n = -8.32,
-        Ea = (4770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.710e+50, 'cm^3/(mol*s)'),
-        n = -11.22,
-        Ea = (16720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.680e+35, 'cm^3/(mol*s)'),
-        n = -7.37,
-        Ea = (4689.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.450e+51, 'cm^3/(mol*s)'),
+            n = -13.12,
+            Ea = (14153.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (6.160e+40, 'cm^3/(mol*s)'),
+            n = -10.5,
+            Ea = (5428.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.380e+54, 'cm^3/(mol*s)'),
+            n = -13.55,
+            Ea = (16473.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.930e+41, 'cm^3/(mol*s)'),
+            n = -10.3,
+            Ea = (6189.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.350e+54, 'cm^3/(mol*s)'),
+            n = -12.97,
+            Ea = (18862.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.810e+37, 'cm^3/(mol*s)'),
+            n = -8.55,
+            Ea = (5521.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.730e+47, 'cm^3/(mol*s)'),
+            n = -10.78,
+            Ea = (14232.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.260e+37, 'cm^3/(mol*s)'),
+            n = -8.32,
+            Ea = (4770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.710e+50, 'cm^3/(mol*s)'),
+            n = -11.22,
+            Ea = (16720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.680e+35, 'cm^3/(mol*s)'),
+            n = -7.37,
+            Ea = (4689.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -9817,66 +10103,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.210e+19, 'cm^3/(mol*s)'),
-        n = -2.07,
-        Ea = (1145.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.080e+07, 'cm^3/(mol*s)'),
-        n = 1.62,
-        Ea = (-3175.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (2.270e+21, 'cm^3/(mol*s)'),
-        n = -2.44,
-        Ea = (2648.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.370e+05, 'cm^3/(mol*s)'),
-        n = 2.15,
-        Ea = (-3799.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.440e+35, 'cm^3/(mol*s)'),
-        n = -6.55,
-        Ea = (13894.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.900e+14, 'cm^3/(mol*s)'),
-        n = -0.42,
-        Ea = (1238.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.180e+28, 'cm^3/(mol*s)'),
-        n = -4.09,
-        Ea = (14013.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.450e+10, 'cm^3/(mol*s)'),
-        n = 0.67,
-        Ea = (751.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.510e+26, 'cm^3/(mol*s)'),
-        n = -3.58,
-        Ea = (18927.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.810e+02, 'cm^3/(mol*s)'),
-        n = 2.97,
-        Ea = (-746.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.210e+19, 'cm^3/(mol*s)'),
+            n = -2.07,
+            Ea = (1145.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.080e+07, 'cm^3/(mol*s)'),
+            n = 1.62,
+            Ea = (-3175.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.270e+21, 'cm^3/(mol*s)'),
+            n = -2.44,
+            Ea = (2648.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.370e+05, 'cm^3/(mol*s)'),
+            n = 2.15,
+            Ea = (-3799.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.440e+35, 'cm^3/(mol*s)'),
+            n = -6.55,
+            Ea = (13894.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.900e+14, 'cm^3/(mol*s)'),
+            n = -0.42,
+            Ea = (1238.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.180e+28, 'cm^3/(mol*s)'),
+            n = -4.09,
+            Ea = (14013.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.450e+10, 'cm^3/(mol*s)'),
+            n = 0.67,
+            Ea = (751.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.510e+26, 'cm^3/(mol*s)'),
+            n = -3.58,
+            Ea = (18927.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.810e+02, 'cm^3/(mol*s)'),
+            n = 2.97,
+            Ea = (-746.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -9890,66 +10196,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.770e+19, 'cm^3/(mol*s)'),
-        n = -1.95,
-        Ea = (6787.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.300e+12, 'cm^3/(mol*s)'),
-        n = 0.19,
-        Ea = (-110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.680e+19, 'cm^3/(mol*s)'),
-        n = -1.8,
-        Ea = (4310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.260e+11, 'cm^3/(mol*s)'),
-        n = 0.54,
-        Ea = (48.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.160e+24, 'cm^3/(mol*s)'),
-        n = -3.19,
-        Ea = (9759.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.920e+09, 'cm^3/(mol*s)'),
-        n = 1.02,
-        Ea = (600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.890e+24, 'cm^3/(mol*s)'),
-        n = -3.08,
-        Ea = (13894.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.470e+08, 'cm^3/(mol*s)'),
-        n = 1.33,
-        Ea = (1228.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (7.360e+29, 'cm^3/(mol*s)'),
-        n = -4.28,
-        Ea = (23849.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (8.110e+10, 'cm^3/(mol*s)'),
-        n = 0.55,
-        Ea = (5507.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.770e+19, 'cm^3/(mol*s)'),
+            n = -1.95,
+            Ea = (6787.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.300e+12, 'cm^3/(mol*s)'),
+            n = 0.19,
+            Ea = (-110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.680e+19, 'cm^3/(mol*s)'),
+            n = -1.8,
+            Ea = (4310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.260e+11, 'cm^3/(mol*s)'),
+            n = 0.54,
+            Ea = (48.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.160e+24, 'cm^3/(mol*s)'),
+            n = -3.19,
+            Ea = (9759.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.920e+09, 'cm^3/(mol*s)'),
+            n = 1.02,
+            Ea = (600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.890e+24, 'cm^3/(mol*s)'),
+            n = -3.08,
+            Ea = (13894.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.470e+08, 'cm^3/(mol*s)'),
+            n = 1.33,
+            Ea = (1228.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.360e+29, 'cm^3/(mol*s)'),
+            n = -4.28,
+            Ea = (23849.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (8.110e+10, 'cm^3/(mol*s)'),
+            n = 0.55,
+            Ea = (5507.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10360,102 +10686,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.550e+24, 'cm^3/(mol*s)'),
-        n = -5.45,
-        Ea = (9662.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.780e-09, 'cm^3/(mol*s)'),
-        n = 4.15,
-        Ea = (-4707.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.480e+56, 'cm^3/(mol*s)'),
-        n = -15.01,
-        Ea = (19160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.360e+22, 'cm^3/(mol*s)'),
-        n = -4.52,
-        Ea = (2839.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.250e+64, 'cm^3/(mol*s)'),
-        n = -16.97,
-        Ea = (21290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.000e+26, 'cm^3/(mol*s)'),
-        n = -5.43,
-        Ea = (2725.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.340e+61, 'cm^3/(mol*s)'),
-        n = -15.79,
-        Ea = (20150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (6.130e+28, 'cm^3/(mol*s)'),
-        n = -5.89,
-        Ea = (3154.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.340e+53, 'cm^3/(mol*s)'),
-        n = -13.11,
-        Ea = (17300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (2.140e+29, 'cm^3/(mol*s)'),
-        n = -5.8,
-        Ea = (3520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.160e+48, 'cm^3/(mol*s)'),
-        n = -11.21,
-        Ea = (16000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.480e+28, 'cm^3/(mol*s)'),
-        n = -5.37,
-        Ea = (3636.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.330e+43, 'cm^3/(mol*s)'),
-        n = -9.38,
-        Ea = (14810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (3.320e+27, 'cm^3/(mol*s)'),
-        n = -4.95,
-        Ea = (3610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (3.410e+39, 'cm^3/(mol*s)'),
-        n = -8.04,
-        Ea = (14360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.030e+27, 'cm^3/(mol*s)'),
-        n = -4.72,
-        Ea = (3680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.550e+24, 'cm^3/(mol*s)'),
+            n = -5.45,
+            Ea = (9662.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.780e-09, 'cm^3/(mol*s)'),
+            n = 4.15,
+            Ea = (-4707.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.480e+56, 'cm^3/(mol*s)'),
+            n = -15.01,
+            Ea = (19160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.360e+22, 'cm^3/(mol*s)'),
+            n = -4.52,
+            Ea = (2839.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.250e+64, 'cm^3/(mol*s)'),
+            n = -16.97,
+            Ea = (21290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.000e+26, 'cm^3/(mol*s)'),
+            n = -5.43,
+            Ea = (2725.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.340e+61, 'cm^3/(mol*s)'),
+            n = -15.79,
+            Ea = (20150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (6.130e+28, 'cm^3/(mol*s)'),
+            n = -5.89,
+            Ea = (3154.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.340e+53, 'cm^3/(mol*s)'),
+            n = -13.11,
+            Ea = (17300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (2.140e+29, 'cm^3/(mol*s)'),
+            n = -5.8,
+            Ea = (3520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.160e+48, 'cm^3/(mol*s)'),
+            n = -11.21,
+            Ea = (16000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.480e+28, 'cm^3/(mol*s)'),
+            n = -5.37,
+            Ea = (3636.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.330e+43, 'cm^3/(mol*s)'),
+            n = -9.38,
+            Ea = (14810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (3.320e+27, 'cm^3/(mol*s)'),
+            n = -4.95,
+            Ea = (3610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.410e+39, 'cm^3/(mol*s)'),
+            n = -8.04,
+            Ea = (14360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.030e+27, 'cm^3/(mol*s)'),
+            n = -4.72,
+            Ea = (3680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10470,102 +10828,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.370e+35, 'cm^3/(mol*s)'),
-        n = -7.76,
-        Ea = (12630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (6.270e+13, 'cm^3/(mol*s)'),
-        n = -1.16,
-        Ea = (406.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.730e+35, 'cm^3/(mol*s)'),
-        n = -7.72,
-        Ea = (12520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.240e+13, 'cm^3/(mol*s)'),
-        n = -1.16,
-        Ea = (401.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.470e+34, 'cm^3/(mol*s)'),
-        n = -7.55,
-        Ea = (12140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (6.120e+13, 'cm^3/(mol*s)'),
-        n = -1.16,
-        Ea = (397.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (7.250e+31, 'cm^3/(mol*s)'),
-        n = -6.7,
-        Ea = (10440.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (5.320e+13, 'cm^3/(mol*s)'),
-        n = -1.14,
-        Ea = (447.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.630e+35, 'cm^3/(mol*s)'),
-        n = -7.75,
-        Ea = (12830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.450e+14, 'cm^3/(mol*s)'),
-        n = -1.26,
-        Ea = (988.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (2.090e+35, 'cm^3/(mol*s)'),
-        n = -7.53,
-        Ea = (14050.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (5.020e+13, 'cm^3/(mol*s)'),
-        n = -1.11,
-        Ea = (1409.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.840e+18, 'cm^3/(mol*s)'),
-        n = -2.44,
-        Ea = (5408.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.400e+70, 'cm^3/(mol*s)'),
-        n = -20.11,
-        Ea = (15430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.210e+32, 'cm^3/(mol*s)'),
-        n = -6.32,
-        Ea = (16190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (9.210e+08, 'cm^3/(mol*s)'),
-        n = 0.25,
-        Ea = (855.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.370e+35, 'cm^3/(mol*s)'),
+            n = -7.76,
+            Ea = (12630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (6.270e+13, 'cm^3/(mol*s)'),
+            n = -1.16,
+            Ea = (406.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.730e+35, 'cm^3/(mol*s)'),
+            n = -7.72,
+            Ea = (12520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.240e+13, 'cm^3/(mol*s)'),
+            n = -1.16,
+            Ea = (401.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.470e+34, 'cm^3/(mol*s)'),
+            n = -7.55,
+            Ea = (12140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (6.120e+13, 'cm^3/(mol*s)'),
+            n = -1.16,
+            Ea = (397.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.250e+31, 'cm^3/(mol*s)'),
+            n = -6.7,
+            Ea = (10440.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (5.320e+13, 'cm^3/(mol*s)'),
+            n = -1.14,
+            Ea = (447.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.630e+35, 'cm^3/(mol*s)'),
+            n = -7.75,
+            Ea = (12830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.450e+14, 'cm^3/(mol*s)'),
+            n = -1.26,
+            Ea = (988.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.090e+35, 'cm^3/(mol*s)'),
+            n = -7.53,
+            Ea = (14050.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (5.020e+13, 'cm^3/(mol*s)'),
+            n = -1.11,
+            Ea = (1409.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.840e+18, 'cm^3/(mol*s)'),
+            n = -2.44,
+            Ea = (5408.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.400e+70, 'cm^3/(mol*s)'),
+            n = -20.11,
+            Ea = (15430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.210e+32, 'cm^3/(mol*s)'),
+            n = -6.32,
+            Ea = (16190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (9.210e+08, 'cm^3/(mol*s)'),
+            n = 0.25,
+            Ea = (855.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10579,102 +10969,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.190e+18, 'cm^3/(mol*s)'),
-        n = -2.66,
-        Ea = (3201.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.290e+09, 'cm^3/(mol*s)'),
-        n = 0.18,
-        Ea = (-1717.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.060e+14, 'cm^3/(mol*s)'),
-        n = -1.32,
-        Ea = (886.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (5.990e+11, 'cm^3/(mol*s)'),
-        n = -2.93,
-        Ea = (-9564.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.340e+14, 'cm^3/(mol*s)'),
-        n = -1.33,
-        Ea = (900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.910e+11, 'cm^3/(mol*s)'),
-        n = -2.93,
-        Ea = (-10120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (1.030e+11, 'cm^3/(mol*s)'),
-        n = -0.33,
-        Ea = (-748.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (5.770e+21, 'cm^3/(mol*s)'),
-        n = -3.54,
-        Ea = (4772.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.890e+12, 'cm^3/(mol*s)'),
-        n = -3.0,
-        Ea = (-8995.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (4.990e+15, 'cm^3/(mol*s)'),
-        n = -1.62,
-        Ea = (1849.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.930e+24, 'cm^3/(mol*s)'),
-        n = -5.63,
-        Ea = (2.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (9.330e+16, 'cm^3/(mol*s)'),
-        n = -1.96,
-        Ea = (3324.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.100e+18, 'cm^3/(mol*s)'),
-        n = -2.22,
-        Ea = (5178.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.020e+72, 'cm^3/(mol*s)'),
-        n = -20.69,
-        Ea = (15860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (5.790e+32, 'cm^3/(mol*s)'),
-        n = -6.45,
-        Ea = (16810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.100e+09, 'cm^3/(mol*s)'),
-        n = 0.31,
-        Ea = (1024.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.190e+18, 'cm^3/(mol*s)'),
+            n = -2.66,
+            Ea = (3201.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.290e+09, 'cm^3/(mol*s)'),
+            n = 0.18,
+            Ea = (-1717.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.060e+14, 'cm^3/(mol*s)'),
+            n = -1.32,
+            Ea = (886.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (5.990e+11, 'cm^3/(mol*s)'),
+            n = -2.93,
+            Ea = (-9564.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.340e+14, 'cm^3/(mol*s)'),
+            n = -1.33,
+            Ea = (900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.910e+11, 'cm^3/(mol*s)'),
+            n = -2.93,
+            Ea = (-10120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.030e+11, 'cm^3/(mol*s)'),
+            n = -0.33,
+            Ea = (-748.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (5.770e+21, 'cm^3/(mol*s)'),
+            n = -3.54,
+            Ea = (4772.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.890e+12, 'cm^3/(mol*s)'),
+            n = -3.0,
+            Ea = (-8995.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (4.990e+15, 'cm^3/(mol*s)'),
+            n = -1.62,
+            Ea = (1849.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.930e+24, 'cm^3/(mol*s)'),
+            n = -5.63,
+            Ea = (2.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (9.330e+16, 'cm^3/(mol*s)'),
+            n = -1.96,
+            Ea = (3324.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.100e+18, 'cm^3/(mol*s)'),
+            n = -2.22,
+            Ea = (5178.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.020e+72, 'cm^3/(mol*s)'),
+            n = -20.69,
+            Ea = (15860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.790e+32, 'cm^3/(mol*s)'),
+            n = -6.45,
+            Ea = (16810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.100e+09, 'cm^3/(mol*s)'),
+            n = 0.31,
+            Ea = (1024.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10688,102 +11110,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.770e+36, 'cm^3/(mol*s)'),
-        n = -7.6,
-        Ea = (12640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (5.040e+15, 'cm^3/(mol*s)'),
-        n = -1.28,
-        Ea = (515.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (2.700e+36, 'cm^3/(mol*s)'),
-        n = -7.6,
-        Ea = (12610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (5.100e+15, 'cm^3/(mol*s)'),
-        n = -1.28,
-        Ea = (513.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.170e+36, 'cm^3/(mol*s)'),
-        n = -7.57,
-        Ea = (12490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (5.340e+15, 'cm^3/(mol*s)'),
-        n = -1.29,
-        Ea = (521.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.030e+35, 'cm^3/(mol*s)'),
-        n = -7.32,
-        Ea = (11820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (6.750e+15, 'cm^3/(mol*s)'),
-        n = -1.31,
-        Ea = (646.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.590e+36, 'cm^3/(mol*s)'),
-        n = -7.47,
-        Ea = (12460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.050e+16, 'cm^3/(mol*s)'),
-        n = -1.36,
-        Ea = (1066.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (5.760e+35, 'cm^3/(mol*s)'),
-        n = -7.2,
-        Ea = (13430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.840e+15, 'cm^3/(mol*s)'),
-        n = -1.18,
-        Ea = (1429.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.540e+20, 'cm^3/(mol*s)'),
-        n = -2.57,
-        Ea = (5578.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.140e+69, 'cm^3/(mol*s)'),
-        n = -19.23,
-        Ea = (14760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (3.030e+33, 'cm^3/(mol*s)'),
-        n = -6.28,
-        Ea = (16000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.680e+10, 'cm^3/(mol*s)'),
-        n = 0.19,
-        Ea = (831.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.770e+36, 'cm^3/(mol*s)'),
+            n = -7.6,
+            Ea = (12640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (5.040e+15, 'cm^3/(mol*s)'),
+            n = -1.28,
+            Ea = (515.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.700e+36, 'cm^3/(mol*s)'),
+            n = -7.6,
+            Ea = (12610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (5.100e+15, 'cm^3/(mol*s)'),
+            n = -1.28,
+            Ea = (513.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.170e+36, 'cm^3/(mol*s)'),
+            n = -7.57,
+            Ea = (12490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (5.340e+15, 'cm^3/(mol*s)'),
+            n = -1.29,
+            Ea = (521.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.030e+35, 'cm^3/(mol*s)'),
+            n = -7.32,
+            Ea = (11820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (6.750e+15, 'cm^3/(mol*s)'),
+            n = -1.31,
+            Ea = (646.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.590e+36, 'cm^3/(mol*s)'),
+            n = -7.47,
+            Ea = (12460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.050e+16, 'cm^3/(mol*s)'),
+            n = -1.36,
+            Ea = (1066.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.760e+35, 'cm^3/(mol*s)'),
+            n = -7.2,
+            Ea = (13430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.840e+15, 'cm^3/(mol*s)'),
+            n = -1.18,
+            Ea = (1429.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.540e+20, 'cm^3/(mol*s)'),
+            n = -2.57,
+            Ea = (5578.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.140e+69, 'cm^3/(mol*s)'),
+            n = -19.23,
+            Ea = (14760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.030e+33, 'cm^3/(mol*s)'),
+            n = -6.28,
+            Ea = (16000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.680e+10, 'cm^3/(mol*s)'),
+            n = 0.19,
+            Ea = (831.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10797,102 +11251,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.470e+36, 'cm^3/(mol*s)'),
-        n = -7.6,
-        Ea = (12640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.180e+16, 'cm^3/(mol*s)'),
-        n = -1.28,
-        Ea = (515.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (6.290e+36, 'cm^3/(mol*s)'),
-        n = -7.6,
-        Ea = (12610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.190e+16, 'cm^3/(mol*s)'),
-        n = -1.28,
-        Ea = (513.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.050e+36, 'cm^3/(mol*s)'),
-        n = -7.57,
-        Ea = (12490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.250e+16, 'cm^3/(mol*s)'),
-        n = -1.29,
-        Ea = (521.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (7.070e+35, 'cm^3/(mol*s)'),
-        n = -7.32,
-        Ea = (11820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.580e+16, 'cm^3/(mol*s)'),
-        n = -1.31,
-        Ea = (646.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.720e+36, 'cm^3/(mol*s)'),
-        n = -7.47,
-        Ea = (12460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (2.440e+16, 'cm^3/(mol*s)'),
-        n = -1.36,
-        Ea = (1066.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.340e+36, 'cm^3/(mol*s)'),
-        n = -7.2,
-        Ea = (13430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (6.640e+15, 'cm^3/(mol*s)'),
-        n = -1.18,
-        Ea = (1429.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (8.260e+20, 'cm^3/(mol*s)'),
-        n = -2.57,
-        Ea = (5578.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (2.660e+69, 'cm^3/(mol*s)'),
-        n = -19.23,
-        Ea = (14760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (7.070e+33, 'cm^3/(mol*s)'),
-        n = -6.28,
-        Ea = (16000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.090e+11, 'cm^3/(mol*s)'),
-        n = 0.19,
-        Ea = (831.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.470e+36, 'cm^3/(mol*s)'),
+            n = -7.6,
+            Ea = (12640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.180e+16, 'cm^3/(mol*s)'),
+            n = -1.28,
+            Ea = (515.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.290e+36, 'cm^3/(mol*s)'),
+            n = -7.6,
+            Ea = (12610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.190e+16, 'cm^3/(mol*s)'),
+            n = -1.28,
+            Ea = (513.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.050e+36, 'cm^3/(mol*s)'),
+            n = -7.57,
+            Ea = (12490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.250e+16, 'cm^3/(mol*s)'),
+            n = -1.29,
+            Ea = (521.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.070e+35, 'cm^3/(mol*s)'),
+            n = -7.32,
+            Ea = (11820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.580e+16, 'cm^3/(mol*s)'),
+            n = -1.31,
+            Ea = (646.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.720e+36, 'cm^3/(mol*s)'),
+            n = -7.47,
+            Ea = (12460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (2.440e+16, 'cm^3/(mol*s)'),
+            n = -1.36,
+            Ea = (1066.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.340e+36, 'cm^3/(mol*s)'),
+            n = -7.2,
+            Ea = (13430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (6.640e+15, 'cm^3/(mol*s)'),
+            n = -1.18,
+            Ea = (1429.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.260e+20, 'cm^3/(mol*s)'),
+            n = -2.57,
+            Ea = (5578.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (2.660e+69, 'cm^3/(mol*s)'),
+            n = -19.23,
+            Ea = (14760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.070e+33, 'cm^3/(mol*s)'),
+            n = -6.28,
+            Ea = (16000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.090e+11, 'cm^3/(mol*s)'),
+            n = 0.19,
+            Ea = (831.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -10906,102 +11392,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.660e+02, 'cm^3/(mol*s)'),
-        n = 2.41,
-        Ea = (6061.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.820e-01, 'cm^3/(mol*s)'),
-        n = 3.12,
-        Ea = (1331.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (8.910e+02, 'cm^3/(mol*s)'),
-        n = 2.41,
-        Ea = (6078.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.070e-01, 'cm^3/(mol*s)'),
-        n = 3.11,
-        Ea = (1383.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (9.430e+02, 'cm^3/(mol*s)'),
-        n = 2.4,
-        Ea = (6112.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.710e-01, 'cm^3/(mol*s)'),
-        n = 3.08,
-        Ea = (1496.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (1.060e+03, 'cm^3/(mol*s)'),
-        n = 2.39,
-        Ea = (6180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (5.260e-01, 'cm^3/(mol*s)'),
-        n = 3.01,
-        Ea = (1777.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.090e+03, 'cm^3/(mol*s)'),
-        n = 2.38,
-        Ea = (6179.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.370e+00, 'cm^3/(mol*s)'),
-        n = 2.9,
-        Ea = (2225.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.390e+03, 'cm^3/(mol*s)'),
-        n = 2.36,
-        Ea = (6074.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.190e-01, 'cm^3/(mol*s)'),
-        n = 2.93,
-        Ea = (2052.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.490e+06, 'cm^3/(mol*s)'),
-        n = 1.42,
-        Ea = (8480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.190e-04, 'cm^3/(mol*s)'),
-        n = 4.21,
-        Ea = (2043.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.660e+10, 'cm^3/(mol*s)'),
-        n = 0.36,
-        Ea = (12010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.300e-03, 'cm^3/(mol*s)'),
-        n = 3.97,
-        Ea = (3414.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.660e+02, 'cm^3/(mol*s)'),
+            n = 2.41,
+            Ea = (6061.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.820e-01, 'cm^3/(mol*s)'),
+            n = 3.12,
+            Ea = (1331.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.910e+02, 'cm^3/(mol*s)'),
+            n = 2.41,
+            Ea = (6078.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.070e-01, 'cm^3/(mol*s)'),
+            n = 3.11,
+            Ea = (1383.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.430e+02, 'cm^3/(mol*s)'),
+            n = 2.4,
+            Ea = (6112.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.710e-01, 'cm^3/(mol*s)'),
+            n = 3.08,
+            Ea = (1496.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.060e+03, 'cm^3/(mol*s)'),
+            n = 2.39,
+            Ea = (6180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (5.260e-01, 'cm^3/(mol*s)'),
+            n = 3.01,
+            Ea = (1777.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.090e+03, 'cm^3/(mol*s)'),
+            n = 2.38,
+            Ea = (6179.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.370e+00, 'cm^3/(mol*s)'),
+            n = 2.9,
+            Ea = (2225.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.390e+03, 'cm^3/(mol*s)'),
+            n = 2.36,
+            Ea = (6074.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.190e-01, 'cm^3/(mol*s)'),
+            n = 2.93,
+            Ea = (2052.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.490e+06, 'cm^3/(mol*s)'),
+            n = 1.42,
+            Ea = (8480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.190e-04, 'cm^3/(mol*s)'),
+            n = 4.21,
+            Ea = (2043.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.660e+10, 'cm^3/(mol*s)'),
+            n = 0.36,
+            Ea = (12010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.300e-03, 'cm^3/(mol*s)'),
+            n = 3.97,
+            Ea = (3414.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11015,102 +11533,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.790e+14, 'cm^3/(mol*s)'),
-        n = -1.03,
-        Ea = (912.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.800e-04, 'cm^3/(mol*s)'),
-        n = 4.04,
-        Ea = (-7019.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (5.030e+14, 'cm^3/(mol*s)'),
-        n = -1.04,
-        Ea = (922.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.450e-04, 'cm^3/(mol*s)'),
-        n = 4.01,
-        Ea = (-6978.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.430e+14, 'cm^3/(mol*s)'),
-        n = -1.07,
-        Ea = (983.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (9.730e-04, 'cm^3/(mol*s)'),
-        n = 3.89,
-        Ea = (-6768.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.730e+15, 'cm^3/(mol*s)'),
-        n = -1.29,
-        Ea = (1441.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.980e-01, 'cm^3/(mol*s)'),
-        n = 3.15,
-        Ea = (-5496.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.440e+18, 'cm^3/(mol*s)'),
-        n = -2.13,
-        Ea = (3234.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.340e+05, 'cm^3/(mol*s)'),
-        n = 1.67,
-        Ea = (-2931.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.300e+15, 'cm^3/(mol*s)'),
-        n = -1.09,
-        Ea = (2393.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.500e+15, 'cm^3/(mol*s)'),
-        n = -3.08,
-        Ea = (-4836.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.570e+33, 'cm^3/(mol*s)'),
-        n = -6.5,
-        Ea = (14910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (3.840e+10, 'cm^3/(mol*s)'),
-        n = 0.22,
-        Ea = (941.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (3.280e+31, 'cm^3/(mol*s)'),
-        n = -5.76,
-        Ea = (16250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.750e+08, 'cm^3/(mol*s)'),
-        n = 0.83,
-        Ea = (858.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.790e+14, 'cm^3/(mol*s)'),
+            n = -1.03,
+            Ea = (912.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.800e-04, 'cm^3/(mol*s)'),
+            n = 4.04,
+            Ea = (-7019.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.030e+14, 'cm^3/(mol*s)'),
+            n = -1.04,
+            Ea = (922.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.450e-04, 'cm^3/(mol*s)'),
+            n = 4.01,
+            Ea = (-6978.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.430e+14, 'cm^3/(mol*s)'),
+            n = -1.07,
+            Ea = (983.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (9.730e-04, 'cm^3/(mol*s)'),
+            n = 3.89,
+            Ea = (-6768.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.730e+15, 'cm^3/(mol*s)'),
+            n = -1.29,
+            Ea = (1441.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.980e-01, 'cm^3/(mol*s)'),
+            n = 3.15,
+            Ea = (-5496.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.440e+18, 'cm^3/(mol*s)'),
+            n = -2.13,
+            Ea = (3234.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.340e+05, 'cm^3/(mol*s)'),
+            n = 1.67,
+            Ea = (-2931.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.300e+15, 'cm^3/(mol*s)'),
+            n = -1.09,
+            Ea = (2393.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.500e+15, 'cm^3/(mol*s)'),
+            n = -3.08,
+            Ea = (-4836.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.570e+33, 'cm^3/(mol*s)'),
+            n = -6.5,
+            Ea = (14910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (3.840e+10, 'cm^3/(mol*s)'),
+            n = 0.22,
+            Ea = (941.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.280e+31, 'cm^3/(mol*s)'),
+            n = -5.76,
+            Ea = (16250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.750e+08, 'cm^3/(mol*s)'),
+            n = 0.83,
+            Ea = (858.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11124,102 +11674,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.080e+07, 'cm^3/(mol*s)'),
-        n = 1.28,
-        Ea = (3322.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.760e+01, 'cm^3/(mol*s)'),
-        n = 2.75,
-        Ea = (-796.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (7.750e+06, 'cm^3/(mol*s)'),
-        n = 1.33,
-        Ea = (3216.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (5.160e+01, 'cm^3/(mol*s)'),
-        n = 2.73,
-        Ea = (-768.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.210e+07, 'cm^3/(mol*s)'),
-        n = 1.27,
-        Ea = (3311.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (5.550e+01, 'cm^3/(mol*s)'),
-        n = 2.73,
-        Ea = (-658.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (2.150e+07, 'cm^3/(mol*s)'),
-        n = 1.19,
-        Ea = (3367.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.600e+01, 'cm^3/(mol*s)'),
-        n = 2.76,
-        Ea = (-493.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.130e+08, 'cm^3/(mol*s)'),
-        n = 1.0,
-        Ea = (3695.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (3.750e+00, 'cm^3/(mol*s)'),
-        n = 3.07,
-        Ea = (-601.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.310e+11, 'cm^3/(mol*s)'),
-        n = 0.12,
-        Ea = (5872.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (5.480e+00, 'cm^3/(mol*s)'),
-        n = 3.07,
-        Ea = (86.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.190e+09, 'cm^3/(mol*s)'),
-        n = 0.82,
-        Ea = (5617.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (4.470e+08, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (955.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.060e+17, 'cm^3/(mol*s)'),
-        n = -1.45,
-        Ea = (12230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.020e+01, 'cm^3/(mol*s)'),
-        n = 2.94,
-        Ea = (1847.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.080e+07, 'cm^3/(mol*s)'),
+            n = 1.28,
+            Ea = (3322.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.760e+01, 'cm^3/(mol*s)'),
+            n = 2.75,
+            Ea = (-796.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.750e+06, 'cm^3/(mol*s)'),
+            n = 1.33,
+            Ea = (3216.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (5.160e+01, 'cm^3/(mol*s)'),
+            n = 2.73,
+            Ea = (-768.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.210e+07, 'cm^3/(mol*s)'),
+            n = 1.27,
+            Ea = (3311.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (5.550e+01, 'cm^3/(mol*s)'),
+            n = 2.73,
+            Ea = (-658.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.150e+07, 'cm^3/(mol*s)'),
+            n = 1.19,
+            Ea = (3367.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.600e+01, 'cm^3/(mol*s)'),
+            n = 2.76,
+            Ea = (-493.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.130e+08, 'cm^3/(mol*s)'),
+            n = 1.0,
+            Ea = (3695.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (3.750e+00, 'cm^3/(mol*s)'),
+            n = 3.07,
+            Ea = (-601.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.310e+11, 'cm^3/(mol*s)'),
+            n = 0.12,
+            Ea = (5872.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (5.480e+00, 'cm^3/(mol*s)'),
+            n = 3.07,
+            Ea = (86.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.190e+09, 'cm^3/(mol*s)'),
+            n = 0.82,
+            Ea = (5617.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (4.470e+08, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (955.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.060e+17, 'cm^3/(mol*s)'),
+            n = -1.45,
+            Ea = (12230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.020e+01, 'cm^3/(mol*s)'),
+            n = 2.94,
+            Ea = (1847.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11233,102 +11815,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (7.160e+20, 'cm^3/(mol*s)'),
-        n = -2.67,
-        Ea = (6742.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.240e+10, 'cm^3/(mol*s)'),
-        n = 0.62,
-        Ea = (-278.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (7.020e+20, 'cm^3/(mol*s)'),
-        n = -2.67,
-        Ea = (6713.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.290e+10, 'cm^3/(mol*s)'),
-        n = 0.62,
-        Ea = (-248.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (8.970e+20, 'cm^3/(mol*s)'),
-        n = -2.7,
-        Ea = (6724.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.510e+10, 'cm^3/(mol*s)'),
-        n = 0.6,
-        Ea = (-162.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (6.450e+20, 'cm^3/(mol*s)'),
-        n = -2.65,
-        Ea = (6489.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.840e+10, 'cm^3/(mol*s)'),
-        n = 0.58,
-        Ea = (38.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (4.090e+20, 'cm^3/(mol*s)'),
-        n = -2.53,
-        Ea = (6406.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (8.860e+09, 'cm^3/(mol*s)'),
-        n = 0.67,
-        Ea = (248.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.600e+23, 'cm^3/(mol*s)'),
-        n = -3.22,
-        Ea = (8697.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (6.670e+09, 'cm^3/(mol*s)'),
-        n = 0.72,
-        Ea = (778.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.850e+25, 'cm^3/(mol*s)'),
-        n = -3.77,
-        Ea = (11530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.430e+09, 'cm^3/(mol*s)'),
-        n = 0.92,
-        Ea = (1219.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (9.280e+25, 'cm^3/(mol*s)'),
-        n = -3.8,
-        Ea = (13910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (7.140e+07, 'cm^3/(mol*s)'),
-        n = 1.28,
-        Ea = (1401.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.160e+20, 'cm^3/(mol*s)'),
+            n = -2.67,
+            Ea = (6742.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.240e+10, 'cm^3/(mol*s)'),
+            n = 0.62,
+            Ea = (-278.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.020e+20, 'cm^3/(mol*s)'),
+            n = -2.67,
+            Ea = (6713.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.290e+10, 'cm^3/(mol*s)'),
+            n = 0.62,
+            Ea = (-248.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.970e+20, 'cm^3/(mol*s)'),
+            n = -2.7,
+            Ea = (6724.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.510e+10, 'cm^3/(mol*s)'),
+            n = 0.6,
+            Ea = (-162.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.450e+20, 'cm^3/(mol*s)'),
+            n = -2.65,
+            Ea = (6489.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.840e+10, 'cm^3/(mol*s)'),
+            n = 0.58,
+            Ea = (38.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.090e+20, 'cm^3/(mol*s)'),
+            n = -2.53,
+            Ea = (6406.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (8.860e+09, 'cm^3/(mol*s)'),
+            n = 0.67,
+            Ea = (248.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.600e+23, 'cm^3/(mol*s)'),
+            n = -3.22,
+            Ea = (8697.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (6.670e+09, 'cm^3/(mol*s)'),
+            n = 0.72,
+            Ea = (778.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.850e+25, 'cm^3/(mol*s)'),
+            n = -3.77,
+            Ea = (11530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.430e+09, 'cm^3/(mol*s)'),
+            n = 0.92,
+            Ea = (1219.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.280e+25, 'cm^3/(mol*s)'),
+            n = -3.8,
+            Ea = (13910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (7.140e+07, 'cm^3/(mol*s)'),
+            n = 1.28,
+            Ea = (1401.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11342,102 +11956,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.910e+11, 'cm^3/(mol*s)'),
-        n = -0.11,
-        Ea = (2131.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (9.910e+11, 'cm^3/(mol*s)'),
-        n = -0.66,
-        Ea = (-1.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.130e+09, 'cm^3/(mol*s)'),
-        n = 0.55,
-        Ea = (46.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.940e+14, 'cm^3/(mol*s)'),
-        n = -1.16,
-        Ea = (4542.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (8.460e+08, 'cm^3/(mol*s)'),
-        n = 0.56,
-        Ea = (1.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.790e+13, 'cm^3/(mol*s)'),
-        n = -0.72,
-        Ea = (3479.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (2.750e+14, 'cm^3/(mol*s)'),
-        n = -1.83,
-        Ea = (5.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.990e+11, 'cm^3/(mol*s)'),
-        n = -0.14,
-        Ea = (1995.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.580e+20, 'cm^3/(mol*s)'),
-        n = -2.84,
-        Ea = (7530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (2.350e+10, 'cm^3/(mol*s)'),
-        n = 0.23,
-        Ea = (1573.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (9.180e+14, 'cm^3/(mol*s)'),
-        n = -2.26,
-        Ea = (0.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.700e+14, 'cm^3/(mol*s)'),
-        n = -0.82,
-        Ea = (4450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.110e+25, 'cm^3/(mol*s)'),
-        n = -4.21,
-        Ea = (13050.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.420e+11, 'cm^3/(mol*s)'),
-        n = 0.05,
-        Ea = (3774.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.650e+30, 'cm^3/(mol*s)'),
-        n = -5.35,
-        Ea = (18430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (3.170e+11, 'cm^3/(mol*s)'),
-        n = -0.02,
-        Ea = (5338.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.910e+11, 'cm^3/(mol*s)'),
+            n = -0.11,
+            Ea = (2131.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (9.910e+11, 'cm^3/(mol*s)'),
+            n = -0.66,
+            Ea = (-1.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.130e+09, 'cm^3/(mol*s)'),
+            n = 0.55,
+            Ea = (46.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.940e+14, 'cm^3/(mol*s)'),
+            n = -1.16,
+            Ea = (4542.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.460e+08, 'cm^3/(mol*s)'),
+            n = 0.56,
+            Ea = (1.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.790e+13, 'cm^3/(mol*s)'),
+            n = -0.72,
+            Ea = (3479.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.750e+14, 'cm^3/(mol*s)'),
+            n = -1.83,
+            Ea = (5.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.990e+11, 'cm^3/(mol*s)'),
+            n = -0.14,
+            Ea = (1995.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.580e+20, 'cm^3/(mol*s)'),
+            n = -2.84,
+            Ea = (7530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (2.350e+10, 'cm^3/(mol*s)'),
+            n = 0.23,
+            Ea = (1573.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.180e+14, 'cm^3/(mol*s)'),
+            n = -2.26,
+            Ea = (0.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.700e+14, 'cm^3/(mol*s)'),
+            n = -0.82,
+            Ea = (4450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.110e+25, 'cm^3/(mol*s)'),
+            n = -4.21,
+            Ea = (13050.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.420e+11, 'cm^3/(mol*s)'),
+            n = 0.05,
+            Ea = (3774.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.650e+30, 'cm^3/(mol*s)'),
+            n = -5.35,
+            Ea = (18430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (3.170e+11, 'cm^3/(mol*s)'),
+            n = -0.02,
+            Ea = (5338.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11610,66 +12256,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.930e+61, 'cm^3/(mol*s)'),
-        n = -14.91,
-        Ea = (19559.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (3.780e+46, 'cm^3/(mol*s)'),
-        n = -11.15,
-        Ea = (7332.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (7.490e+58, 'cm^3/(mol*s)'),
-        n = -13.81,
-        Ea = (20442.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.860e+40, 'cm^3/(mol*s)'),
-        n = -8.97,
-        Ea = (6234.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (9.740e+55, 'cm^3/(mol*s)'),
-        n = -12.62,
-        Ea = (21930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (7.240e+33, 'cm^3/(mol*s)'),
-        n = -6.71,
-        Ea = (4848.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.700e+50, 'cm^3/(mol*s)'),
-        n = -10.88,
-        Ea = (22198.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.280e+27, 'cm^3/(mol*s)'),
-        n = -4.53,
-        Ea = (3329.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.070e+48, 'cm^3/(mol*s)'),
-        n = -9.9,
-        Ea = (24315.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (5.400e+23, 'cm^3/(mol*s)'),
-        n = -3.31,
-        Ea = (2522.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.930e+61, 'cm^3/(mol*s)'),
+            n = -14.91,
+            Ea = (19559.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (3.780e+46, 'cm^3/(mol*s)'),
+            n = -11.15,
+            Ea = (7332.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.490e+58, 'cm^3/(mol*s)'),
+            n = -13.81,
+            Ea = (20442.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.860e+40, 'cm^3/(mol*s)'),
+            n = -8.97,
+            Ea = (6234.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.740e+55, 'cm^3/(mol*s)'),
+            n = -12.62,
+            Ea = (21930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (7.240e+33, 'cm^3/(mol*s)'),
+            n = -6.71,
+            Ea = (4848.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.700e+50, 'cm^3/(mol*s)'),
+            n = -10.88,
+            Ea = (22198.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.280e+27, 'cm^3/(mol*s)'),
+            n = -4.53,
+            Ea = (3329.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.070e+48, 'cm^3/(mol*s)'),
+            n = -9.9,
+            Ea = (24315.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (5.400e+23, 'cm^3/(mol*s)'),
+            n = -3.31,
+            Ea = (2522.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11683,66 +12349,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.120e+29, 'cm^3/(mol*s)'),
-        n = -4.95,
-        Ea = (7996.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (5.730e+15, 'cm^3/(mol*s)'),
-        n = -0.77,
-        Ea = (1196.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.860e+30, 'cm^3/(mol*s)'),
-        n = -5.03,
-        Ea = (11287.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.060e+13, 'cm^3/(mol*s)'),
-        n = -0.07,
-        Ea = (1429.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.300e+29, 'cm^3/(mol*s)'),
-        n = -4.57,
-        Ea = (14443.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.480e+10, 'cm^3/(mol*s)'),
-        n = 0.6,
-        Ea = (1422.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.320e+30, 'cm^3/(mol*s)'),
-        n = -4.54,
-        Ea = (19255.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.100e+06, 'cm^3/(mol*s)'),
-        n = 1.71,
-        Ea = (1057.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.160e+28, 'cm^3/(mol*s)'),
-        n = -4.03,
-        Ea = (23821.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.370e-01, 'cm^3/(mol*s)'),
-        n = 3.91,
-        Ea = (-354.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.120e+29, 'cm^3/(mol*s)'),
+            n = -4.95,
+            Ea = (7996.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (5.730e+15, 'cm^3/(mol*s)'),
+            n = -0.77,
+            Ea = (1196.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.860e+30, 'cm^3/(mol*s)'),
+            n = -5.03,
+            Ea = (11287.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.060e+13, 'cm^3/(mol*s)'),
+            n = -0.07,
+            Ea = (1429.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.300e+29, 'cm^3/(mol*s)'),
+            n = -4.57,
+            Ea = (14443.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.480e+10, 'cm^3/(mol*s)'),
+            n = 0.6,
+            Ea = (1422.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+30, 'cm^3/(mol*s)'),
+            n = -4.54,
+            Ea = (19255.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.100e+06, 'cm^3/(mol*s)'),
+            n = 1.71,
+            Ea = (1057.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.160e+28, 'cm^3/(mol*s)'),
+            n = -4.03,
+            Ea = (23821.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.370e-01, 'cm^3/(mol*s)'),
+            n = 3.91,
+            Ea = (-354.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -11756,66 +12442,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.320e+64, 's^-1'),
-        n = -15.14,
-        Ea = (111300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.510e+49, 's^-1'),
-        n = -11.04,
-        Ea = (99748.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (8.300e+64, 's^-1'),
-        n = -14.72,
-        Ea = (113700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.050e+45, 's^-1'),
-        n = -9.46,
-        Ea = (99275.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.000e+70, 's^-1'),
-        n = -15.72,
-        Ea = (121940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.390e+50, 's^-1'),
-        n = -10.63,
-        Ea = (104220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.660e+67, 's^-1'),
-        n = -14.59,
-        Ea = (124380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.760e+47, 's^-1'),
-        n = -9.43,
-        Ea = (104930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (7.870e+62, 's^-1'),
-        n = -13.05,
-        Ea = (126800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.880e+39, 's^-1'),
-        n = -6.94,
-        Ea = (103980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.320e+64, 's^-1'),
+            n = -15.14,
+            Ea = (111300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.510e+49, 's^-1'),
+            n = -11.04,
+            Ea = (99748.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.300e+64, 's^-1'),
+            n = -14.72,
+            Ea = (113700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.050e+45, 's^-1'),
+            n = -9.46,
+            Ea = (99275.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.000e+70, 's^-1'),
+            n = -15.72,
+            Ea = (121940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.390e+50, 's^-1'),
+            n = -10.63,
+            Ea = (104220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.660e+67, 's^-1'),
+            n = -14.59,
+            Ea = (124380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.760e+47, 's^-1'),
+            n = -9.43,
+            Ea = (104930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.870e+62, 's^-1'),
+            n = -13.05,
+            Ea = (126800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.880e+39, 's^-1'),
+            n = -6.94,
+            Ea = (103980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -12095,78 +12801,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.320e+75, 's^-1'),
-        n = -19.8,
-        Ea = (62920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (4.240e+39, 's^-1'),
-        n = -8.92,
-        Ea = (46300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (4.310e+69, 's^-1'),
-        n = -17.52,
-        Ea = (62170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.810e+36, 's^-1'),
-        n = -7.63,
-        Ea = (45980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (7.050e+62, 's^-1'),
-        n = -15.1,
-        Ea = (61380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (7.520e+31, 's^-1'),
-        n = -6.09,
-        Ea = (45200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (7.490e+54, 's^-1'),
-        n = -12.38,
-        Ea = (60130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.800e+28, 's^-1'),
-        n = -4.84,
-        Ea = (44490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (6.980e+47, 's^-1'),
-        n = -10.01,
-        Ea = (59250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.980e+25, 's^-1'),
-        n = -3.81,
-        Ea = (43940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.220e+41, 's^-1'),
-        n = -7.8,
-        Ea = (58220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (2.980e+22, 's^-1'),
-        n = -2.83,
-        Ea = (43390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.320e+75, 's^-1'),
+            n = -19.8,
+            Ea = (62920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (4.240e+39, 's^-1'),
+            n = -8.92,
+            Ea = (46300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.310e+69, 's^-1'),
+            n = -17.52,
+            Ea = (62170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.810e+36, 's^-1'),
+            n = -7.63,
+            Ea = (45980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.050e+62, 's^-1'),
+            n = -15.1,
+            Ea = (61380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (7.520e+31, 's^-1'),
+            n = -6.09,
+            Ea = (45200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.490e+54, 's^-1'),
+            n = -12.38,
+            Ea = (60130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.800e+28, 's^-1'),
+            n = -4.84,
+            Ea = (44490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.980e+47, 's^-1'),
+            n = -10.01,
+            Ea = (59250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.980e+25, 's^-1'),
+            n = -3.81,
+            Ea = (43940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.220e+41, 's^-1'),
+            n = -7.8,
+            Ea = (58220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (2.980e+22, 's^-1'),
+            n = -2.83,
+            Ea = (43390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -12284,102 +13014,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.490e+09, 'cm^3/(mol*s)'),
-        n = 0.91,
-        Ea = (18500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.410e+07, 'cm^3/(mol*s)'),
-        n = 1.54,
-        Ea = (14690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (5.930e+09, 'cm^3/(mol*s)'),
-        n = 0.9,
-        Ea = (18550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.480e+07, 'cm^3/(mol*s)'),
-        n = 1.54,
-        Ea = (14700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.800e+09, 'cm^3/(mol*s)'),
-        n = 0.88,
-        Ea = (18640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.630e+07, 'cm^3/(mol*s)'),
-        n = 1.54,
-        Ea = (14730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (1.560e+10, 'cm^3/(mol*s)'),
-        n = 0.77,
-        Ea = (19040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.500e+07, 'cm^3/(mol*s)'),
-        n = 1.56,
-        Ea = (14790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.480e+09, 'cm^3/(mol*s)'),
-        n = 0.99,
-        Ea = (18810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.470e+08, 'cm^3/(mol*s)'),
-        n = 1.32,
-        Ea = (15090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (5.390e+10, 'cm^3/(mol*s)'),
-        n = 0.61,
-        Ea = (20740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.610e+08, 'cm^3/(mol*s)'),
-        n = 1.36,
-        Ea = (15420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.700e+08, 'cm^3/(mol*s)'),
-        n = 1.23,
-        Ea = (15960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.670e+07, 'cm^3/(mol*s)'),
-        n = 1.59,
-        Ea = (15910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.450e+11, 'cm^3/(mol*s)'),
-        n = 0.48,
-        Ea = (17730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (7.210e+06, 'cm^3/(mol*s)'),
-        n = 1.73,
-        Ea = (16020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.490e+09, 'cm^3/(mol*s)'),
+            n = 0.91,
+            Ea = (18500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.410e+07, 'cm^3/(mol*s)'),
+            n = 1.54,
+            Ea = (14690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.930e+09, 'cm^3/(mol*s)'),
+            n = 0.9,
+            Ea = (18550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.480e+07, 'cm^3/(mol*s)'),
+            n = 1.54,
+            Ea = (14700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.800e+09, 'cm^3/(mol*s)'),
+            n = 0.88,
+            Ea = (18640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.630e+07, 'cm^3/(mol*s)'),
+            n = 1.54,
+            Ea = (14730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.560e+10, 'cm^3/(mol*s)'),
+            n = 0.77,
+            Ea = (19040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.500e+07, 'cm^3/(mol*s)'),
+            n = 1.56,
+            Ea = (14790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.480e+09, 'cm^3/(mol*s)'),
+            n = 0.99,
+            Ea = (18810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.470e+08, 'cm^3/(mol*s)'),
+            n = 1.32,
+            Ea = (15090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.390e+10, 'cm^3/(mol*s)'),
+            n = 0.61,
+            Ea = (20740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.610e+08, 'cm^3/(mol*s)'),
+            n = 1.36,
+            Ea = (15420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.700e+08, 'cm^3/(mol*s)'),
+            n = 1.23,
+            Ea = (15960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.670e+07, 'cm^3/(mol*s)'),
+            n = 1.59,
+            Ea = (15910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.450e+11, 'cm^3/(mol*s)'),
+            n = 0.48,
+            Ea = (17730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (7.210e+06, 'cm^3/(mol*s)'),
+            n = 1.73,
+            Ea = (16020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -12710,96 +13472,124 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.090e+33, 's^-1'),
-        n = -7.95,
-        Ea = (31290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.200e+122, 's^-1'),
-        n = -39.75,
-        Ea = (43640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.210e+118, 's^-1'),
-        n = -33.13,
-        Ea = (73790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.960e+29, 's^-1'),
-        n = -6.29,
-        Ea = (30920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (8.560e+32, 's^-1'),
-        n = -7.21,
-        Ea = (33550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (5.100e-66, 's^-1'),
-        n = 21.37,
-        Ea = (-11110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.270e+33, 's^-1'),
-        n = -7.22,
-        Ea = (34990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.760e-47, 's^-1'),
-        n = 15.85,
-        Ea = (-5283.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.490e-79, 's^-1'),
-        n = 25.01,
-        Ea = (-21020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (3.820e+32, 's^-1'),
-        n = -6.8,
-        Ea = (35690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (8.160e+32, 's^-1'),
-        n = -6.76,
-        Ea = (37270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.620e+00, 's^-1'),
-        n = 2.1,
-        Ea = (17170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (7.010e+37, 's^-1'),
-        n = -8.06,
-        Ea = (42200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (3.490e+14, 's^-1'),
-        n = -1.58,
-        Ea = (26470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.090e+33, 's^-1'),
+            n = -7.95,
+            Ea = (31290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.200e+122, 's^-1'),
+            n = -39.75,
+            Ea = (43640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.210e+118, 's^-1'),
+            n = -33.13,
+            Ea = (73790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.960e+29, 's^-1'),
+            n = -6.29,
+            Ea = (30920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.560e+32, 's^-1'),
+            n = -7.21,
+            Ea = (33550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (5.100e-66, 's^-1'),
+            n = 21.37,
+            Ea = (-11110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.270e+33, 's^-1'),
+            n = -7.22,
+            Ea = (34990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.760e-47, 's^-1'),
+            n = 15.85,
+            Ea = (-5283.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.490e-79, 's^-1'),
+            n = 25.01,
+            Ea = (-21020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (3.820e+32, 's^-1'),
+            n = -6.8,
+            Ea = (35690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.160e+32, 's^-1'),
+            n = -6.76,
+            Ea = (37270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.620e+00, 's^-1'),
+            n = 2.1,
+            Ea = (17170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.010e+37, 's^-1'),
+            n = -8.06,
+            Ea = (42200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (3.490e+14, 's^-1'),
+            n = -1.58,
+            Ea = (26470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
         Arrhenius(
             A = (1.280e+01, 's^-1'),
         n = 2.57,
         Ea = (20351.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 100.0 atm
+        ),  # at P = 100 atm
         ],
     ),
 )
@@ -12823,102 +13613,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.660e+174, 's^-1'),
-        n = -55.52,
-        Ea = (60320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.270e+35, 's^-1'),
-        n = -7.97,
-        Ea = (31280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (9.030e+66, 's^-1'),
-        n = -17.25,
-        Ea = (48120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.080e+26, 's^-1'),
-        n = -4.96,
-        Ea = (28780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.820e+43, 's^-1'),
-        n = -9.87,
-        Ea = (37960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.450e+20, 's^-1'),
-        n = -3.08,
-        Ea = (26630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (8.640e+33, 's^-1'),
-        n = -6.88,
-        Ea = (34370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.060e+130, 's^-1'),
-        n = -39.38,
-        Ea = (54700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.290e+171, 's^-1'),
-        n = -43.53,
-        Ea = (191900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (2.350e+34, 's^-1'),
-        n = -6.87,
-        Ea = (35700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.030e+32, 's^-1'),
-        n = -6.06,
-        Ea = (35500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.180e+175, 's^-1'),
-        n = -53.78,
-        Ea = (68500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.850e+34, 's^-1'),
-        n = -6.57,
-        Ea = (38510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.070e+185, 's^-1'),
-        n = -54.22,
-        Ea = (88990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (5.700e+29, 's^-1'),
-        n = -5.19,
-        Ea = (36800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.680e+02, 's^-1'),
-        n = 1.81,
-        Ea = (18100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.660e+174, 's^-1'),
+            n = -55.52,
+            Ea = (60320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.270e+35, 's^-1'),
+            n = -7.97,
+            Ea = (31280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.030e+66, 's^-1'),
+            n = -17.25,
+            Ea = (48120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.080e+26, 's^-1'),
+            n = -4.96,
+            Ea = (28780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.820e+43, 's^-1'),
+            n = -9.87,
+            Ea = (37960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.450e+20, 's^-1'),
+            n = -3.08,
+            Ea = (26630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.640e+33, 's^-1'),
+            n = -6.88,
+            Ea = (34370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.060e+130, 's^-1'),
+            n = -39.38,
+            Ea = (54700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.290e+171, 's^-1'),
+            n = -43.53,
+            Ea = (191900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (2.350e+34, 's^-1'),
+            n = -6.87,
+            Ea = (35700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.030e+32, 's^-1'),
+            n = -6.06,
+            Ea = (35500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.180e+175, 's^-1'),
+            n = -53.78,
+            Ea = (68500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.850e+34, 's^-1'),
+            n = -6.57,
+            Ea = (38510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.070e+185, 's^-1'),
+            n = -54.22,
+            Ea = (88990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.700e+29, 's^-1'),
+            n = -5.19,
+            Ea = (36800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.680e+02, 's^-1'),
+            n = 1.81,
+            Ea = (18100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -12932,102 +13754,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.880e+174, 's^-1'),
-        n = -55.52,
-        Ea = (60320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (5.290e+35, 's^-1'),
-        n = -7.97,
-        Ea = (31280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (2.110e+67, 's^-1'),
-        n = -17.25,
-        Ea = (48120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (4.850e+26, 's^-1'),
-        n = -4.96,
-        Ea = (28780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.260e+43, 's^-1'),
-        n = -9.87,
-        Ea = (37960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (3.370e+20, 's^-1'),
-        n = -3.08,
-        Ea = (26630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (2.020e+34, 's^-1'),
-        n = -6.88,
-        Ea = (34370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.460e+130, 's^-1'),
-        n = -39.38,
-        Ea = (54700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.700e+172, 's^-1'),
-        n = -43.53,
-        Ea = (191900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (5.490e+34, 's^-1'),
-        n = -6.87,
-        Ea = (35700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (2.400e+32, 's^-1'),
-        n = -6.06,
-        Ea = (35500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (5.090e+175, 's^-1'),
-        n = -53.78,
-        Ea = (68500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.320e+34, 's^-1'),
-        n = -6.57,
-        Ea = (38510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (2.490e+185, 's^-1'),
-        n = -54.22,
-        Ea = (88990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.330e+30, 's^-1'),
-        n = -5.19,
-        Ea = (36800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.090e+03, 's^-1'),
-        n = 1.81,
-        Ea = (18100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.880e+174, 's^-1'),
+            n = -55.52,
+            Ea = (60320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (5.290e+35, 's^-1'),
+            n = -7.97,
+            Ea = (31280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.110e+67, 's^-1'),
+            n = -17.25,
+            Ea = (48120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (4.850e+26, 's^-1'),
+            n = -4.96,
+            Ea = (28780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.260e+43, 's^-1'),
+            n = -9.87,
+            Ea = (37960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (3.370e+20, 's^-1'),
+            n = -3.08,
+            Ea = (26630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.020e+34, 's^-1'),
+            n = -6.88,
+            Ea = (34370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.460e+130, 's^-1'),
+            n = -39.38,
+            Ea = (54700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.700e+172, 's^-1'),
+            n = -43.53,
+            Ea = (191900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (5.490e+34, 's^-1'),
+            n = -6.87,
+            Ea = (35700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.400e+32, 's^-1'),
+            n = -6.06,
+            Ea = (35500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (5.090e+175, 's^-1'),
+            n = -53.78,
+            Ea = (68500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.320e+34, 's^-1'),
+            n = -6.57,
+            Ea = (38510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (2.490e+185, 's^-1'),
+            n = -54.22,
+            Ea = (88990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.330e+30, 's^-1'),
+            n = -5.19,
+            Ea = (36800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.090e+03, 's^-1'),
+            n = 1.81,
+            Ea = (18100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13041,102 +13895,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.150e+47, 's^-1'),
-        n = -12.28,
-        Ea = (75330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.310e+02, 's^-1'),
-        n = -0.73,
-        Ea = (25710.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (8.430e+09, 's^-1'),
-        n = -2.06,
-        Ea = (33720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.830e-23, 's^-1'),
-        n = 7.84,
-        Ea = (20190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.060e+04, 's^-1'),
-        n = 0.17,
-        Ea = (34220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (3.820e+63, 's^-1'),
-        n = -20.44,
-        Ea = (43420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (1.510e+19, 's^-1'),
-        n = -3.61,
-        Ea = (43060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.180e+27, 's^-1'),
-        n = -7.76,
-        Ea = (37230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.130e+33, 's^-1'),
-        n = -7.39,
-        Ea = (51610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (2.320e-05, 's^-1'),
-        n = 3.47,
-        Ea = (31560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.440e+36, 's^-1'),
-        n = -7.99,
-        Ea = (54680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.060e-01, 's^-1'),
-        n = 2.64,
-        Ea = (34160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.190e+37, 's^-1'),
-        n = -7.8,
-        Ea = (56460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (5.620e+02, 's^-1'),
-        n = 1.7,
-        Ea = (36450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (9.080e+35, 's^-1'),
-        n = -7.21,
-        Ea = (57550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.110e+07, 's^-1'),
-        n = 0.52,
-        Ea = (38670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.150e+47, 's^-1'),
+            n = -12.28,
+            Ea = (75330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.310e+02, 's^-1'),
+            n = -0.73,
+            Ea = (25710.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.430e+09, 's^-1'),
+            n = -2.06,
+            Ea = (33720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.830e-23, 's^-1'),
+            n = 7.84,
+            Ea = (20190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.060e+04, 's^-1'),
+            n = 0.17,
+            Ea = (34220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (3.820e+63, 's^-1'),
+            n = -20.44,
+            Ea = (43420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.510e+19, 's^-1'),
+            n = -3.61,
+            Ea = (43060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.180e+27, 's^-1'),
+            n = -7.76,
+            Ea = (37230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.130e+33, 's^-1'),
+            n = -7.39,
+            Ea = (51610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (2.320e-05, 's^-1'),
+            n = 3.47,
+            Ea = (31560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.440e+36, 's^-1'),
+            n = -7.99,
+            Ea = (54680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.060e-01, 's^-1'),
+            n = 2.64,
+            Ea = (34160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.190e+37, 's^-1'),
+            n = -7.8,
+            Ea = (56460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (5.620e+02, 's^-1'),
+            n = 1.7,
+            Ea = (36450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.080e+35, 's^-1'),
+            n = -7.21,
+            Ea = (57550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.110e+07, 's^-1'),
+            n = 0.52,
+            Ea = (38670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13150,102 +14036,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.410e+80, 's^-1'),
-        n = -22.2,
-        Ea = (51750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.190e+28, 's^-1'),
-        n = -6.01,
-        Ea = (28740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.310e+65, 's^-1'),
-        n = -17.01,
-        Ea = (48090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.400e+25, 's^-1'),
-        n = -4.8,
-        Ea = (28940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.980e+51, 's^-1'),
-        n = -12.62,
-        Ea = (43000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (2.910e+20, 's^-1'),
-        n = -3.29,
-        Ea = (27550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (1.480e+44, 's^-1'),
-        n = -10.12,
-        Ea = (40790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.580e+19, 's^-1'),
-        n = -2.82,
-        Ea = (27620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.260e+59, 's^-1'),
-        n = -14.33,
-        Ea = (51390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.930e+22, 's^-1'),
-        n = -3.54,
-        Ea = (29980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.930e+26, 's^-1'),
-        n = -4.67,
-        Ea = (34320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (7.510e+29, 's^-1'),
-        n = -5.75,
-        Ea = (34490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.060e+33, 's^-1'),
-        n = -6.38,
-        Ea = (39520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (7.140e+61, 's^-1'),
-        n = -16.16,
-        Ea = (43280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.300e+32, 's^-1'),
-        n = -5.92,
-        Ea = (40660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.140e+19, 's^-1'),
-        n = -2.56,
-        Ea = (29670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.410e+80, 's^-1'),
+            n = -22.2,
+            Ea = (51750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.190e+28, 's^-1'),
+            n = -6.01,
+            Ea = (28740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.310e+65, 's^-1'),
+            n = -17.01,
+            Ea = (48090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.400e+25, 's^-1'),
+            n = -4.8,
+            Ea = (28940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.980e+51, 's^-1'),
+            n = -12.62,
+            Ea = (43000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (2.910e+20, 's^-1'),
+            n = -3.29,
+            Ea = (27550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.480e+44, 's^-1'),
+            n = -10.12,
+            Ea = (40790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.580e+19, 's^-1'),
+            n = -2.82,
+            Ea = (27620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+59, 's^-1'),
+            n = -14.33,
+            Ea = (51390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.930e+22, 's^-1'),
+            n = -3.54,
+            Ea = (29980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.930e+26, 's^-1'),
+            n = -4.67,
+            Ea = (34320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (7.510e+29, 's^-1'),
+            n = -5.75,
+            Ea = (34490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.060e+33, 's^-1'),
+            n = -6.38,
+            Ea = (39520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (7.140e+61, 's^-1'),
+            n = -16.16,
+            Ea = (43280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.300e+32, 's^-1'),
+            n = -5.92,
+            Ea = (40660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.140e+19, 's^-1'),
+            n = -2.56,
+            Ea = (29670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13259,102 +14177,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.700e+180, 's^-1'),
-        n = -48.19,
-        Ea = (169300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.470e+30, 's^-1'),
-        n = -6.64,
-        Ea = (41110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.900e+38, 's^-1'),
-        n = -8.69,
-        Ea = (42770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (9.650e-12, 's^-1'),
-        n = 5.96,
-        Ea = (22890.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.570e+47, 's^-1'),
-        n = -11.21,
-        Ea = (47050.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (3.950e+22, 's^-1'),
-        n = -3.71,
-        Ea = (36270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (7.620e+81, 's^-1'),
-        n = -21.28,
-        Ea = (65080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.390e+33, 's^-1'),
-        n = -6.62,
-        Ea = (41280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.860e+68, 's^-1'),
-        n = -16.83,
-        Ea = (60680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (6.370e+31, 's^-1'),
-        n = -5.96,
-        Ea = (41260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (2.020e+55, 's^-1'),
-        n = -12.69,
-        Ea = (55840.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.130e+29, 's^-1'),
-        n = -5.1,
-        Ea = (40710.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.110e+53, 's^-1'),
-        n = -11.79,
-        Ea = (56690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (4.660e+27, 's^-1'),
-        n = -4.5,
-        Ea = (40530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (4.300e+48, 's^-1'),
-        n = -10.31,
-        Ea = (56090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (5.990e+25, 's^-1'),
-        n = -3.85,
-        Ea = (40120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.700e+180, 's^-1'),
+            n = -48.19,
+            Ea = (169300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.470e+30, 's^-1'),
+            n = -6.64,
+            Ea = (41110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+38, 's^-1'),
+            n = -8.69,
+            Ea = (42770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (9.650e-12, 's^-1'),
+            n = 5.96,
+            Ea = (22890.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.570e+47, 's^-1'),
+            n = -11.21,
+            Ea = (47050.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (3.950e+22, 's^-1'),
+            n = -3.71,
+            Ea = (36270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.620e+81, 's^-1'),
+            n = -21.28,
+            Ea = (65080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.390e+33, 's^-1'),
+            n = -6.62,
+            Ea = (41280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.860e+68, 's^-1'),
+            n = -16.83,
+            Ea = (60680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (6.370e+31, 's^-1'),
+            n = -5.96,
+            Ea = (41260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.020e+55, 's^-1'),
+            n = -12.69,
+            Ea = (55840.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.130e+29, 's^-1'),
+            n = -5.1,
+            Ea = (40710.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.110e+53, 's^-1'),
+            n = -11.79,
+            Ea = (56690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (4.660e+27, 's^-1'),
+            n = -4.5,
+            Ea = (40530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.300e+48, 's^-1'),
+            n = -10.31,
+            Ea = (56090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (5.990e+25, 's^-1'),
+            n = -3.85,
+            Ea = (40120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13368,102 +14318,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.640e+49, 's^-1'),
-        n = -12.13,
-        Ea = (67420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.170e+56, 's^-1'),
-        n = -14.81,
-        Ea = (60700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.440e+36, 's^-1'),
-        n = -9.92,
-        Ea = (41220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.320e+40, 's^-1'),
-        n = -9.39,
-        Ea = (50420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.180e+40, 's^-1'),
-        n = -10.53,
-        Ea = (43670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.610e+43, 's^-1'),
-        n = -9.99,
-        Ea = (50290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.790e+46, 's^-1'),
-        n = -10.72,
-        Ea = (51900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.330e+124, 's^-1'),
-        n = -36.77,
-        Ea = (70100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.600e+49, 's^-1'),
-        n = -11.24,
-        Ea = (54150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.880e+103, 's^-1'),
-        n = -29.49,
-        Ea = (65410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (2.380e+51, 's^-1'),
-        n = -11.64,
-        Ea = (56980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (5.960e+86, 's^-1'),
-        n = -23.81,
-        Ea = (62170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.000e+54, 's^-1'),
-        n = -12.22,
-        Ea = (61840.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.510e+57, 's^-1'),
-        n = -13.94,
-        Ea = (55390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (9.540e+195, 's^-1'),
-        n = -52.27,
-        Ea = (163500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.790e+34, 's^-1'),
-        n = -6.4,
-        Ea = (50000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.640e+49, 's^-1'),
+            n = -12.13,
+            Ea = (67420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.170e+56, 's^-1'),
+            n = -14.81,
+            Ea = (60700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.440e+36, 's^-1'),
+            n = -9.92,
+            Ea = (41220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.320e+40, 's^-1'),
+            n = -9.39,
+            Ea = (50420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.180e+40, 's^-1'),
+            n = -10.53,
+            Ea = (43670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.610e+43, 's^-1'),
+            n = -9.99,
+            Ea = (50290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.790e+46, 's^-1'),
+            n = -10.72,
+            Ea = (51900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.330e+124, 's^-1'),
+            n = -36.77,
+            Ea = (70100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.600e+49, 's^-1'),
+            n = -11.24,
+            Ea = (54150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.880e+103, 's^-1'),
+            n = -29.49,
+            Ea = (65410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.380e+51, 's^-1'),
+            n = -11.64,
+            Ea = (56980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (5.960e+86, 's^-1'),
+            n = -23.81,
+            Ea = (62170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.000e+54, 's^-1'),
+            n = -12.22,
+            Ea = (61840.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.510e+57, 's^-1'),
+            n = -13.94,
+            Ea = (55390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.540e+195, 's^-1'),
+            n = -52.27,
+            Ea = (163500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.790e+34, 's^-1'),
+            n = -6.4,
+            Ea = (50000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13551,78 +14533,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.025, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.870e+64, 'cm^3/(mol*s)'),
-        n = -18.57,
-        Ea = (10009.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.640e+33, 'cm^3/(mol*s)'),
-        n = -7.36,
-        Ea = (6392.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.690e+59, 'cm^3/(mol*s)'),
-        n = -16.87,
-        Ea = (9087.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 1)
-        Arrhenius(
-            A = (4.380e+32, 'cm^3/(mol*s)'),
-        n = -7.02,
-        Ea = (5933.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 2)
-        Arrhenius(
-            A = (1.240e+28, 'cm^3/(mol*s)'),
-        n = -5.56,
-        Ea = (3724.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.380e+42, 'cm^3/(mol*s)'),
-        n = -9.96,
-        Ea = (11737.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.900e+44, 'cm^3/(mol*s)'),
-        n = -11.38,
-        Ea = (6299.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.490e+31, 'cm^3/(mol*s)'),
-        n = -6.2,
-        Ea = (6635.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.490e+24, 'cm^3/(mol*s)'),
-        n = -4.06,
-        Ea = (3261.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.510e+31, 'cm^3/(mol*s)'),
-        n = -5.92,
-        Ea = (8761.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.200e+20, 'cm^3/(mol*s)'),
-        n = -2.8,
-        Ea = (2831.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.600e+29, 'cm^3/(mol*s)'),
-        n = -4.91,
-        Ea = (9734.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.870e+64, 'cm^3/(mol*s)'),
+            n = -18.57,
+            Ea = (10009.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.640e+33, 'cm^3/(mol*s)'),
+            n = -7.36,
+            Ea = (6392.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.690e+59, 'cm^3/(mol*s)'),
+            n = -16.87,
+            Ea = (9087.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 1)
+            Arrhenius(
+                A = (4.380e+32, 'cm^3/(mol*s)'),
+            n = -7.02,
+            Ea = (5933.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 2)
+            ],
+        ),  # at P = 0.025 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.240e+28, 'cm^3/(mol*s)'),
+            n = -5.56,
+            Ea = (3724.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.380e+42, 'cm^3/(mol*s)'),
+            n = -9.96,
+            Ea = (11737.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.900e+44, 'cm^3/(mol*s)'),
+            n = -11.38,
+            Ea = (6299.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.490e+31, 'cm^3/(mol*s)'),
+            n = -6.2,
+            Ea = (6635.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.490e+24, 'cm^3/(mol*s)'),
+            n = -4.06,
+            Ea = (3261.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.510e+31, 'cm^3/(mol*s)'),
+            n = -5.92,
+            Ea = (8761.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.200e+20, 'cm^3/(mol*s)'),
+            n = -2.8,
+            Ea = (2831.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.600e+29, 'cm^3/(mol*s)'),
+            n = -4.91,
+            Ea = (9734.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13736,102 +14742,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.990e+06, 'cm^3/(mol*s)'),
-        n = -1.02,
-        Ea = (9152.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.880e+26, 'cm^3/(mol*s)'),
-        n = -8.34,
-        Ea = (9249.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (6.020e+17, 'cm^3/(mol*s)'),
-        n = -3.82,
-        Ea = (10790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (5.260e+129, 'cm^3/(mol*s)'),
-        n = -41.74,
-        Ea = (35930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.470e+48, 'cm^3/(mol*s)'),
-        n = -12.82,
-        Ea = (25220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.960e+18, 'cm^3/(mol*s)'),
-        n = -3.67,
-        Ea = (10480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (4.060e+50, 'cm^3/(mol*s)'),
-        n = -13.07,
-        Ea = (27220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.930e+21, 'cm^3/(mol*s)'),
-        n = -4.37,
-        Ea = (12220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (9.080e+46, 'cm^3/(mol*s)'),
-        n = -11.57,
-        Ea = (26880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (1.920e+22, 'cm^3/(mol*s)'),
-        n = -4.28,
-        Ea = (13080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.600e+43, 'cm^3/(mol*s)'),
-        n = -10.24,
-        Ea = (26930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.110e+21, 'cm^3/(mol*s)'),
-        n = -3.78,
-        Ea = (13380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.610e+38, 'cm^3/(mol*s)'),
-        n = -8.49,
-        Ea = (26210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.390e+20, 'cm^3/(mol*s)'),
-        n = -3.3,
-        Ea = (13410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (2.530e+35, 'cm^3/(mol*s)'),
-        n = -7.26,
-        Ea = (26390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.420e+19, 'cm^3/(mol*s)'),
-        n = -2.91,
-        Ea = (13420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.990e+06, 'cm^3/(mol*s)'),
+            n = -1.02,
+            Ea = (9152.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.880e+26, 'cm^3/(mol*s)'),
+            n = -8.34,
+            Ea = (9249.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.020e+17, 'cm^3/(mol*s)'),
+            n = -3.82,
+            Ea = (10790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (5.260e+129, 'cm^3/(mol*s)'),
+            n = -41.74,
+            Ea = (35930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.470e+48, 'cm^3/(mol*s)'),
+            n = -12.82,
+            Ea = (25220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.960e+18, 'cm^3/(mol*s)'),
+            n = -3.67,
+            Ea = (10480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.060e+50, 'cm^3/(mol*s)'),
+            n = -13.07,
+            Ea = (27220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.930e+21, 'cm^3/(mol*s)'),
+            n = -4.37,
+            Ea = (12220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.080e+46, 'cm^3/(mol*s)'),
+            n = -11.57,
+            Ea = (26880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (1.920e+22, 'cm^3/(mol*s)'),
+            n = -4.28,
+            Ea = (13080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.600e+43, 'cm^3/(mol*s)'),
+            n = -10.24,
+            Ea = (26930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.110e+21, 'cm^3/(mol*s)'),
+            n = -3.78,
+            Ea = (13380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.610e+38, 'cm^3/(mol*s)'),
+            n = -8.49,
+            Ea = (26210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.390e+20, 'cm^3/(mol*s)'),
+            n = -3.3,
+            Ea = (13410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.530e+35, 'cm^3/(mol*s)'),
+            n = -7.26,
+            Ea = (26390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.420e+19, 'cm^3/(mol*s)'),
+            n = -2.91,
+            Ea = (13420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13845,102 +14883,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.150e-07, 'cm^3/(mol*s)'),
-        n = 4.31,
-        Ea = (4614.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.010e+08, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (11790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.100e-07, 'cm^3/(mol*s)'),
-        n = 4.32,
-        Ea = (4622.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.010e+08, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (11780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.750e+142, 'cm^3/(mol*s)'),
-        n = -35.04,
-        Ea = (188700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.550e+05, 'cm^3/(mol*s)'),
-        n = 0.95,
-        Ea = (10200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.960e+84, 'cm^3/(mol*s)'),
-        n = -19.8,
-        Ea = (119800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.380e+06, 'cm^3/(mol*s)'),
-        n = 0.68,
-        Ea = (10810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (5.020e+13, 'cm^3/(mol*s)'),
-        n = -1.6,
-        Ea = (14980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (9.290e-03, 'cm^3/(mol*s)'),
-        n = 3.0,
-        Ea = (7659.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (8.560e+28, 'cm^3/(mol*s)'),
-        n = -6.15,
-        Ea = (24030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.860e+04, 'cm^3/(mol*s)'),
-        n = 1.26,
-        Ea = (11230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.280e+27, 'cm^3/(mol*s)'),
-        n = -5.42,
-        Ea = (25380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (2.890e+02, 'cm^3/(mol*s)'),
-        n = 1.79,
-        Ea = (11240.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.710e+15, 'cm^3/(mol*s)'),
-        n = -1.8,
-        Ea = (20370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (3.900e-07, 'cm^3/(mol*s)'),
-        n = 4.21,
-        Ea = (7314.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.150e-07, 'cm^3/(mol*s)'),
+            n = 4.31,
+            Ea = (4614.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.010e+08, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (11790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.100e-07, 'cm^3/(mol*s)'),
+            n = 4.32,
+            Ea = (4622.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.010e+08, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (11780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.750e+142, 'cm^3/(mol*s)'),
+            n = -35.04,
+            Ea = (188700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.550e+05, 'cm^3/(mol*s)'),
+            n = 0.95,
+            Ea = (10200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.960e+84, 'cm^3/(mol*s)'),
+            n = -19.8,
+            Ea = (119800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.380e+06, 'cm^3/(mol*s)'),
+            n = 0.68,
+            Ea = (10810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.020e+13, 'cm^3/(mol*s)'),
+            n = -1.6,
+            Ea = (14980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (9.290e-03, 'cm^3/(mol*s)'),
+            n = 3.0,
+            Ea = (7659.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.560e+28, 'cm^3/(mol*s)'),
+            n = -6.15,
+            Ea = (24030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.860e+04, 'cm^3/(mol*s)'),
+            n = 1.26,
+            Ea = (11230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.280e+27, 'cm^3/(mol*s)'),
+            n = -5.42,
+            Ea = (25380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (2.890e+02, 'cm^3/(mol*s)'),
+            n = 1.79,
+            Ea = (11240.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.710e+15, 'cm^3/(mol*s)'),
+            n = -1.8,
+            Ea = (20370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (3.900e-07, 'cm^3/(mol*s)'),
+            n = 4.21,
+            Ea = (7314.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -13954,102 +15024,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.540e+11, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (49510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.890e+04, 'cm^3/(mol*s)'),
-        n = 1.23,
-        Ea = (9903.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (2.780e+08, 'cm^3/(mol*s)'),
-        n = 0.01,
-        Ea = (11920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (9.670e-07, 'cm^3/(mol*s)'),
-        n = 4.15,
-        Ea = (5173.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (8.060e+07, 'cm^3/(mol*s)'),
-        n = 0.18,
-        Ea = (11650.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.840e-08, 'cm^3/(mol*s)'),
-        n = 4.62,
-        Ea = (4517.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (8.940e+69, 'cm^3/(mol*s)'),
-        n = -15.85,
-        Ea = (102500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (5.380e+05, 'cm^3/(mol*s)'),
-        n = 0.86,
-        Ea = (10700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (5.660e+12, 'cm^3/(mol*s)'),
-        n = -1.25,
-        Ea = (14570.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (5.370e-04, 'cm^3/(mol*s)'),
-        n = 3.42,
-        Ea = (7218.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (3.300e+23, 'cm^3/(mol*s)'),
-        n = -4.45,
-        Ea = (21210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.860e+02, 'cm^3/(mol*s)'),
-        n = 1.84,
-        Ea = (10460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.430e+22, 'cm^3/(mol*s)'),
-        n = -3.96,
-        Ea = (22650.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (8.110e+00, 'cm^3/(mol*s)'),
-        n = 2.3,
-        Ea = (10560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (1.170e+18, 'cm^3/(mol*s)'),
-        n = -2.57,
-        Ea = (22360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.860e-04, 'cm^3/(mol*s)'),
-        n = 3.42,
-        Ea = (9329.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.540e+11, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (49510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.890e+04, 'cm^3/(mol*s)'),
+            n = 1.23,
+            Ea = (9903.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.780e+08, 'cm^3/(mol*s)'),
+            n = 0.01,
+            Ea = (11920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (9.670e-07, 'cm^3/(mol*s)'),
+            n = 4.15,
+            Ea = (5173.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.060e+07, 'cm^3/(mol*s)'),
+            n = 0.18,
+            Ea = (11650.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.840e-08, 'cm^3/(mol*s)'),
+            n = 4.62,
+            Ea = (4517.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.940e+69, 'cm^3/(mol*s)'),
+            n = -15.85,
+            Ea = (102500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (5.380e+05, 'cm^3/(mol*s)'),
+            n = 0.86,
+            Ea = (10700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.660e+12, 'cm^3/(mol*s)'),
+            n = -1.25,
+            Ea = (14570.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (5.370e-04, 'cm^3/(mol*s)'),
+            n = 3.42,
+            Ea = (7218.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.300e+23, 'cm^3/(mol*s)'),
+            n = -4.45,
+            Ea = (21210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.860e+02, 'cm^3/(mol*s)'),
+            n = 1.84,
+            Ea = (10460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.430e+22, 'cm^3/(mol*s)'),
+            n = -3.96,
+            Ea = (22650.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (8.110e+00, 'cm^3/(mol*s)'),
+            n = 2.3,
+            Ea = (10560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.170e+18, 'cm^3/(mol*s)'),
+            n = -2.57,
+            Ea = (22360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.860e-04, 'cm^3/(mol*s)'),
+            n = 3.42,
+            Ea = (9329.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -14063,102 +15165,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.900e+13, 'cm^3/(mol*s)'),
-        n = -1.17,
-        Ea = (13750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (8.430e+00, 'cm^3/(mol*s)'),
-        n = 2.56,
-        Ea = (7382.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.260e+00, 'cm^3/(mol*s)'),
-        n = 2.64,
-        Ea = (7253.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.560e+13, 'cm^3/(mol*s)'),
-        n = -1.05,
-        Ea = (13520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.590e-06, 'cm^3/(mol*s)'),
-        n = 4.34,
-        Ea = (4525.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (6.900e+09, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (11720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (3.330e+102, 'cm^3/(mol*s)'),
-        n = -24.18,
-        Ea = (138600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (8.070e+07, 'cm^3/(mol*s)'),
-        n = 0.6,
-        Ea = (10850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (5.220e+15, 'cm^3/(mol*s)'),
-        n = -1.75,
-        Ea = (15180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (3.540e+00, 'cm^3/(mol*s)'),
-        n = 2.69,
-        Ea = (8025.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (7.320e+35, 'cm^3/(mol*s)'),
-        n = -7.77,
-        Ea = (26970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (9.840e+06, 'cm^3/(mol*s)'),
-        n = 0.91,
-        Ea = (11710.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.780e+28, 'cm^3/(mol*s)'),
-        n = -5.3,
-        Ea = (25130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (1.790e+04, 'cm^3/(mol*s)'),
-        n = 1.7,
-        Ea = (11250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (2.470e+16, 'cm^3/(mol*s)'),
-        n = -1.7,
-        Ea = (20030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.320e-06, 'cm^3/(mol*s)'),
-        n = 4.31,
-        Ea = (6829.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.900e+13, 'cm^3/(mol*s)'),
+            n = -1.17,
+            Ea = (13750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (8.430e+00, 'cm^3/(mol*s)'),
+            n = 2.56,
+            Ea = (7382.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.260e+00, 'cm^3/(mol*s)'),
+            n = 2.64,
+            Ea = (7253.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.560e+13, 'cm^3/(mol*s)'),
+            n = -1.05,
+            Ea = (13520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.590e-06, 'cm^3/(mol*s)'),
+            n = 4.34,
+            Ea = (4525.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (6.900e+09, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (11720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.330e+102, 'cm^3/(mol*s)'),
+            n = -24.18,
+            Ea = (138600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (8.070e+07, 'cm^3/(mol*s)'),
+            n = 0.6,
+            Ea = (10850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.220e+15, 'cm^3/(mol*s)'),
+            n = -1.75,
+            Ea = (15180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (3.540e+00, 'cm^3/(mol*s)'),
+            n = 2.69,
+            Ea = (8025.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.320e+35, 'cm^3/(mol*s)'),
+            n = -7.77,
+            Ea = (26970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (9.840e+06, 'cm^3/(mol*s)'),
+            n = 0.91,
+            Ea = (11710.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.780e+28, 'cm^3/(mol*s)'),
+            n = -5.3,
+            Ea = (25130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (1.790e+04, 'cm^3/(mol*s)'),
+            n = 1.7,
+            Ea = (11250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.470e+16, 'cm^3/(mol*s)'),
+            n = -1.7,
+            Ea = (20030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.320e-06, 'cm^3/(mol*s)'),
+            n = 4.31,
+            Ea = (6829.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -14172,102 +15306,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (9.100e+13, 'cm^3/(mol*s)'),
-        n = -1.17,
-        Ea = (13750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.970e+01, 'cm^3/(mol*s)'),
-        n = 2.56,
-        Ea = (7382.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (9.940e+00, 'cm^3/(mol*s)'),
-        n = 2.64,
-        Ea = (7253.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.630e+13, 'cm^3/(mol*s)'),
-        n = -1.05,
-        Ea = (13520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.050e-06, 'cm^3/(mol*s)'),
-        n = 4.34,
-        Ea = (4525.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.610e+10, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (11720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (7.770e+102, 'cm^3/(mol*s)'),
-        n = -24.18,
-        Ea = (138600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.880e+08, 'cm^3/(mol*s)'),
-        n = 0.6,
-        Ea = (10850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.220e+16, 'cm^3/(mol*s)'),
-        n = -1.75,
-        Ea = (15180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (8.260e+00, 'cm^3/(mol*s)'),
-        n = 2.69,
-        Ea = (8025.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (1.710e+36, 'cm^3/(mol*s)'),
-        n = -7.77,
-        Ea = (26970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.300e+07, 'cm^3/(mol*s)'),
-        n = 0.91,
-        Ea = (11710.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.140e+28, 'cm^3/(mol*s)'),
-        n = -5.3,
-        Ea = (25130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (4.190e+04, 'cm^3/(mol*s)'),
-        n = 1.7,
-        Ea = (11250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (5.770e+16, 'cm^3/(mol*s)'),
-        n = -1.7,
-        Ea = (20030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.010e-05, 'cm^3/(mol*s)'),
-        n = 4.31,
-        Ea = (6829.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.100e+13, 'cm^3/(mol*s)'),
+            n = -1.17,
+            Ea = (13750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.970e+01, 'cm^3/(mol*s)'),
+            n = 2.56,
+            Ea = (7382.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.940e+00, 'cm^3/(mol*s)'),
+            n = 2.64,
+            Ea = (7253.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.630e+13, 'cm^3/(mol*s)'),
+            n = -1.05,
+            Ea = (13520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.050e-06, 'cm^3/(mol*s)'),
+            n = 4.34,
+            Ea = (4525.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.610e+10, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (11720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.770e+102, 'cm^3/(mol*s)'),
+            n = -24.18,
+            Ea = (138600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.880e+08, 'cm^3/(mol*s)'),
+            n = 0.6,
+            Ea = (10850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.220e+16, 'cm^3/(mol*s)'),
+            n = -1.75,
+            Ea = (15180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (8.260e+00, 'cm^3/(mol*s)'),
+            n = 2.69,
+            Ea = (8025.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.710e+36, 'cm^3/(mol*s)'),
+            n = -7.77,
+            Ea = (26970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.300e+07, 'cm^3/(mol*s)'),
+            n = 0.91,
+            Ea = (11710.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.140e+28, 'cm^3/(mol*s)'),
+            n = -5.3,
+            Ea = (25130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (4.190e+04, 'cm^3/(mol*s)'),
+            n = 1.7,
+            Ea = (11250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.770e+16, 'cm^3/(mol*s)'),
+            n = -1.7,
+            Ea = (20030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.010e-05, 'cm^3/(mol*s)'),
+            n = 4.31,
+            Ea = (6829.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -14281,102 +15447,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.250e-07, 'cm^3/(mol*s)'),
-        n = 4.75,
-        Ea = (15530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.310e-14, 'cm^3/(mol*s)'),
-        n = 6.58,
-        Ea = (10270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (6.700e-07, 'cm^3/(mol*s)'),
-        n = 4.74,
-        Ea = (15550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.290e-14, 'cm^3/(mol*s)'),
-        n = 6.59,
-        Ea = (10330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.180e-07, 'cm^3/(mol*s)'),
-        n = 4.81,
-        Ea = (15410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (3.990e-14, 'cm^3/(mol*s)'),
-        n = 6.36,
-        Ea = (10270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (5.280e-07, 'cm^3/(mol*s)'),
-        n = 4.78,
-        Ea = (15460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.280e-15, 'cm^3/(mol*s)'),
-        n = 6.7,
-        Ea = (10090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.040e-06, 'cm^3/(mol*s)'),
-        n = 4.69,
-        Ea = (15640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (8.710e-21, 'cm^3/(mol*s)'),
-        n = 8.3,
-        Ea = (8107.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.680e-05, 'cm^3/(mol*s)'),
-        n = 4.22,
-        Ea = (16780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (8.360e-22, 'cm^3/(mol*s)'),
-        n = 8.76,
-        Ea = (8804.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (8.990e-01, 'cm^3/(mol*s)'),
-        n = 2.97,
-        Ea = (19730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (6.870e-14, 'cm^3/(mol*s)'),
-        n = 6.67,
-        Ea = (13130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (3.580e+03, 'cm^3/(mol*s)'),
-        n = 1.97,
-        Ea = (23010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.630e-12, 'cm^3/(mol*s)'),
-        n = 6.15,
-        Ea = (14730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.250e-07, 'cm^3/(mol*s)'),
+            n = 4.75,
+            Ea = (15530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.310e-14, 'cm^3/(mol*s)'),
+            n = 6.58,
+            Ea = (10270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.700e-07, 'cm^3/(mol*s)'),
+            n = 4.74,
+            Ea = (15550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.290e-14, 'cm^3/(mol*s)'),
+            n = 6.59,
+            Ea = (10330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.180e-07, 'cm^3/(mol*s)'),
+            n = 4.81,
+            Ea = (15410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (3.990e-14, 'cm^3/(mol*s)'),
+            n = 6.36,
+            Ea = (10270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.280e-07, 'cm^3/(mol*s)'),
+            n = 4.78,
+            Ea = (15460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.280e-15, 'cm^3/(mol*s)'),
+            n = 6.7,
+            Ea = (10090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.040e-06, 'cm^3/(mol*s)'),
+            n = 4.69,
+            Ea = (15640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (8.710e-21, 'cm^3/(mol*s)'),
+            n = 8.3,
+            Ea = (8107.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.680e-05, 'cm^3/(mol*s)'),
+            n = 4.22,
+            Ea = (16780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (8.360e-22, 'cm^3/(mol*s)'),
+            n = 8.76,
+            Ea = (8804.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.990e-01, 'cm^3/(mol*s)'),
+            n = 2.97,
+            Ea = (19730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (6.870e-14, 'cm^3/(mol*s)'),
+            n = 6.67,
+            Ea = (13130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.580e+03, 'cm^3/(mol*s)'),
+            n = 1.97,
+            Ea = (23010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.630e-12, 'cm^3/(mol*s)'),
+            n = 6.15,
+            Ea = (14730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -14390,102 +15588,134 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 0.316, 1.0, 3.16, 10.0, 31.6, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.510e+07, 'cm^3/(mol*s)'),
-        n = 0.48,
-        Ea = (11720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.430e-06, 'cm^3/(mol*s)'),
-        n = 4.43,
-        Ea = (5578.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (7.430e+07, 'cm^3/(mol*s)'),
-        n = 0.5,
-        Ea = (11690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.000e-06, 'cm^3/(mol*s)'),
-        n = 4.45,
-        Ea = (5564.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (7.910e+07, 'cm^3/(mol*s)'),
-        n = 0.49,
-        Ea = (11700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 1)
-        Arrhenius(
-            A = (1.810e-06, 'cm^3/(mol*s)'),
-        n = 4.46,
-        Ea = (5654.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.316 atm (term 2)
-        Arrhenius(
-            A = (2.180e+09, 'cm^3/(mol*s)'),
-        n = 0.06,
-        Ea = (12470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.240e-05, 'cm^3/(mol*s)'),
-        n = 4.17,
-        Ea = (6416.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.000e+49, 'cm^3/(mol*s)'),
-        n = -10.18,
-        Ea = (77110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 1)
-        Arrhenius(
-            A = (7.650e+05, 'cm^3/(mol*s)'),
-        n = 1.18,
-        Ea = (11340.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.16 atm (term 2)
-        Arrhenius(
-            A = (4.060e+16, 'cm^3/(mol*s)'),
-        n = -2.03,
-        Ea = (17630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.010e-02, 'cm^3/(mol*s)'),
-        n = 3.38,
-        Ea = (8696.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (9.380e+16, 'cm^3/(mol*s)'),
-        n = -2.03,
-        Ea = (19590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 1)
-        Arrhenius(
-            A = (6.060e-03, 'cm^3/(mol*s)'),
-        n = 3.53,
-        Ea = (9217.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 31.6 atm (term 2)
-        Arrhenius(
-            A = (5.910e+21, 'cm^3/(mol*s)'),
-        n = -3.32,
-        Ea = (25030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.760e-02, 'cm^3/(mol*s)'),
-        n = 3.27,
-        Ea = (10760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.510e+07, 'cm^3/(mol*s)'),
+            n = 0.48,
+            Ea = (11720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.430e-06, 'cm^3/(mol*s)'),
+            n = 4.43,
+            Ea = (5578.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.430e+07, 'cm^3/(mol*s)'),
+            n = 0.5,
+            Ea = (11690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.000e-06, 'cm^3/(mol*s)'),
+            n = 4.45,
+            Ea = (5564.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.910e+07, 'cm^3/(mol*s)'),
+            n = 0.49,
+            Ea = (11700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 1)
+            Arrhenius(
+                A = (1.810e-06, 'cm^3/(mol*s)'),
+            n = 4.46,
+            Ea = (5654.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.316 atm (term 2)
+            ],
+        ),  # at P = 0.316 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.180e+09, 'cm^3/(mol*s)'),
+            n = 0.06,
+            Ea = (12470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.240e-05, 'cm^3/(mol*s)'),
+            n = 4.17,
+            Ea = (6416.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.000e+49, 'cm^3/(mol*s)'),
+            n = -10.18,
+            Ea = (77110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 1)
+            Arrhenius(
+                A = (7.650e+05, 'cm^3/(mol*s)'),
+            n = 1.18,
+            Ea = (11340.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3.16 atm (term 2)
+            ],
+        ),  # at P = 3.16 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.060e+16, 'cm^3/(mol*s)'),
+            n = -2.03,
+            Ea = (17630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.010e-02, 'cm^3/(mol*s)'),
+            n = 3.38,
+            Ea = (8696.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.380e+16, 'cm^3/(mol*s)'),
+            n = -2.03,
+            Ea = (19590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 1)
+            Arrhenius(
+                A = (6.060e-03, 'cm^3/(mol*s)'),
+            n = 3.53,
+            Ea = (9217.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 31.6 atm (term 2)
+            ],
+        ),  # at P = 31.6 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.910e+21, 'cm^3/(mol*s)'),
+            n = -3.32,
+            Ea = (25030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.760e-02, 'cm^3/(mol*s)'),
+            n = 3.27,
+            Ea = (10760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -16005,78 +17235,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.230e+65, 's^-1'),
-        n = -18.01,
-        Ea = (51500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (9.430e+16, 's^-1'),
-        n = -3.28,
-        Ea = (31950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.430e+27, 's^-1'),
-        n = -5.88,
-        Ea = (38110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (5.640e+02, 's^-1'),
-        n = -7.68,
-        Ea = (-2367.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (3.530e+21, 's^-1'),
-        n = -3.61,
-        Ea = (37880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (3.420e-01, 's^-1'),
-        n = -8.98,
-        Ea = (-11240.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (1.440e+12, 's^-1'),
-        n = -0.53,
-        Ea = (35290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.440e+12, 's^-1'),
-        n = -0.53,
-        Ea = (35290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (1.360e+34, 's^-1'),
-        n = -6.67,
-        Ea = (47410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.680e+01, 's^-1'),
-        n = 2.48,
-        Ea = (29880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.110e+20, 's^-1'),
-        n = -2.19,
-        Ea = (42780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (6.700e-08, 's^-1'),
-        n = 5.27,
-        Ea = (27820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.230e+65, 's^-1'),
+            n = -18.01,
+            Ea = (51500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (9.430e+16, 's^-1'),
+            n = -3.28,
+            Ea = (31950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.430e+27, 's^-1'),
+            n = -5.88,
+            Ea = (38110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (5.640e+02, 's^-1'),
+            n = -7.68,
+            Ea = (-2367.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.530e+21, 's^-1'),
+            n = -3.61,
+            Ea = (37880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (3.420e-01, 's^-1'),
+            n = -8.98,
+            Ea = (-11240.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.440e+12, 's^-1'),
+            n = -0.53,
+            Ea = (35290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.440e+12, 's^-1'),
+            n = -0.53,
+            Ea = (35290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.360e+34, 's^-1'),
+            n = -6.67,
+            Ea = (47410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.680e+01, 's^-1'),
+            n = 2.48,
+            Ea = (29880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.110e+20, 's^-1'),
+            n = -2.19,
+            Ea = (42780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (6.700e-08, 's^-1'),
+            n = 5.27,
+            Ea = (27820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16102,78 +17356,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.140e+54, 's^-1'),
-        n = -13.74,
-        Ea = (61230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (9.500e+40, 's^-1'),
-        n = -10.18,
-        Ea = (52990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (9.850e+55, 's^-1'),
-        n = -13.82,
-        Ea = (63040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.000e+42, 's^-1'),
-        n = -10.07,
-        Ea = (53880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (1.150e+58, 's^-1'),
-        n = -14.03,
-        Ea = (65370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (7.920e+35, 's^-1'),
-        n = -7.68,
-        Ea = (53180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (3.420e+55, 's^-1'),
-        n = -12.85,
-        Ea = (66370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.100e+32, 's^-1'),
-        n = -6.22,
-        Ea = (52730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (1.870e+50, 's^-1'),
-        n = -10.89,
-        Ea = (66680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (3.680e+29, 's^-1'),
-        n = -5.31,
-        Ea = (52430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.310e+45, 's^-1'),
-        n = -9.08,
-        Ea = (67080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (4.870e+23, 's^-1'),
-        n = -3.29,
-        Ea = (51230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.140e+54, 's^-1'),
+            n = -13.74,
+            Ea = (61230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (9.500e+40, 's^-1'),
+            n = -10.18,
+            Ea = (52990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.850e+55, 's^-1'),
+            n = -13.82,
+            Ea = (63040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.000e+42, 's^-1'),
+            n = -10.07,
+            Ea = (53880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.150e+58, 's^-1'),
+            n = -14.03,
+            Ea = (65370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (7.920e+35, 's^-1'),
+            n = -7.68,
+            Ea = (53180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.420e+55, 's^-1'),
+            n = -12.85,
+            Ea = (66370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.100e+32, 's^-1'),
+            n = -6.22,
+            Ea = (52730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.870e+50, 's^-1'),
+            n = -10.89,
+            Ea = (66680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (3.680e+29, 's^-1'),
+            n = -5.31,
+            Ea = (52430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.310e+45, 's^-1'),
+            n = -9.08,
+            Ea = (67080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (4.870e+23, 's^-1'),
+            n = -3.29,
+            Ea = (51230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16187,78 +17465,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.840e+57, 's^-1'),
-        n = -14.12,
-        Ea = (56780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (4.760e+41, 's^-1'),
-        n = -9.85,
-        Ea = (47390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (3.140e+55, 's^-1'),
-        n = -13.24,
-        Ea = (57460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (3.720e+39, 's^-1'),
-        n = -8.95,
-        Ea = (47300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (3.540e+55, 's^-1'),
-        n = -12.93,
-        Ea = (59340.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (1.450e+32, 's^-1'),
-        n = -6.32,
-        Ea = (46030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (6.490e+51, 's^-1'),
-        n = -11.47,
-        Ea = (59960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (3.030e+28, 's^-1'),
-        n = -5.01,
-        Ea = (45400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (4.140e+47, 's^-1'),
-        n = -9.93,
-        Ea = (60640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (5.820e+24, 's^-1'),
-        n = -3.71,
-        Ea = (44740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (2.820e+42, 's^-1'),
-        n = -8.17,
-        Ea = (60720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (4.190e+19, 's^-1'),
-        n = -1.96,
-        Ea = (43630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.840e+57, 's^-1'),
+            n = -14.12,
+            Ea = (56780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (4.760e+41, 's^-1'),
+            n = -9.85,
+            Ea = (47390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.140e+55, 's^-1'),
+            n = -13.24,
+            Ea = (57460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (3.720e+39, 's^-1'),
+            n = -8.95,
+            Ea = (47300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.540e+55, 's^-1'),
+            n = -12.93,
+            Ea = (59340.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (1.450e+32, 's^-1'),
+            n = -6.32,
+            Ea = (46030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.490e+51, 's^-1'),
+            n = -11.47,
+            Ea = (59960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (3.030e+28, 's^-1'),
+            n = -5.01,
+            Ea = (45400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.140e+47, 's^-1'),
+            n = -9.93,
+            Ea = (60640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (5.820e+24, 's^-1'),
+            n = -3.71,
+            Ea = (44740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.820e+42, 's^-1'),
+            n = -8.17,
+            Ea = (60720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (4.190e+19, 's^-1'),
+            n = -1.96,
+            Ea = (43630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16274,78 +17576,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.120e+31, 's^-1'),
-        n = -7.95,
-        Ea = (41520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (5.780e+14, 's^-1'),
-        n = -7.63,
-        Ea = (20440.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (4.940e+92, 's^-1'),
-        n = -26.87,
-        Ea = (64940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.170e+24, 's^-1'),
-        n = -5.26,
-        Ea = (39530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (3.960e+62, 's^-1'),
-        n = -16.81,
-        Ea = (55590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (5.440e+22, 's^-1'),
-        n = -4.41,
-        Ea = (39660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (6.680e+50, 's^-1'),
-        n = -12.52,
-        Ea = (53690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.290e+20, 's^-1'),
-        n = -3.2,
-        Ea = (40060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (7.900e+35, 's^-1'),
-        n = -7.38,
-        Ea = (51140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (4.000e+19, 's^-1'),
-        n = -2.96,
-        Ea = (41060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (2.300e+27, 's^-1'),
-        n = -4.42,
-        Ea = (51930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (4.790e+04, 's^-1'),
-        n = 1.93,
-        Ea = (38490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.120e+31, 's^-1'),
+            n = -7.95,
+            Ea = (41520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (5.780e+14, 's^-1'),
+            n = -7.63,
+            Ea = (20440.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.940e+92, 's^-1'),
+            n = -26.87,
+            Ea = (64940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.170e+24, 's^-1'),
+            n = -5.26,
+            Ea = (39530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.960e+62, 's^-1'),
+            n = -16.81,
+            Ea = (55590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (5.440e+22, 's^-1'),
+            n = -4.41,
+            Ea = (39660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.680e+50, 's^-1'),
+            n = -12.52,
+            Ea = (53690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.290e+20, 's^-1'),
+            n = -3.2,
+            Ea = (40060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.900e+35, 's^-1'),
+            n = -7.38,
+            Ea = (51140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (4.000e+19, 's^-1'),
+            n = -2.96,
+            Ea = (41060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.300e+27, 's^-1'),
+            n = -4.42,
+            Ea = (51930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (4.790e+04, 's^-1'),
+            n = 1.93,
+            Ea = (38490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16359,78 +17685,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.730e+30, 's^-1'),
-        n = -7.11,
-        Ea = (35440.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (4.430e+17, 's^-1'),
-        n = -5.37,
-        Ea = (24600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.710e+72, 's^-1'),
-        n = -20.02,
-        Ea = (52720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.960e+21, 's^-1'),
-        n = -4.0,
-        Ea = (33070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (2.480e+54, 's^-1'),
-        n = -13.85,
-        Ea = (48120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (2.180e+20, 's^-1'),
-        n = -3.35,
-        Ea = (34010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (3.310e+49, 's^-1'),
-        n = -11.88,
-        Ea = (48380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (2.080e+21, 's^-1'),
-        n = -3.28,
-        Ea = (36010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (2.400e+36, 's^-1'),
-        n = -7.35,
-        Ea = (45250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (2.380e+24, 's^-1'),
-        n = -4.11,
-        Ea = (37530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.470e+31, 's^-1'),
-        n = -5.44,
-        Ea = (45500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (7.730e+17, 's^-1'),
-        n = -1.8,
-        Ea = (36450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.730e+30, 's^-1'),
+            n = -7.11,
+            Ea = (35440.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (4.430e+17, 's^-1'),
+            n = -5.37,
+            Ea = (24600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.710e+72, 's^-1'),
+            n = -20.02,
+            Ea = (52720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.960e+21, 's^-1'),
+            n = -4.0,
+            Ea = (33070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.480e+54, 's^-1'),
+            n = -13.85,
+            Ea = (48120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (2.180e+20, 's^-1'),
+            n = -3.35,
+            Ea = (34010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.310e+49, 's^-1'),
+            n = -11.88,
+            Ea = (48380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (2.080e+21, 's^-1'),
+            n = -3.28,
+            Ea = (36010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.400e+36, 's^-1'),
+            n = -7.35,
+            Ea = (45250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (2.380e+24, 's^-1'),
+            n = -4.11,
+            Ea = (37530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.470e+31, 's^-1'),
+            n = -5.44,
+            Ea = (45500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (7.730e+17, 's^-1'),
+            n = -1.8,
+            Ea = (36450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16444,78 +17794,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.530e+51, 's^-1'),
-        n = -13.03,
-        Ea = (55550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (5.470e+40, 's^-1'),
-        n = -10.2,
-        Ea = (49190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.580e+53, 's^-1'),
-        n = -13.15,
-        Ea = (57870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.010e+42, 's^-1'),
-        n = -10.1,
-        Ea = (50610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (5.490e+57, 's^-1'),
-        n = -13.97,
-        Ea = (62920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (3.170e+33, 's^-1'),
-        n = -6.92,
-        Ea = (50310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (2.500e+47, 's^-1'),
-        n = -10.44,
-        Ea = (62170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (8.340e+28, 's^-1'),
-        n = -5.47,
-        Ea = (50180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (8.400e+35, 's^-1'),
-        n = -6.81,
-        Ea = (60330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.490e+25, 's^-1'),
-        n = -4.48,
-        Ea = (49740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (3.650e+34, 's^-1'),
-        n = -6.2,
-        Ea = (65150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (4.280e+10, 's^-1'),
-        n = 0.2,
-        Ea = (47100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.530e+51, 's^-1'),
+            n = -13.03,
+            Ea = (55550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (5.470e+40, 's^-1'),
+            n = -10.2,
+            Ea = (49190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.580e+53, 's^-1'),
+            n = -13.15,
+            Ea = (57870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.010e+42, 's^-1'),
+            n = -10.1,
+            Ea = (50610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.490e+57, 's^-1'),
+            n = -13.97,
+            Ea = (62920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (3.170e+33, 's^-1'),
+            n = -6.92,
+            Ea = (50310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.500e+47, 's^-1'),
+            n = -10.44,
+            Ea = (62170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (8.340e+28, 's^-1'),
+            n = -5.47,
+            Ea = (50180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.400e+35, 's^-1'),
+            n = -6.81,
+            Ea = (60330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.490e+25, 's^-1'),
+            n = -4.48,
+            Ea = (49740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.650e+34, 's^-1'),
+            n = -6.2,
+            Ea = (65150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (4.280e+10, 's^-1'),
+            n = 0.2,
+            Ea = (47100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16529,78 +17903,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.380e+54, 's^-1'),
-        n = -13.54,
-        Ea = (51510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (1.480e+42, 's^-1'),
-        n = -10.09,
-        Ea = (44170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.020e+55, 's^-1'),
-        n = -13.27,
-        Ea = (54360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (5.120e+40, 's^-1'),
-        n = -9.35,
-        Ea = (45320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (3.400e+54, 's^-1'),
-        n = -12.66,
-        Ea = (57640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (4.570e+29, 's^-1'),
-        n = -5.61,
-        Ea = (44060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (4.460e+44, 's^-1'),
-        n = -9.41,
-        Ea = (56850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (3.490e+29, 's^-1'),
-        n = -5.8,
-        Ea = (44590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (4.680e+32, 's^-1'),
-        n = -5.7,
-        Ea = (54740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (3.850e+21, 's^-1'),
-        n = -3.42,
-        Ea = (43120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (4.580e+33, 's^-1'),
-        n = -5.79,
-        Ea = (60970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (7.260e+05, 's^-1'),
-        n = 1.67,
-        Ea = (40280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.380e+54, 's^-1'),
+            n = -13.54,
+            Ea = (51510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (1.480e+42, 's^-1'),
+            n = -10.09,
+            Ea = (44170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.020e+55, 's^-1'),
+            n = -13.27,
+            Ea = (54360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (5.120e+40, 's^-1'),
+            n = -9.35,
+            Ea = (45320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.400e+54, 's^-1'),
+            n = -12.66,
+            Ea = (57640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (4.570e+29, 's^-1'),
+            n = -5.61,
+            Ea = (44060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.460e+44, 's^-1'),
+            n = -9.41,
+            Ea = (56850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (3.490e+29, 's^-1'),
+            n = -5.8,
+            Ea = (44590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.680e+32, 's^-1'),
+            n = -5.7,
+            Ea = (54740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (3.850e+21, 's^-1'),
+            n = -3.42,
+            Ea = (43120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.580e+33, 's^-1'),
+            n = -5.79,
+            Ea = (60970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (7.260e+05, 's^-1'),
+            n = 1.67,
+            Ea = (40280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -16763,66 +18161,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.00132, 0.0395, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.350e+44, 'cm^3/(mol*s)'),
-        n = -10.678,
-        Ea = (8196.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 1)
-        Arrhenius(
-            A = (3.400e+38, 'cm^3/(mol*s)'),
-        n = -32.584,
-        Ea = (136140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 2)
-        Arrhenius(
-            A = (2.110e+57, 'cm^3/(mol*s)'),
-        n = -14.227,
-        Ea = (15147.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 1)
-        Arrhenius(
-            A = (2.250e+29, 'cm^3/(mol*s)'),
-        n = -5.843,
-        Ea = (4242.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 2)
-        Arrhenius(
-            A = (3.260e+61, 'cm^3/(mol*s)'),
-        n = -14.944,
-        Ea = (20161.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.060e+30, 'cm^3/(mol*s)'),
-        n = -5.632,
-        Ea = (5613.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (5.300e+56, 'cm^3/(mol*s)'),
-        n = -13.122,
-        Ea = (20667.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (6.110e+26, 'cm^3/(mol*s)'),
-        n = -4.442,
-        Ea = (5182.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.110e+50, 'cm^3/(mol*s)'),
-        n = -10.803,
-        Ea = (20202.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.730e+23, 'cm^3/(mol*s)'),
-        n = -3.261,
-        Ea = (4598.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.350e+44, 'cm^3/(mol*s)'),
+            n = -10.678,
+            Ea = (8196.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 1)
+            Arrhenius(
+                A = (3.400e+38, 'cm^3/(mol*s)'),
+            n = -32.584,
+            Ea = (136140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 2)
+            ],
+        ),  # at P = 0.00132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.110e+57, 'cm^3/(mol*s)'),
+            n = -14.227,
+            Ea = (15147.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 1)
+            Arrhenius(
+                A = (2.250e+29, 'cm^3/(mol*s)'),
+            n = -5.843,
+            Ea = (4242.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 2)
+            ],
+        ),  # at P = 0.0395 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.260e+61, 'cm^3/(mol*s)'),
+            n = -14.944,
+            Ea = (20161.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.060e+30, 'cm^3/(mol*s)'),
+            n = -5.632,
+            Ea = (5613.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.300e+56, 'cm^3/(mol*s)'),
+            n = -13.122,
+            Ea = (20667.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (6.110e+26, 'cm^3/(mol*s)'),
+            n = -4.442,
+            Ea = (5182.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.110e+50, 'cm^3/(mol*s)'),
+            n = -10.803,
+            Ea = (20202.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.730e+23, 'cm^3/(mol*s)'),
+            n = -3.261,
+            Ea = (4598.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -17294,66 +18712,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.090e+146, 'cm^3/(mol*s)'),
-        n = -45.9,
-        Ea = (31282.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (6.190e+08, 'cm^3/(mol*s)'),
-        n = 0.878,
-        Ea = (11187.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.260e+47, 'cm^3/(mol*s)'),
-        n = -12.4,
-        Ea = (8203.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.120e+14, 'cm^3/(mol*s)'),
-        n = -0.531,
-        Ea = (13897.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.300e+23, 'cm^3/(mol*s)'),
-        n = -4.03,
-        Ea = (5089.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.070e+14, 'cm^3/(mol*s)'),
-        n = -0.4,
-        Ea = (15158.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.940e-18, 'cm^3/(mol*s)'),
-        n = 8.88,
-        Ea = (-6200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.020e+21, 'cm^3/(mol*s)'),
-        n = -2.26,
-        Ea = (18554.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.580e-15, 'cm^3/(mol*s)'),
-        n = 7.8,
-        Ea = (-3431.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.050e+15, 'cm^3/(mol*s)'),
-        n = -0.486,
-        Ea = (15877.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.090e+146, 'cm^3/(mol*s)'),
+            n = -45.9,
+            Ea = (31282.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (6.190e+08, 'cm^3/(mol*s)'),
+            n = 0.878,
+            Ea = (11187.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+47, 'cm^3/(mol*s)'),
+            n = -12.4,
+            Ea = (8203.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.120e+14, 'cm^3/(mol*s)'),
+            n = -0.531,
+            Ea = (13897.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.300e+23, 'cm^3/(mol*s)'),
+            n = -4.03,
+            Ea = (5089.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.070e+14, 'cm^3/(mol*s)'),
+            n = -0.4,
+            Ea = (15158.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.940e-18, 'cm^3/(mol*s)'),
+            n = 8.88,
+            Ea = (-6200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.020e+21, 'cm^3/(mol*s)'),
+            n = -2.26,
+            Ea = (18554.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.580e-15, 'cm^3/(mol*s)'),
+            n = 7.8,
+            Ea = (-3431.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.050e+15, 'cm^3/(mol*s)'),
+            n = -0.486,
+            Ea = (15877.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -20923,66 +22361,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.000e+64, 'cm^3/(mol*s)'),
-        n = -15.02,
-        Ea = (23890.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.850e+40, 'cm^3/(mol*s)'),
-        n = -8.59,
-        Ea = (6466.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.400e+61, 'cm^3/(mol*s)'),
-        n = -13.84,
-        Ea = (24846.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.370e+34, 'cm^3/(mol*s)'),
-        n = -6.64,
-        Ea = (5193.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.000e+58, 'cm^3/(mol*s)'),
-        n = -12.7,
-        Ea = (25947.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (9.060e+29, 'cm^3/(mol*s)'),
-        n = -5.1,
-        Ea = (4172.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.680e+53, 'cm^3/(mol*s)'),
-        n = -11.13,
-        Ea = (25910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.780e+25, 'cm^3/(mol*s)'),
-        n = -3.68,
-        Ea = (3143.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.890e+44, 'cm^3/(mol*s)'),
-        n = -8.62,
-        Ea = (22842.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.100e+21, 'cm^3/(mol*s)'),
-        n = -2.16,
-        Ea = (1917.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.000e+64, 'cm^3/(mol*s)'),
+            n = -15.02,
+            Ea = (23890.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.850e+40, 'cm^3/(mol*s)'),
+            n = -8.59,
+            Ea = (6466.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.400e+61, 'cm^3/(mol*s)'),
+            n = -13.84,
+            Ea = (24846.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.370e+34, 'cm^3/(mol*s)'),
+            n = -6.64,
+            Ea = (5193.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.000e+58, 'cm^3/(mol*s)'),
+            n = -12.7,
+            Ea = (25947.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (9.060e+29, 'cm^3/(mol*s)'),
+            n = -5.1,
+            Ea = (4172.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.680e+53, 'cm^3/(mol*s)'),
+            n = -11.13,
+            Ea = (25910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.780e+25, 'cm^3/(mol*s)'),
+            n = -3.68,
+            Ea = (3143.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.890e+44, 'cm^3/(mol*s)'),
+            n = -8.62,
+            Ea = (22842.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.100e+21, 'cm^3/(mol*s)'),
+            n = -2.16,
+            Ea = (1917.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21004,66 +22462,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.630e+57, 'cm^3/(mol*s)'),
-        n = -14.37,
-        Ea = (16568.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.510e+45, 'cm^3/(mol*s)'),
-        n = -11.46,
-        Ea = (6416.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (2.200e+62, 'cm^3/(mol*s)'),
-        n = -15.25,
-        Ea = (19327.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.970e+48, 'cm^3/(mol*s)'),
-        n = -11.72,
-        Ea = (7674.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.640e+60, 'cm^3/(mol*s)'),
-        n = -14.23,
-        Ea = (20781.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.060e+42, 'cm^3/(mol*s)'),
-        n = -9.47,
-        Ea = (6817.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (9.540e+56, 'cm^3/(mol*s)'),
-        n = -12.72,
-        Ea = (22415.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.280e+34, 'cm^3/(mol*s)'),
-        n = -6.72,
-        Ea = (5190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.460e+49, 'cm^3/(mol*s)'),
-        n = -10.31,
-        Ea = (21925.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.650e+26, 'cm^3/(mol*s)'),
-        n = -4.09,
-        Ea = (3350.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.630e+57, 'cm^3/(mol*s)'),
+            n = -14.37,
+            Ea = (16568.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.510e+45, 'cm^3/(mol*s)'),
+            n = -11.46,
+            Ea = (6416.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.200e+62, 'cm^3/(mol*s)'),
+            n = -15.25,
+            Ea = (19327.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.970e+48, 'cm^3/(mol*s)'),
+            n = -11.72,
+            Ea = (7674.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.640e+60, 'cm^3/(mol*s)'),
+            n = -14.23,
+            Ea = (20781.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.060e+42, 'cm^3/(mol*s)'),
+            n = -9.47,
+            Ea = (6817.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.540e+56, 'cm^3/(mol*s)'),
+            n = -12.72,
+            Ea = (22415.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.280e+34, 'cm^3/(mol*s)'),
+            n = -6.72,
+            Ea = (5190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.460e+49, 'cm^3/(mol*s)'),
+            n = -10.31,
+            Ea = (21925.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.650e+26, 'cm^3/(mol*s)'),
+            n = -4.09,
+            Ea = (3350.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -21078,66 +22556,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.820e+56, 'cm^3/(mol*s)'),
-        n = -14.28,
-        Ea = (16407.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.950e+45, 'cm^3/(mol*s)'),
-        n = -11.4,
-        Ea = (6309.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.240e+62, 'cm^3/(mol*s)'),
-        n = -15.22,
-        Ea = (19112.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.650e+48, 'cm^3/(mol*s)'),
-        n = -11.75,
-        Ea = (7584.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (3.770e+60, 'cm^3/(mol*s)'),
-        n = -14.24,
-        Ea = (20603.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (4.280e+42, 'cm^3/(mol*s)'),
-        n = -9.54,
-        Ea = (6789.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (9.100e+56, 'cm^3/(mol*s)'),
-        n = -12.74,
-        Ea = (22284.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.440e+34, 'cm^3/(mol*s)'),
-        n = -6.79,
-        Ea = (5170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.390e+49, 'cm^3/(mol*s)'),
-        n = -10.35,
-        Ea = (21902.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (5.110e+26, 'cm^3/(mol*s)'),
-        n = -4.13,
-        Ea = (3313.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.820e+56, 'cm^3/(mol*s)'),
+            n = -14.28,
+            Ea = (16407.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.950e+45, 'cm^3/(mol*s)'),
+            n = -11.4,
+            Ea = (6309.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.240e+62, 'cm^3/(mol*s)'),
+            n = -15.22,
+            Ea = (19112.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.650e+48, 'cm^3/(mol*s)'),
+            n = -11.75,
+            Ea = (7584.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.770e+60, 'cm^3/(mol*s)'),
+            n = -14.24,
+            Ea = (20603.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (4.280e+42, 'cm^3/(mol*s)'),
+            n = -9.54,
+            Ea = (6789.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.100e+56, 'cm^3/(mol*s)'),
+            n = -12.74,
+            Ea = (22284.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.440e+34, 'cm^3/(mol*s)'),
+            n = -6.79,
+            Ea = (5170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.390e+49, 'cm^3/(mol*s)'),
+            n = -10.35,
+            Ea = (21902.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (5.110e+26, 'cm^3/(mol*s)'),
+            n = -4.13,
+            Ea = (3313.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -21149,66 +22647,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.960e+60, 'cm^3/(mol*s)'),
-        n = -15.16,
-        Ea = (17958.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.490e+48, 'cm^3/(mol*s)'),
-        n = -11.99,
-        Ea = (7203.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.200e+62, 'cm^3/(mol*s)'),
-        n = -15.13,
-        Ea = (20123.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.770e+46, 'cm^3/(mol*s)'),
-        n = -11.09,
-        Ea = (7630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.310e+60, 'cm^3/(mol*s)'),
-        n = -14.03,
-        Ea = (21860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.090e+40, 'cm^3/(mol*s)'),
-        n = -8.66,
-        Ea = (6448.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.690e+54, 'cm^3/(mol*s)'),
-        n = -11.97,
-        Ea = (22107.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.380e+31, 'cm^3/(mol*s)'),
-        n = -5.73,
-        Ea = (4506.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.150e+50, 'cm^3/(mol*s)'),
-        n = -10.37,
-        Ea = (23293.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (5.690e+25, 'cm^3/(mol*s)'),
-        n = -3.83,
-        Ea = (3250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.960e+60, 'cm^3/(mol*s)'),
+            n = -15.16,
+            Ea = (17958.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.490e+48, 'cm^3/(mol*s)'),
+            n = -11.99,
+            Ea = (7203.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.200e+62, 'cm^3/(mol*s)'),
+            n = -15.13,
+            Ea = (20123.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.770e+46, 'cm^3/(mol*s)'),
+            n = -11.09,
+            Ea = (7630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.310e+60, 'cm^3/(mol*s)'),
+            n = -14.03,
+            Ea = (21860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.090e+40, 'cm^3/(mol*s)'),
+            n = -8.66,
+            Ea = (6448.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.690e+54, 'cm^3/(mol*s)'),
+            n = -11.97,
+            Ea = (22107.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.380e+31, 'cm^3/(mol*s)'),
+            n = -5.73,
+            Ea = (4506.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.150e+50, 'cm^3/(mol*s)'),
+            n = -10.37,
+            Ea = (23293.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (5.690e+25, 'cm^3/(mol*s)'),
+            n = -3.83,
+            Ea = (3250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21248,66 +22766,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.600e+66, 's^-1'),
-        n = -15.84,
-        Ea = (87387.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.910e+43, 's^-1'),
-        n = -9.67,
-        Ea = (71470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.170e+67, 's^-1'),
-        n = -15.76,
-        Ea = (90989.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.920e+41, 's^-1'),
-        n = -8.87,
-        Ea = (71601.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.150e+68, 's^-1'),
-        n = -15.6,
-        Ea = (95345.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (8.930e+40, 's^-1'),
-        n = -8.32,
-        Ea = (73420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.330e+69, 's^-1'),
-        n = -15.66,
-        Ea = (101560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (6.760e+41, 's^-1'),
-        n = -8.29,
-        Ea = (75727.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (8.350e+64, 's^-1'),
-        n = -13.97,
-        Ea = (102660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.470e+34, 's^-1'),
-        n = -5.92,
-        Ea = (73409.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.600e+66, 's^-1'),
+            n = -15.84,
+            Ea = (87387.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.910e+43, 's^-1'),
+            n = -9.67,
+            Ea = (71470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.170e+67, 's^-1'),
+            n = -15.76,
+            Ea = (90989.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.920e+41, 's^-1'),
+            n = -8.87,
+            Ea = (71601.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.150e+68, 's^-1'),
+            n = -15.6,
+            Ea = (95345.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (8.930e+40, 's^-1'),
+            n = -8.32,
+            Ea = (73420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.330e+69, 's^-1'),
+            n = -15.66,
+            Ea = (101560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (6.760e+41, 's^-1'),
+            n = -8.29,
+            Ea = (75727.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.350e+64, 's^-1'),
+            n = -13.97,
+            Ea = (102660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.470e+34, 's^-1'),
+            n = -5.92,
+            Ea = (73409.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21321,66 +22859,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.330e+63, 's^-1'),
-        n = -14.55,
-        Ea = (103320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.130e+40, 's^-1'),
-        n = -8.37,
-        Ea = (85836.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (7.030e+63, 's^-1'),
-        n = -14.37,
-        Ea = (107160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.060e+41, 's^-1'),
-        n = -8.33,
-        Ea = (88499.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.070e+64, 's^-1'),
-        n = -14.29,
-        Ea = (112340.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (8.230e+43, 's^-1'),
-        n = -8.88,
-        Ea = (92907.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (4.920e+61, 's^-1'),
-        n = -13.15,
-        Ea = (114870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.270e+39, 's^-1'),
-        n = -7.33,
-        Ea = (93401.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.820e+57, 's^-1'),
-        n = -11.73,
-        Ea = (118250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.450e+28, 's^-1'),
-        n = -4.02,
-        Ea = (90995.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.330e+63, 's^-1'),
+            n = -14.55,
+            Ea = (103320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.130e+40, 's^-1'),
+            n = -8.37,
+            Ea = (85836.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.030e+63, 's^-1'),
+            n = -14.37,
+            Ea = (107160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.060e+41, 's^-1'),
+            n = -8.33,
+            Ea = (88499.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.070e+64, 's^-1'),
+            n = -14.29,
+            Ea = (112340.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (8.230e+43, 's^-1'),
+            n = -8.88,
+            Ea = (92907.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.920e+61, 's^-1'),
+            n = -13.15,
+            Ea = (114870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.270e+39, 's^-1'),
+            n = -7.33,
+            Ea = (93401.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.820e+57, 's^-1'),
+            n = -11.73,
+            Ea = (118250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.450e+28, 's^-1'),
+            n = -4.02,
+            Ea = (90995.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21411,31 +22969,39 @@ entry(
         n = 0.474,
         Ea = (5431.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 1.0 atm
-        Arrhenius(
-            A = (9.260e+22, 'cm^3/(mol*s)'),
-        n = -2.55,
-        Ea = (12898.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.240e+05, 'cm^3/(mol*s)'),
-        n = 2.515,
-        Ea = (3679.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.320e+23, 'cm^3/(mol*s)'),
-        n = -2.425,
-        Ea = (16500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.510e+03, 'cm^3/(mol*s)'),
-        n = 2.909,
-        Ea = (3981.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        ),  # at P = 1 atm
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.260e+22, 'cm^3/(mol*s)'),
+            n = -2.55,
+            Ea = (12898.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.240e+05, 'cm^3/(mol*s)'),
+            n = 2.515,
+            Ea = (3679.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+23, 'cm^3/(mol*s)'),
+            n = -2.425,
+            Ea = (16500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.510e+03, 'cm^3/(mol*s)'),
+            n = 2.909,
+            Ea = (3981.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21500,114 +23066,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0013, 0.01, 0.013, 0.025, 0.1, 0.132, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.690e+07, 'cm^3/(mol*s)'),
-        n = 1.42,
-        Ea = (2708.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 1)
-        Arrhenius(
-            A = (1.290e+06, 'cm^3/(mol*s)'),
-        n = 1.65,
-        Ea = (1233.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 2)
-        Arrhenius(
-            A = (3.760e+08, 'cm^3/(mol*s)'),
-        n = 1.21,
-        Ea = (3068.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.820e+04, 'cm^3/(mol*s)'),
-        n = 2.1,
-        Ea = (1162.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.200e+09, 'cm^3/(mol*s)'),
-        n = 1.06,
-        Ea = (3326.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 1)
-        Arrhenius(
-            A = (2.040e+03, 'cm^3/(mol*s)'),
-        n = 2.48,
-        Ea = (1128.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 2)
-        Arrhenius(
-            A = (1.630e+10, 'cm^3/(mol*s)'),
-        n = 0.72,
-        Ea = (3950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 1)
-        Arrhenius(
-            A = (2.880e+02, 'cm^3/(mol*s)'),
-        n = 2.8,
-        Ea = (1152.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 2)
-        Arrhenius(
-            A = (2.090e+12, 'cm^3/(mol*s)'),
-        n = 0.13,
-        Ea = (5407.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.400e+01, 'cm^3/(mol*s)'),
-        n = 3.21,
-        Ea = (1208.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.130e+12, 'cm^3/(mol*s)'),
-        n = 0.02,
-        Ea = (5723.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 1)
-        Arrhenius(
-            A = (7.710e+00, 'cm^3/(mol*s)'),
-        n = 3.29,
-        Ea = (1216.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 2)
-        Arrhenius(
-            A = (8.730e+20, 'cm^3/(mol*s)'),
-        n = -2.35,
-        Ea = (11290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.130e+04, 'cm^3/(mol*s)'),
-        n = 2.5,
-        Ea = (3238.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.270e-02, 'cm^3/(mol*s)'),
-        n = 4.03,
-        Ea = (1952.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.420e+19, 'cm^3/(mol*s)'),
-        n = -1.74,
-        Ea = (13107.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.500e+22, 'cm^3/(mol*s)'),
-        n = -2.58,
-        Ea = (19256.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (3.300e-01, 'cm^3/(mol*s)'),
-        n = 3.7,
-        Ea = (3665.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.690e+07, 'cm^3/(mol*s)'),
+            n = 1.42,
+            Ea = (2708.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 1)
+            Arrhenius(
+                A = (1.290e+06, 'cm^3/(mol*s)'),
+            n = 1.65,
+            Ea = (1233.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 2)
+            ],
+        ),  # at P = 0.0013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.760e+08, 'cm^3/(mol*s)'),
+            n = 1.21,
+            Ea = (3068.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.820e+04, 'cm^3/(mol*s)'),
+            n = 2.1,
+            Ea = (1162.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.200e+09, 'cm^3/(mol*s)'),
+            n = 1.06,
+            Ea = (3326.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 1)
+            Arrhenius(
+                A = (2.040e+03, 'cm^3/(mol*s)'),
+            n = 2.48,
+            Ea = (1128.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 2)
+            ],
+        ),  # at P = 0.013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.630e+10, 'cm^3/(mol*s)'),
+            n = 0.72,
+            Ea = (3950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 1)
+            Arrhenius(
+                A = (2.880e+02, 'cm^3/(mol*s)'),
+            n = 2.8,
+            Ea = (1152.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 2)
+            ],
+        ),  # at P = 0.025 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.090e+12, 'cm^3/(mol*s)'),
+            n = 0.13,
+            Ea = (5407.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.400e+01, 'cm^3/(mol*s)'),
+            n = 3.21,
+            Ea = (1208.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.130e+12, 'cm^3/(mol*s)'),
+            n = 0.02,
+            Ea = (5723.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 1)
+            Arrhenius(
+                A = (7.710e+00, 'cm^3/(mol*s)'),
+            n = 3.29,
+            Ea = (1216.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 2)
+            ],
+        ),  # at P = 0.132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.730e+20, 'cm^3/(mol*s)'),
+            n = -2.35,
+            Ea = (11290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.130e+04, 'cm^3/(mol*s)'),
+            n = 2.5,
+            Ea = (3238.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.270e-02, 'cm^3/(mol*s)'),
+            n = 4.03,
+            Ea = (1952.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.420e+19, 'cm^3/(mol*s)'),
+            n = -1.74,
+            Ea = (13107.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.500e+22, 'cm^3/(mol*s)'),
+            n = -2.58,
+            Ea = (19256.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (3.300e-01, 'cm^3/(mol*s)'),
+            n = 3.7,
+            Ea = (3665.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21624,114 +23226,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0013, 0.01, 0.013, 0.025, 0.1, 0.132, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (9.340e+03, 'cm^3/(mol*s)'),
-        n = 2.35,
-        Ea = (2635.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 1)
-        Arrhenius(
-            A = (2.870e+00, 'cm^3/(mol*s)'),
-        n = 2.92,
-        Ea = (625.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 2)
-        Arrhenius(
-            A = (4.080e+04, 'cm^3/(mol*s)'),
-        n = 2.17,
-        Ea = (3048.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.840e-01, 'cm^3/(mol*s)'),
-        n = 2.98,
-        Ea = (704.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (6.440e+04, 'cm^3/(mol*s)'),
-        n = 2.11,
-        Ea = (3186.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 1)
-        Arrhenius(
-            A = (3.130e-01, 'cm^3/(mol*s)'),
-        n = 3.04,
-        Ea = (721.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 2)
-        Arrhenius(
-            A = (2.570e+05, 'cm^3/(mol*s)'),
-        n = 1.94,
-        Ea = (3598.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 1)
-        Arrhenius(
-            A = (9.340e-03, 'cm^3/(mol*s)'),
-        n = 3.62,
-        Ea = (677.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 2)
-        Arrhenius(
-            A = (1.510e+07, 'cm^3/(mol*s)'),
-        n = 1.44,
-        Ea = (4816.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (4.640e-05, 'cm^3/(mol*s)'),
-        n = 4.48,
-        Ea = (687.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (3.280e+07, 'cm^3/(mol*s)'),
-        n = 1.35,
-        Ea = (5084.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 1)
-        Arrhenius(
-            A = (2.710e-05, 'cm^3/(mol*s)'),
-        n = 4.56,
-        Ea = (707.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 2)
-        Arrhenius(
-            A = (1.550e+10, 'cm^3/(mol*s)'),
-        n = 0.62,
-        Ea = (7544.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (7.650e-07, 'cm^3/(mol*s)'),
-        n = 5.05,
-        Ea = (874.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.480e-05, 'cm^3/(mol*s)'),
-        n = 4.75,
-        Ea = (2168.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.640e+15, 'cm^3/(mol*s)'),
-        n = -0.8,
-        Ea = (12728.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.850e+19, 'cm^3/(mol*s)'),
-        n = -1.85,
-        Ea = (19219.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.870e-04, 'cm^3/(mol*s)'),
-        n = 4.32,
-        Ea = (4020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.340e+03, 'cm^3/(mol*s)'),
+            n = 2.35,
+            Ea = (2635.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 1)
+            Arrhenius(
+                A = (2.870e+00, 'cm^3/(mol*s)'),
+            n = 2.92,
+            Ea = (625.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 2)
+            ],
+        ),  # at P = 0.0013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.080e+04, 'cm^3/(mol*s)'),
+            n = 2.17,
+            Ea = (3048.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.840e-01, 'cm^3/(mol*s)'),
+            n = 2.98,
+            Ea = (704.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.440e+04, 'cm^3/(mol*s)'),
+            n = 2.11,
+            Ea = (3186.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 1)
+            Arrhenius(
+                A = (3.130e-01, 'cm^3/(mol*s)'),
+            n = 3.04,
+            Ea = (721.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 2)
+            ],
+        ),  # at P = 0.013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.570e+05, 'cm^3/(mol*s)'),
+            n = 1.94,
+            Ea = (3598.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 1)
+            Arrhenius(
+                A = (9.340e-03, 'cm^3/(mol*s)'),
+            n = 3.62,
+            Ea = (677.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 2)
+            ],
+        ),  # at P = 0.025 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.510e+07, 'cm^3/(mol*s)'),
+            n = 1.44,
+            Ea = (4816.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (4.640e-05, 'cm^3/(mol*s)'),
+            n = 4.48,
+            Ea = (687.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.280e+07, 'cm^3/(mol*s)'),
+            n = 1.35,
+            Ea = (5084.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 1)
+            Arrhenius(
+                A = (2.710e-05, 'cm^3/(mol*s)'),
+            n = 4.56,
+            Ea = (707.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 2)
+            ],
+        ),  # at P = 0.132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.550e+10, 'cm^3/(mol*s)'),
+            n = 0.62,
+            Ea = (7544.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (7.650e-07, 'cm^3/(mol*s)'),
+            n = 5.05,
+            Ea = (874.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.480e-05, 'cm^3/(mol*s)'),
+            n = 4.75,
+            Ea = (2168.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.640e+15, 'cm^3/(mol*s)'),
+            n = -0.8,
+            Ea = (12728.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.850e+19, 'cm^3/(mol*s)'),
+            n = -1.85,
+            Ea = (19219.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.870e-04, 'cm^3/(mol*s)'),
+            n = 4.32,
+            Ea = (4020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21899,66 +23537,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.00132, 0.0395, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.210e+61, 'cm^3/(mol*s)'),
-        n = -15.25,
-        Ea = (20076.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 1)
-        Arrhenius(
-            A = (2.800e+38, 'cm^3/(mol*s)'),
-        n = -8.67,
-        Ea = (8035.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 2)
-        Arrhenius(
-            A = (1.240e+52, 'cm^3/(mol*s)'),
-        n = -12.02,
-        Ea = (17839.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 1)
-        Arrhenius(
-            A = (6.930e+36, 'cm^3/(mol*s)'),
-        n = -8.19,
-        Ea = (7462.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 2)
-        Arrhenius(
-            A = (4.670e+51, 'cm^3/(mol*s)'),
-        n = -11.45,
-        Ea = (21340.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.320e+30, 'cm^3/(mol*s)'),
-        n = -5.78,
-        Ea = (6913.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.750e+48, 'cm^3/(mol*s)'),
-        n = -10.27,
-        Ea = (22511.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.290e+26, 'cm^3/(mol*s)'),
-        n = -4.32,
-        Ea = (6163.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.230e+43, 'cm^3/(mol*s)'),
-        n = -8.61,
-        Ea = (22522.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.380e+21, 'cm^3/(mol*s)'),
-        n = -2.71,
-        Ea = (5187.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.210e+61, 'cm^3/(mol*s)'),
+            n = -15.25,
+            Ea = (20076.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 1)
+            Arrhenius(
+                A = (2.800e+38, 'cm^3/(mol*s)'),
+            n = -8.67,
+            Ea = (8035.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 2)
+            ],
+        ),  # at P = 0.00132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.240e+52, 'cm^3/(mol*s)'),
+            n = -12.02,
+            Ea = (17839.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 1)
+            Arrhenius(
+                A = (6.930e+36, 'cm^3/(mol*s)'),
+            n = -8.19,
+            Ea = (7462.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 2)
+            ],
+        ),  # at P = 0.0395 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.670e+51, 'cm^3/(mol*s)'),
+            n = -11.45,
+            Ea = (21340.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.320e+30, 'cm^3/(mol*s)'),
+            n = -5.78,
+            Ea = (6913.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.750e+48, 'cm^3/(mol*s)'),
+            n = -10.27,
+            Ea = (22511.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.290e+26, 'cm^3/(mol*s)'),
+            n = -4.32,
+            Ea = (6163.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.230e+43, 'cm^3/(mol*s)'),
+            n = -8.61,
+            Ea = (22522.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.380e+21, 'cm^3/(mol*s)'),
+            n = -2.71,
+            Ea = (5187.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -21973,66 +23631,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.00132, 0.0395, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.440e+102, 'cm^3/(mol*s)'),
-        n = -27.51,
-        Ea = (51768.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 1)
-        Arrhenius(
-            A = (1.100e+54, 'cm^3/(mol*s)'),
-        n = -14.29,
-        Ea = (10809.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00132 atm (term 2)
-        Arrhenius(
-            A = (1.550e+53, 'cm^3/(mol*s)'),
-        n = -13.1,
-        Ea = (14472.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 1)
-        Arrhenius(
-            A = (9.880e+44, 'cm^3/(mol*s)'),
-        n = -11.21,
-        Ea = (8212.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0395 atm (term 2)
-        Arrhenius(
-            A = (1.900e+53, 'cm^3/(mol*s)'),
-        n = -12.59,
-        Ea = (16726.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.810e+40, 'cm^3/(mol*s)'),
-        n = -9.42,
-        Ea = (7850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.950e+51, 'cm^3/(mol*s)'),
-        n = -11.82,
-        Ea = (18286.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.600e+35, 'cm^3/(mol*s)'),
-        n = -7.57,
-        Ea = (7147.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.210e+52, 'cm^3/(mol*s)'),
-        n = -11.64,
-        Ea = (22262.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (9.880e+29, 'cm^3/(mol*s)'),
-        n = -5.53,
-        Ea = (6581.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.440e+102, 'cm^3/(mol*s)'),
+            n = -27.51,
+            Ea = (51768.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 1)
+            Arrhenius(
+                A = (1.100e+54, 'cm^3/(mol*s)'),
+            n = -14.29,
+            Ea = (10809.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00132 atm (term 2)
+            ],
+        ),  # at P = 0.00132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.550e+53, 'cm^3/(mol*s)'),
+            n = -13.1,
+            Ea = (14472.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 1)
+            Arrhenius(
+                A = (9.880e+44, 'cm^3/(mol*s)'),
+            n = -11.21,
+            Ea = (8212.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0395 atm (term 2)
+            ],
+        ),  # at P = 0.0395 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.900e+53, 'cm^3/(mol*s)'),
+            n = -12.59,
+            Ea = (16726.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.810e+40, 'cm^3/(mol*s)'),
+            n = -9.42,
+            Ea = (7850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.950e+51, 'cm^3/(mol*s)'),
+            n = -11.82,
+            Ea = (18286.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.600e+35, 'cm^3/(mol*s)'),
+            n = -7.57,
+            Ea = (7147.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.210e+52, 'cm^3/(mol*s)'),
+            n = -11.64,
+            Ea = (22262.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (9.880e+29, 'cm^3/(mol*s)'),
+            n = -5.53,
+            Ea = (6581.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -22428,66 +24106,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.780e+16, 'cm^3/(mol*s)'),
-        n = -0.82,
-        Ea = (770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (6.610e+00, 'cm^3/(mol*s)'),
-        n = 3.43,
-        Ea = (-5164.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (4.440e+21, 'cm^3/(mol*s)'),
-        n = -2.38,
-        Ea = (3522.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (1.550e+12, 'cm^3/(mol*s)'),
-        n = 0.41,
-        Ea = (-461.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.090e+30, 'cm^3/(mol*s)'),
-        n = -4.72,
-        Ea = (10344.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.940e+13, 'cm^3/(mol*s)'),
-        n = 0.14,
-        Ea = (1059.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (8.400e+28, 'cm^3/(mol*s)'),
-        n = -4.17,
-        Ea = (13785.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.320e+10, 'cm^3/(mol*s)'),
-        n = 0.91,
-        Ea = (988.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (9.480e+28, 'cm^3/(mol*s)'),
-        n = -4.02,
-        Ea = (18931.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.540e+06, 'cm^3/(mol*s)'),
-        n = 2.06,
-        Ea = (546.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.780e+16, 'cm^3/(mol*s)'),
+            n = -0.82,
+            Ea = (770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (6.610e+00, 'cm^3/(mol*s)'),
+            n = 3.43,
+            Ea = (-5164.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.440e+21, 'cm^3/(mol*s)'),
+            n = -2.38,
+            Ea = (3522.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (1.550e+12, 'cm^3/(mol*s)'),
+            n = 0.41,
+            Ea = (-461.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.090e+30, 'cm^3/(mol*s)'),
+            n = -4.72,
+            Ea = (10344.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.940e+13, 'cm^3/(mol*s)'),
+            n = 0.14,
+            Ea = (1059.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.400e+28, 'cm^3/(mol*s)'),
+            n = -4.17,
+            Ea = (13785.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.320e+10, 'cm^3/(mol*s)'),
+            n = 0.91,
+            Ea = (988.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.480e+28, 'cm^3/(mol*s)'),
+            n = -4.02,
+            Ea = (18931.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.540e+06, 'cm^3/(mol*s)'),
+            n = 2.06,
+            Ea = (546.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -22502,66 +24200,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.470e+16, 'cm^3/(mol*s)'),
-        n = -0.84,
-        Ea = (711.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.530e+02, 'cm^3/(mol*s)'),
-        n = 2.94,
-        Ea = (-4342.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.470e+21, 'cm^3/(mol*s)'),
-        n = -2.26,
-        Ea = (3180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.310e+11, 'cm^3/(mol*s)'),
-        n = 0.59,
-        Ea = (-749.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (1.750e+30, 'cm^3/(mol*s)'),
-        n = -4.82,
-        Ea = (10284.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.590e+13, 'cm^3/(mol*s)'),
-        n = 0.16,
-        Ea = (963.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (7.230e+28, 'cm^3/(mol*s)'),
-        n = -4.17,
-        Ea = (13614.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.240e+10, 'cm^3/(mol*s)'),
-        n = 0.98,
-        Ea = (842.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.740e+28, 'cm^3/(mol*s)'),
-        n = -3.92,
-        Ea = (18561.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.360e+06, 'cm^3/(mol*s)'),
-        n = 2.06,
-        Ea = (447.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.470e+16, 'cm^3/(mol*s)'),
+            n = -0.84,
+            Ea = (711.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.530e+02, 'cm^3/(mol*s)'),
+            n = 2.94,
+            Ea = (-4342.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.470e+21, 'cm^3/(mol*s)'),
+            n = -2.26,
+            Ea = (3180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.310e+11, 'cm^3/(mol*s)'),
+            n = 0.59,
+            Ea = (-749.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.750e+30, 'cm^3/(mol*s)'),
+            n = -4.82,
+            Ea = (10284.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.590e+13, 'cm^3/(mol*s)'),
+            n = 0.16,
+            Ea = (963.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.230e+28, 'cm^3/(mol*s)'),
+            n = -4.17,
+            Ea = (13614.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.240e+10, 'cm^3/(mol*s)'),
+            n = 0.98,
+            Ea = (842.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.740e+28, 'cm^3/(mol*s)'),
+            n = -3.92,
+            Ea = (18561.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.360e+06, 'cm^3/(mol*s)'),
+            n = 2.06,
+            Ea = (447.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -22599,66 +24317,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.220e+16, 'cm^3/(mol*s)'),
-        n = -0.72,
-        Ea = (4920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (9.480e+13, 'cm^3/(mol*s)'),
-        n = -0.11,
-        Ea = (599.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (6.970e+15, 'cm^3/(mol*s)'),
-        n = -0.47,
-        Ea = (3543.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (2.680e+14, 'cm^3/(mol*s)'),
-        n = -0.34,
-        Ea = (1032.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (4.010e+22, 'cm^3/(mol*s)'),
-        n = -2.39,
-        Ea = (8462.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.580e+10, 'cm^3/(mol*s)'),
-        n = 1.06,
-        Ea = (1014.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (3.390e+25, 'cm^3/(mol*s)'),
-        n = -3.07,
-        Ea = (13482.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.150e+09, 'cm^3/(mol*s)'),
-        n = 1.29,
-        Ea = (1566.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.800e+26, 'cm^3/(mol*s)'),
-        n = -3.29,
-        Ea = (18849.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.530e+02, 'cm^3/(mol*s)'),
-        n = 3.2,
-        Ea = (662.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.220e+16, 'cm^3/(mol*s)'),
+            n = -0.72,
+            Ea = (4920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (9.480e+13, 'cm^3/(mol*s)'),
+            n = -0.11,
+            Ea = (599.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.970e+15, 'cm^3/(mol*s)'),
+            n = -0.47,
+            Ea = (3543.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (2.680e+14, 'cm^3/(mol*s)'),
+            n = -0.34,
+            Ea = (1032.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.010e+22, 'cm^3/(mol*s)'),
+            n = -2.39,
+            Ea = (8462.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.580e+10, 'cm^3/(mol*s)'),
+            n = 1.06,
+            Ea = (1014.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.390e+25, 'cm^3/(mol*s)'),
+            n = -3.07,
+            Ea = (13482.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.150e+09, 'cm^3/(mol*s)'),
+            n = 1.29,
+            Ea = (1566.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.800e+26, 'cm^3/(mol*s)'),
+            n = -3.29,
+            Ea = (18849.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.530e+02, 'cm^3/(mol*s)'),
+            n = 3.2,
+            Ea = (662.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -22673,66 +24411,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.430e+16, 'cm^3/(mol*s)'),
-        n = -0.59,
-        Ea = (4573.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (4.310e+13, 'cm^3/(mol*s)'),
-        n = -0.01,
-        Ea = (435.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.760e+15, 'cm^3/(mol*s)'),
-        n = -0.314,
-        Ea = (3087.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (9.210e+13, 'cm^3/(mol*s)'),
-        n = -0.22,
-        Ea = (782.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.090e+22, 'cm^3/(mol*s)'),
-        n = -2.34,
-        Ea = (8157.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (9.240e+09, 'cm^3/(mol*s)'),
-        n = 1.12,
-        Ea = (844.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.760e+25, 'cm^3/(mol*s)'),
-        n = -3.01,
-        Ea = (13177.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (4.400e+08, 'cm^3/(mol*s)'),
-        n = 1.41,
-        Ea = (1351.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (9.720e+30, 'cm^3/(mol*s)'),
-        n = -4.44,
-        Ea = (22834.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.460e+12, 'cm^3/(mol*s)'),
-        n = 0.22,
-        Ea = (5469.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.430e+16, 'cm^3/(mol*s)'),
+            n = -0.59,
+            Ea = (4573.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (4.310e+13, 'cm^3/(mol*s)'),
+            n = -0.01,
+            Ea = (435.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.760e+15, 'cm^3/(mol*s)'),
+            n = -0.314,
+            Ea = (3087.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (9.210e+13, 'cm^3/(mol*s)'),
+            n = -0.22,
+            Ea = (782.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.090e+22, 'cm^3/(mol*s)'),
+            n = -2.34,
+            Ea = (8157.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (9.240e+09, 'cm^3/(mol*s)'),
+            n = 1.12,
+            Ea = (844.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.760e+25, 'cm^3/(mol*s)'),
+            n = -3.01,
+            Ea = (13177.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (4.400e+08, 'cm^3/(mol*s)'),
+            n = 1.41,
+            Ea = (1351.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.720e+30, 'cm^3/(mol*s)'),
+            n = -4.44,
+            Ea = (22834.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.460e+12, 'cm^3/(mol*s)'),
+            n = 0.22,
+            Ea = (5469.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
     duplicate = True
@@ -22783,66 +24541,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.110e+17, 'cm^3/(mol*s)'),
-        n = -1.08,
-        Ea = (1291.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (6.410e+03, 'cm^3/(mol*s)'),
-        n = 2.61,
-        Ea = (-3778.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (9.050e+29, 'cm^3/(mol*s)'),
-        n = -4.91,
-        Ea = (8539.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (5.190e+14, 'cm^3/(mol*s)'),
-        n = -0.3,
-        Ea = (1090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.980e+30, 'cm^3/(mol*s)'),
-        n = -4.79,
-        Ea = (12042.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (8.180e+11, 'cm^3/(mol*s)'),
-        n = 0.49,
-        Ea = (1185.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (8.220e+28, 'cm^3/(mol*s)'),
-        n = -4.14,
-        Ea = (15369.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (2.790e+09, 'cm^3/(mol*s)'),
-        n = 1.09,
-        Ea = (1188.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (2.280e+29, 'cm^3/(mol*s)'),
-        n = -4.12,
-        Ea = (20887.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.750e+03, 'cm^3/(mol*s)'),
-        n = 2.7,
-        Ea = (374.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.110e+17, 'cm^3/(mol*s)'),
+            n = -1.08,
+            Ea = (1291.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (6.410e+03, 'cm^3/(mol*s)'),
+            n = 2.61,
+            Ea = (-3778.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.050e+29, 'cm^3/(mol*s)'),
+            n = -4.91,
+            Ea = (8539.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (5.190e+14, 'cm^3/(mol*s)'),
+            n = -0.3,
+            Ea = (1090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.980e+30, 'cm^3/(mol*s)'),
+            n = -4.79,
+            Ea = (12042.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (8.180e+11, 'cm^3/(mol*s)'),
+            n = 0.49,
+            Ea = (1185.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.220e+28, 'cm^3/(mol*s)'),
+            n = -4.14,
+            Ea = (15369.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (2.790e+09, 'cm^3/(mol*s)'),
+            n = 1.09,
+            Ea = (1188.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.280e+29, 'cm^3/(mol*s)'),
+            n = -4.12,
+            Ea = (20887.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.750e+03, 'cm^3/(mol*s)'),
+            n = 2.7,
+            Ea = (374.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -22856,66 +24634,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.1, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.320e+16, 'cm^3/(mol*s)'),
-        n = -0.69,
-        Ea = (5203.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (8.040e+13, 'cm^3/(mol*s)'),
-        n = -0.14,
-        Ea = (1150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (9.040e+16, 'cm^3/(mol*s)'),
-        n = -0.81,
-        Ea = (4802.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (7.170e+10, 'cm^3/(mol*s)'),
-        n = 0.67,
-        Ea = (674.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (2.010e+24, 'cm^3/(mol*s)'),
-        n = -2.86,
-        Ea = (10929.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (9.970e+08, 'cm^3/(mol*s)'),
-        n = 1.36,
-        Ea = (1596.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.750e+26, 'cm^3/(mol*s)'),
-        n = -3.31,
-        Ea = (15770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (7.410e+07, 'cm^3/(mol*s)'),
-        n = 1.57,
-        Ea = (2109.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.150e+32, 'cm^3/(mol*s)'),
-        n = -4.83,
-        Ea = (26027.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (2.700e+12, 'cm^3/(mol*s)'),
-        n = 0.32,
-        Ea = (6792.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.320e+16, 'cm^3/(mol*s)'),
+            n = -0.69,
+            Ea = (5203.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (8.040e+13, 'cm^3/(mol*s)'),
+            n = -0.14,
+            Ea = (1150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.040e+16, 'cm^3/(mol*s)'),
+            n = -0.81,
+            Ea = (4802.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (7.170e+10, 'cm^3/(mol*s)'),
+            n = 0.67,
+            Ea = (674.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.010e+24, 'cm^3/(mol*s)'),
+            n = -2.86,
+            Ea = (10929.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (9.970e+08, 'cm^3/(mol*s)'),
+            n = 1.36,
+            Ea = (1596.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.750e+26, 'cm^3/(mol*s)'),
+            n = -3.31,
+            Ea = (15770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (7.410e+07, 'cm^3/(mol*s)'),
+            n = 1.57,
+            Ea = (2109.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.150e+32, 'cm^3/(mol*s)'),
+            n = -4.83,
+            Ea = (26027.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (2.700e+12, 'cm^3/(mol*s)'),
+            n = 0.32,
+            Ea = (6792.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -23014,114 +24812,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0013, 0.01, 0.013, 0.025, 0.1, 0.132, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.500e+10, 'cm^3/(mol*s)'),
-        n = 0.53,
-        Ea = (7292.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 1)
-        Arrhenius(
-            A = (3.480e+06, 'cm^3/(mol*s)'),
-        n = 1.53,
-        Ea = (4288.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0013 atm (term 2)
-        Arrhenius(
-            A = (2.270e+10, 'cm^3/(mol*s)'),
-        n = 0.66,
-        Ea = (6968.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.080e+07, 'cm^3/(mol*s)'),
-        n = 1.34,
-        Ea = (4576.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.810e+10, 'cm^3/(mol*s)'),
-        n = 0.69,
-        Ea = (6884.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 1)
-        Arrhenius(
-            A = (9.760e+06, 'cm^3/(mol*s)'),
-        n = 1.33,
-        Ea = (4589.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.013 atm (term 2)
-        Arrhenius(
-            A = (2.070e+10, 'cm^3/(mol*s)'),
-        n = 0.68,
-        Ea = (6899.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 1)
-        Arrhenius(
-            A = (5.140e+06, 'cm^3/(mol*s)'),
-        n = 1.36,
-        Ea = (4594.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.025 atm (term 2)
-        Arrhenius(
-            A = (3.130e+11, 'cm^3/(mol*s)'),
-        n = 0.36,
-        Ea = (7785.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.130e+05, 'cm^3/(mol*s)'),
-        n = 1.69,
-        Ea = (4603.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (7.290e+11, 'cm^3/(mol*s)'),
-        n = 0.26,
-        Ea = (8071.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 1)
-        Arrhenius(
-            A = (1.390e+05, 'cm^3/(mol*s)'),
-        n = 1.8,
-        Ea = (4603.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.132 atm (term 2)
-        Arrhenius(
-            A = (2.910e+15, 'cm^3/(mol*s)'),
-        n = -0.74,
-        Ea = (11079.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.030e+02, 'cm^3/(mol*s)'),
-        n = 2.83,
-        Ea = (4530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (4.510e+19, 'cm^3/(mol*s)'),
-        n = -1.86,
-        Ea = (15763.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.400e-02, 'cm^3/(mol*s)'),
-        n = 3.89,
-        Ea = (4390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (3.790e+21, 'cm^3/(mol*s)'),
-        n = -2.3,
-        Ea = (20501.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.460e-06, 'cm^3/(mol*s)'),
-        n = 5.03,
-        Ea = (4132.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.500e+10, 'cm^3/(mol*s)'),
+            n = 0.53,
+            Ea = (7292.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 1)
+            Arrhenius(
+                A = (3.480e+06, 'cm^3/(mol*s)'),
+            n = 1.53,
+            Ea = (4288.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0013 atm (term 2)
+            ],
+        ),  # at P = 0.0013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.270e+10, 'cm^3/(mol*s)'),
+            n = 0.66,
+            Ea = (6968.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.080e+07, 'cm^3/(mol*s)'),
+            n = 1.34,
+            Ea = (4576.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.810e+10, 'cm^3/(mol*s)'),
+            n = 0.69,
+            Ea = (6884.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 1)
+            Arrhenius(
+                A = (9.760e+06, 'cm^3/(mol*s)'),
+            n = 1.33,
+            Ea = (4589.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.013 atm (term 2)
+            ],
+        ),  # at P = 0.013 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.070e+10, 'cm^3/(mol*s)'),
+            n = 0.68,
+            Ea = (6899.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 1)
+            Arrhenius(
+                A = (5.140e+06, 'cm^3/(mol*s)'),
+            n = 1.36,
+            Ea = (4594.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.025 atm (term 2)
+            ],
+        ),  # at P = 0.025 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.130e+11, 'cm^3/(mol*s)'),
+            n = 0.36,
+            Ea = (7785.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.130e+05, 'cm^3/(mol*s)'),
+            n = 1.69,
+            Ea = (4603.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.290e+11, 'cm^3/(mol*s)'),
+            n = 0.26,
+            Ea = (8071.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 1)
+            Arrhenius(
+                A = (1.390e+05, 'cm^3/(mol*s)'),
+            n = 1.8,
+            Ea = (4603.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.132 atm (term 2)
+            ],
+        ),  # at P = 0.132 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.910e+15, 'cm^3/(mol*s)'),
+            n = -0.74,
+            Ea = (11079.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.030e+02, 'cm^3/(mol*s)'),
+            n = 2.83,
+            Ea = (4530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.510e+19, 'cm^3/(mol*s)'),
+            n = -1.86,
+            Ea = (15763.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.400e-02, 'cm^3/(mol*s)'),
+            n = 3.89,
+            Ea = (4390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.790e+21, 'cm^3/(mol*s)'),
+            n = -2.3,
+            Ea = (20501.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.460e-06, 'cm^3/(mol*s)'),
+            n = 5.03,
+            Ea = (4132.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -23416,85 +25250,83 @@ entry(
         n = 0.0,
         Ea = (7218.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (0.000e+00, 's^-1'),
-        n = 0.0,
-        Ea = (0.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
+        ),  # at P = 0.000987 atm
         Arrhenius(
             A = (7.410e-39, 's^-1'),
         n = 10.61,
         Ea = (-24800.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (0.000e+00, 's^-1'),
-        n = 0.0,
-        Ea = (0.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
+        ),  # at P = 0.00987 atm
         Arrhenius(
             A = (1.530e+114, 's^-1'),
         n = -32.93,
         Ea = (60850.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (0.000e+00, 's^-1'),
-        n = 0.0,
-        Ea = (0.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (7.460e-127, 's^-1'),
-        n = 40.81,
-        Ea = (-32720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (9.900e-161, 's^-1'),
-        n = 21.1,
-        Ea = (-154900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (4.590e+67, 's^-1'),
-        n = -17.76,
-        Ea = (47730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.700e+37, 's^-1'),
-        n = -16.07,
-        Ea = (-964.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (1.540e-102, 's^-1'),
-        n = 26.07,
-        Ea = (-55040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.060e+47, 's^-1'),
-        n = -10.91,
-        Ea = (42080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (4.070e+51, 's^-1'),
-        n = -11.66,
-        Ea = (50020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (4.930e+26, 's^-1'),
-        n = -4.92,
-        Ea = (32250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        ),  # at P = 0.0987 atm
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.460e-127, 's^-1'),
+            n = 40.81,
+            Ea = (-32720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (9.900e-161, 's^-1'),
+            n = 21.1,
+            Ea = (-154900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.590e+67, 's^-1'),
+            n = -17.76,
+            Ea = (47730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.700e+37, 's^-1'),
+            n = -16.07,
+            Ea = (-964.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.540e-102, 's^-1'),
+            n = 26.07,
+            Ea = (-55040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.060e+47, 's^-1'),
+            n = -10.91,
+            Ea = (42080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.070e+51, 's^-1'),
+            n = -11.66,
+            Ea = (50020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (4.930e+26, 's^-1'),
+            n = -4.92,
+            Ea = (32250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -23861,90 +25693,118 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.137, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.660e+19, 'cm^3/(mol*s)'),
-        n = -2.65,
-        Ea = (3168.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (5.970e+05, 'cm^3/(mol*s)'),
-        n = 1.79,
-        Ea = (30.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (2.650e+23, 'cm^3/(mol*s)'),
-        n = -3.76,
-        Ea = (6001.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.770e+06, 'cm^3/(mol*s)'),
-        n = 1.67,
-        Ea = (651.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (1.070e+26, 'cm^3/(mol*s)'),
-        n = -4.36,
-        Ea = (9186.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (8.170e+06, 'cm^3/(mol*s)'),
-        n = 1.51,
-        Ea = (1900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (1.250e+26, 'cm^3/(mol*s)'),
-        n = -4.35,
-        Ea = (9552.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (8.400e+06, 'cm^3/(mol*s)'),
-        n = 1.5,
-        Ea = (2055.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (4.070e+26, 'cm^3/(mol*s)'),
-        n = -4.29,
-        Ea = (12560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (4.680e+06, 'cm^3/(mol*s)'),
-        n = 1.6,
-        Ea = (3216.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (1.620e+25, 'cm^3/(mol*s)'),
-        n = -3.63,
-        Ea = (16000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (2.580e+04, 'cm^3/(mol*s)'),
-        n = 2.24,
-        Ea = (4381.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (1.600e+23, 'cm^3/(mol*s)'),
-        n = -2.8,
-        Ea = (20820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (2.470e+02, 'cm^3/(mol*s)'),
-        n = 2.59,
-        Ea = (5447.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.660e+19, 'cm^3/(mol*s)'),
+            n = -2.65,
+            Ea = (3168.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (5.970e+05, 'cm^3/(mol*s)'),
+            n = 1.79,
+            Ea = (30.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.650e+23, 'cm^3/(mol*s)'),
+            n = -3.76,
+            Ea = (6001.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.770e+06, 'cm^3/(mol*s)'),
+            n = 1.67,
+            Ea = (651.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.070e+26, 'cm^3/(mol*s)'),
+            n = -4.36,
+            Ea = (9186.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (8.170e+06, 'cm^3/(mol*s)'),
+            n = 1.51,
+            Ea = (1900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.250e+26, 'cm^3/(mol*s)'),
+            n = -4.35,
+            Ea = (9552.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (8.400e+06, 'cm^3/(mol*s)'),
+            n = 1.5,
+            Ea = (2055.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.070e+26, 'cm^3/(mol*s)'),
+            n = -4.29,
+            Ea = (12560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (4.680e+06, 'cm^3/(mol*s)'),
+            n = 1.6,
+            Ea = (3216.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.620e+25, 'cm^3/(mol*s)'),
+            n = -3.63,
+            Ea = (16000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (2.580e+04, 'cm^3/(mol*s)'),
+            n = 2.24,
+            Ea = (4381.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.600e+23, 'cm^3/(mol*s)'),
+            n = -2.8,
+            Ea = (20820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (2.470e+02, 'cm^3/(mol*s)'),
+            n = 2.59,
+            Ea = (5447.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -23958,90 +25818,118 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.137, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.720e+56, 'cm^3/(mol*s)'),
-        n = -14.84,
-        Ea = (13950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (1.450e+37, 'cm^3/(mol*s)'),
-        n = -9.01,
-        Ea = (5016.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (3.080e+50, 'cm^3/(mol*s)'),
-        n = -12.55,
-        Ea = (12860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (7.760e+38, 'cm^3/(mol*s)'),
-        n = -9.39,
-        Ea = (5859.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (9.420e+48, 'cm^3/(mol*s)'),
-        n = -11.7,
-        Ea = (13990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (4.150e+35, 'cm^3/(mol*s)'),
-        n = -8.1,
-        Ea = (5646.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (4.820e+48, 'cm^3/(mol*s)'),
-        n = -11.56,
-        Ea = (14120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (1.060e+35, 'cm^3/(mol*s)'),
-        n = -7.88,
-        Ea = (5565.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (5.380e+45, 'cm^3/(mol*s)'),
-        n = -10.36,
-        Ea = (14810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (3.810e+29, 'cm^3/(mol*s)'),
-        n = -5.96,
-        Ea = (4629.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (5.690e+39, 'cm^3/(mol*s)'),
-        n = -8.25,
-        Ea = (14510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (6.090e+24, 'cm^3/(mol*s)'),
-        n = -4.28,
-        Ea = (3734.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (3.780e+34, 'cm^3/(mol*s)'),
-        n = -6.46,
-        Ea = (14750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (9.420e+16, 'cm^3/(mol*s)'),
-        n = -1.62,
-        Ea = (2073.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.720e+56, 'cm^3/(mol*s)'),
+            n = -14.84,
+            Ea = (13950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (1.450e+37, 'cm^3/(mol*s)'),
+            n = -9.01,
+            Ea = (5016.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.080e+50, 'cm^3/(mol*s)'),
+            n = -12.55,
+            Ea = (12860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (7.760e+38, 'cm^3/(mol*s)'),
+            n = -9.39,
+            Ea = (5859.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.420e+48, 'cm^3/(mol*s)'),
+            n = -11.7,
+            Ea = (13990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (4.150e+35, 'cm^3/(mol*s)'),
+            n = -8.1,
+            Ea = (5646.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.820e+48, 'cm^3/(mol*s)'),
+            n = -11.56,
+            Ea = (14120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (1.060e+35, 'cm^3/(mol*s)'),
+            n = -7.88,
+            Ea = (5565.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.380e+45, 'cm^3/(mol*s)'),
+            n = -10.36,
+            Ea = (14810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (3.810e+29, 'cm^3/(mol*s)'),
+            n = -5.96,
+            Ea = (4629.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.690e+39, 'cm^3/(mol*s)'),
+            n = -8.25,
+            Ea = (14510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (6.090e+24, 'cm^3/(mol*s)'),
+            n = -4.28,
+            Ea = (3734.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.780e+34, 'cm^3/(mol*s)'),
+            n = -6.46,
+            Ea = (14750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (9.420e+16, 'cm^3/(mol*s)'),
+            n = -1.62,
+            Ea = (2073.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -24055,90 +25943,118 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.137, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.450e+58, 'cm^3/(mol*s)'),
-        n = -15.46,
-        Ea = (14000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (5.000e+38, 'cm^3/(mol*s)'),
-        n = -9.39,
-        Ea = (4926.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (1.190e+51, 'cm^3/(mol*s)'),
-        n = -12.69,
-        Ea = (12080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (3.160e+40, 'cm^3/(mol*s)'),
-        n = -9.81,
-        Ea = (5704.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (1.310e+50, 'cm^3/(mol*s)'),
-        n = -12.02,
-        Ea = (13260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (9.980e+37, 'cm^3/(mol*s)'),
-        n = -8.76,
-        Ea = (5709.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (9.000e+49, 'cm^3/(mol*s)'),
-        n = -11.92,
-        Ea = (13420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (3.580e+37, 'cm^3/(mol*s)'),
-        n = -8.59,
-        Ea = (5671.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (5.360e+47, 'cm^3/(mol*s)'),
-        n = -10.93,
-        Ea = (14280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (3.150e+33, 'cm^3/(mol*s)'),
-        n = -7.11,
-        Ea = (5101.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (9.760e+43, 'cm^3/(mol*s)'),
-        n = -9.47,
-        Ea = (15070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.030e+27, 'cm^3/(mol*s)'),
-        n = -4.84,
-        Ea = (3902.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (3.050e+38, 'cm^3/(mol*s)'),
-        n = -7.55,
-        Ea = (15160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (5.510e+20, 'cm^3/(mol*s)'),
-        n = -2.69,
-        Ea = (2617.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.450e+58, 'cm^3/(mol*s)'),
+            n = -15.46,
+            Ea = (14000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (5.000e+38, 'cm^3/(mol*s)'),
+            n = -9.39,
+            Ea = (4926.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.190e+51, 'cm^3/(mol*s)'),
+            n = -12.69,
+            Ea = (12080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (3.160e+40, 'cm^3/(mol*s)'),
+            n = -9.81,
+            Ea = (5704.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.310e+50, 'cm^3/(mol*s)'),
+            n = -12.02,
+            Ea = (13260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (9.980e+37, 'cm^3/(mol*s)'),
+            n = -8.76,
+            Ea = (5709.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.000e+49, 'cm^3/(mol*s)'),
+            n = -11.92,
+            Ea = (13420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (3.580e+37, 'cm^3/(mol*s)'),
+            n = -8.59,
+            Ea = (5671.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.360e+47, 'cm^3/(mol*s)'),
+            n = -10.93,
+            Ea = (14280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (3.150e+33, 'cm^3/(mol*s)'),
+            n = -7.11,
+            Ea = (5101.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.760e+43, 'cm^3/(mol*s)'),
+            n = -9.47,
+            Ea = (15070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.030e+27, 'cm^3/(mol*s)'),
+            n = -4.84,
+            Ea = (3902.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.050e+38, 'cm^3/(mol*s)'),
+            n = -7.55,
+            Ea = (15160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (5.510e+20, 'cm^3/(mol*s)'),
+            n = -2.69,
+            Ea = (2617.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -24273,31 +26189,39 @@ entry(
         n = -0.09,
         Ea = (6436.0, 'cal/mol'),
         T0 = (1, 'K'),
-        ),  # at P = 1.0 atm
-        Arrhenius(
-            A = (2.350e+25, 'cm^3/(mol*s)'),
-        n = -3.23,
-        Ea = (13165.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.740e+07, 'cm^3/(mol*s)'),
-        n = 1.98,
-        Ea = (4521.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.020e+24, 'cm^3/(mol*s)'),
-        n = -2.67,
-        Ea = (15552.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (4.630e+04, 'cm^3/(mol*s)'),
-        n = 2.62,
-        Ea = (4466.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        ),  # at P = 1 atm
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.350e+25, 'cm^3/(mol*s)'),
+            n = -3.23,
+            Ea = (13165.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.740e+07, 'cm^3/(mol*s)'),
+            n = 1.98,
+            Ea = (4521.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.020e+24, 'cm^3/(mol*s)'),
+            n = -2.67,
+            Ea = (15552.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (4.630e+04, 'cm^3/(mol*s)'),
+            n = 2.62,
+            Ea = (4466.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -24323,42 +26247,54 @@ entry(
         Ea = (6834.0, 'cal/mol'),
         T0 = (1, 'K'),
         ),  # at P = 0.0395 atm
-        Arrhenius(
-            A = (1.260e+20, 'cm^3/(mol*s)'),
-        n = -1.83,
-        Ea = (15003.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (1.230e+04, 'cm^3/(mol*s)'),
-        n = 2.68,
-        Ea = (6335.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.680e+16, 'cm^3/(mol*s)'),
-        n = -0.6,
-        Ea = (14754.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (3.310e+08, 'cm^3/(mol*s)'),
-        n = 1.14,
-        Ea = (8886.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (1.370e+17, 'cm^3/(mol*s)'),
-        n = -0.79,
-        Ea = (17603.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.280e+06, 'cm^3/(mol*s)'),
-        n = 1.71,
-        Ea = (9774.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+20, 'cm^3/(mol*s)'),
+            n = -1.83,
+            Ea = (15003.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (1.230e+04, 'cm^3/(mol*s)'),
+            n = 2.68,
+            Ea = (6335.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.680e+16, 'cm^3/(mol*s)'),
+            n = -0.6,
+            Ea = (14754.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (3.310e+08, 'cm^3/(mol*s)'),
+            n = 1.14,
+            Ea = (8886.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.370e+17, 'cm^3/(mol*s)'),
+            n = -0.79,
+            Ea = (17603.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.280e+06, 'cm^3/(mol*s)'),
+            n = 1.71,
+            Ea = (9774.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -24409,90 +26345,118 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.137, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.030e+22, 'cm^3/(mol*s)'),
-        n = -3.01,
-        Ea = (6341.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (8.330e+08, 'cm^3/(mol*s)'),
-        n = 1.01,
-        Ea = (27.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (3.460e+26, 'cm^3/(mol*s)'),
-        n = -4.03,
-        Ea = (10860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (4.230e+07, 'cm^3/(mol*s)'),
-        n = 1.4,
-        Ea = (765.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (4.270e+25, 'cm^3/(mol*s)'),
-        n = -3.56,
-        Ea = (13980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (7.900e+05, 'cm^3/(mol*s)'),
-        n = 1.78,
-        Ea = (1082.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (2.060e+25, 'cm^3/(mol*s)'),
-        n = -3.45,
-        Ea = (14320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (3.450e+06, 'cm^3/(mol*s)'),
-        n = 1.55,
-        Ea = (1330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (4.070e+25, 'cm^3/(mol*s)'),
-        n = -3.41,
-        Ea = (18370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (1.510e+04, 'cm^3/(mol*s)'),
-        n = 2.2,
-        Ea = (1759.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (4.470e+20, 'cm^3/(mol*s)'),
-        n = -1.9,
-        Ea = (20040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (1.290e-03, 'cm^3/(mol*s)'),
-        n = 4.35,
-        Ea = (1625.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (7.910e+12, 'cm^3/(mol*s)'),
-        n = 0.32,
-        Ea = (19980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (3.100e-12, 'cm^3/(mol*s)'),
-        n = 6.76,
-        Ea = (656.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.030e+22, 'cm^3/(mol*s)'),
+            n = -3.01,
+            Ea = (6341.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (8.330e+08, 'cm^3/(mol*s)'),
+            n = 1.01,
+            Ea = (27.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.460e+26, 'cm^3/(mol*s)'),
+            n = -4.03,
+            Ea = (10860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (4.230e+07, 'cm^3/(mol*s)'),
+            n = 1.4,
+            Ea = (765.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.270e+25, 'cm^3/(mol*s)'),
+            n = -3.56,
+            Ea = (13980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (7.900e+05, 'cm^3/(mol*s)'),
+            n = 1.78,
+            Ea = (1082.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.060e+25, 'cm^3/(mol*s)'),
+            n = -3.45,
+            Ea = (14320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (3.450e+06, 'cm^3/(mol*s)'),
+            n = 1.55,
+            Ea = (1330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.070e+25, 'cm^3/(mol*s)'),
+            n = -3.41,
+            Ea = (18370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (1.510e+04, 'cm^3/(mol*s)'),
+            n = 2.2,
+            Ea = (1759.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.470e+20, 'cm^3/(mol*s)'),
+            n = -1.9,
+            Ea = (20040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (1.290e-03, 'cm^3/(mol*s)'),
+            n = 4.35,
+            Ea = (1625.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.910e+12, 'cm^3/(mol*s)'),
+            n = 0.32,
+            Ea = (19980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (3.100e-12, 'cm^3/(mol*s)'),
+            n = 6.76,
+            Ea = (656.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -24506,90 +26470,118 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.000987, 0.00987, 0.0987, 0.137, 0.987, 9.87, 98.7], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.130e+64, 'cm^3/(mol*s)'),
-        n = -17.33,
-        Ea = (15220.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 1)
-        Arrhenius(
-            A = (8.440e+37, 'cm^3/(mol*s)'),
-        n = -9.1,
-        Ea = (4180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.000987 atm (term 2)
-        Arrhenius(
-            A = (9.710e+54, 'cm^3/(mol*s)'),
-        n = -13.91,
-        Ea = (13150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 1)
-        Arrhenius(
-            A = (1.750e+35, 'cm^3/(mol*s)'),
-        n = -7.98,
-        Ea = (4068.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.00987 atm (term 2)
-        Arrhenius(
-            A = (4.590e+47, 'cm^3/(mol*s)'),
-        n = -11.22,
-        Ea = (12070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 1)
-        Arrhenius(
-            A = (1.610e+35, 'cm^3/(mol*s)'),
-        n = -7.87,
-        Ea = (4353.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0987 atm (term 2)
-        Arrhenius(
-            A = (2.470e+47, 'cm^3/(mol*s)'),
-        n = -11.09,
-        Ea = (12230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 1)
-        Arrhenius(
-            A = (4.590e+34, 'cm^3/(mol*s)'),
-        n = -7.66,
-        Ea = (4288.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.137 atm (term 2)
-        Arrhenius(
-            A = (2.590e+44, 'cm^3/(mol*s)'),
-        n = -9.87,
-        Ea = (12970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 1)
-        Arrhenius(
-            A = (4.770e+29, 'cm^3/(mol*s)'),
-        n = -5.88,
-        Ea = (3477.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.987 atm (term 2)
-        Arrhenius(
-            A = (3.260e+39, 'cm^3/(mol*s)'),
-        n = -8.08,
-        Ea = (13360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 1)
-        Arrhenius(
-            A = (5.000e+22, 'cm^3/(mol*s)'),
-        n = -3.47,
-        Ea = (2109.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.87 atm (term 2)
-        Arrhenius(
-            A = (5.730e+32, 'cm^3/(mol*s)'),
-        n = -5.83,
-        Ea = (12740.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 1)
-        Arrhenius(
-            A = (3.600e+16, 'cm^3/(mol*s)'),
-        n = -1.38,
-        Ea = (780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.7 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.130e+64, 'cm^3/(mol*s)'),
+            n = -17.33,
+            Ea = (15220.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 1)
+            Arrhenius(
+                A = (8.440e+37, 'cm^3/(mol*s)'),
+            n = -9.1,
+            Ea = (4180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.000987 atm (term 2)
+            ],
+        ),  # at P = 0.000987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.710e+54, 'cm^3/(mol*s)'),
+            n = -13.91,
+            Ea = (13150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 1)
+            Arrhenius(
+                A = (1.750e+35, 'cm^3/(mol*s)'),
+            n = -7.98,
+            Ea = (4068.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.00987 atm (term 2)
+            ],
+        ),  # at P = 0.00987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.590e+47, 'cm^3/(mol*s)'),
+            n = -11.22,
+            Ea = (12070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 1)
+            Arrhenius(
+                A = (1.610e+35, 'cm^3/(mol*s)'),
+            n = -7.87,
+            Ea = (4353.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0987 atm (term 2)
+            ],
+        ),  # at P = 0.0987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.470e+47, 'cm^3/(mol*s)'),
+            n = -11.09,
+            Ea = (12230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 1)
+            Arrhenius(
+                A = (4.590e+34, 'cm^3/(mol*s)'),
+            n = -7.66,
+            Ea = (4288.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.137 atm (term 2)
+            ],
+        ),  # at P = 0.137 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.590e+44, 'cm^3/(mol*s)'),
+            n = -9.87,
+            Ea = (12970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 1)
+            Arrhenius(
+                A = (4.770e+29, 'cm^3/(mol*s)'),
+            n = -5.88,
+            Ea = (3477.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.987 atm (term 2)
+            ],
+        ),  # at P = 0.987 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.260e+39, 'cm^3/(mol*s)'),
+            n = -8.08,
+            Ea = (13360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 1)
+            Arrhenius(
+                A = (5.000e+22, 'cm^3/(mol*s)'),
+            n = -3.47,
+            Ea = (2109.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.87 atm (term 2)
+            ],
+        ),  # at P = 9.87 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.730e+32, 'cm^3/(mol*s)'),
+            n = -5.83,
+            Ea = (12740.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 1)
+            Arrhenius(
+                A = (3.600e+16, 'cm^3/(mol*s)'),
+            n = -1.38,
+            Ea = (780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.7 atm (term 2)
+            ],
+        ),  # at P = 98.7 atm, terms summed
         ],
     ),
 )
@@ -25474,114 +27466,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (7.360e+26, 'cm^3/(mol*s)'),
-        n = -3.76,
-        Ea = (20930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.470e+26, 'cm^3/(mol*s)'),
-        n = -3.92,
-        Ea = (3253.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.470e+27, 'cm^3/(mol*s)'),
-        n = -4.2,
-        Ea = (4024.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 1)
-        Arrhenius(
-            A = (1.460e+26, 'cm^3/(mol*s)'),
-        n = -3.58,
-        Ea = (19400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 2)
-        Arrhenius(
-            A = (3.450e+32, 'cm^3/(mol*s)'),
-        n = -5.23,
-        Ea = (28620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.930e+27, 'cm^3/(mol*s)'),
-        n = -4.37,
-        Ea = (5005.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (6.860e+48, 'cm^3/(mol*s)'),
-        n = -9.45,
-        Ea = (52170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 1)
-        Arrhenius(
-            A = (7.200e+27, 'cm^3/(mol*s)'),
-        n = -4.34,
-        Ea = (5866.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 2)
-        Arrhenius(
-            A = (8.710e+123, 'cm^3/(mol*s)'),
-        n = -29.01,
-        Ea = (153600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.140e+27, 'cm^3/(mol*s)'),
-        n = -4.14,
-        Ea = (6731.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.440e+34, 'cm^3/(mol*s)'),
-        n = -6.13,
-        Ea = (12210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 1)
-        Arrhenius(
-            A = (8.620e+17, 'cm^3/(mol*s)'),
-        n = -1.52,
-        Ea = (2679.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 2)
-        Arrhenius(
-            A = (2.030e+37, 'cm^3/(mol*s)'),
-        n = -6.99,
-        Ea = (16570.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (8.510e+19, 'cm^3/(mol*s)'),
-        n = -2.04,
-        Ea = (4869.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (4.370e+34, 'cm^3/(mol*s)'),
-        n = -6.13,
-        Ea = (17030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 1)
-        Arrhenius(
-            A = (1.200e+18, 'cm^3/(mol*s)'),
-        n = -1.53,
-        Ea = (4783.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 2)
-        Arrhenius(
-            A = (5.580e+31, 'cm^3/(mol*s)'),
-        n = -5.21,
-        Ea = (17640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (7.810e+16, 'cm^3/(mol*s)'),
-        n = -1.26,
-        Ea = (5011.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.360e+26, 'cm^3/(mol*s)'),
+            n = -3.76,
+            Ea = (20930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.470e+26, 'cm^3/(mol*s)'),
+            n = -3.92,
+            Ea = (3253.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.470e+27, 'cm^3/(mol*s)'),
+            n = -4.2,
+            Ea = (4024.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 1)
+            Arrhenius(
+                A = (1.460e+26, 'cm^3/(mol*s)'),
+            n = -3.58,
+            Ea = (19400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 2)
+            ],
+        ),  # at P = 0.03 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.450e+32, 'cm^3/(mol*s)'),
+            n = -5.23,
+            Ea = (28620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.930e+27, 'cm^3/(mol*s)'),
+            n = -4.37,
+            Ea = (5005.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.860e+48, 'cm^3/(mol*s)'),
+            n = -9.45,
+            Ea = (52170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 1)
+            Arrhenius(
+                A = (7.200e+27, 'cm^3/(mol*s)'),
+            n = -4.34,
+            Ea = (5866.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 2)
+            ],
+        ),  # at P = 0.3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.710e+123, 'cm^3/(mol*s)'),
+            n = -29.01,
+            Ea = (153600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.140e+27, 'cm^3/(mol*s)'),
+            n = -4.14,
+            Ea = (6731.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.440e+34, 'cm^3/(mol*s)'),
+            n = -6.13,
+            Ea = (12210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 1)
+            Arrhenius(
+                A = (8.620e+17, 'cm^3/(mol*s)'),
+            n = -1.52,
+            Ea = (2679.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 2)
+            ],
+        ),  # at P = 3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.030e+37, 'cm^3/(mol*s)'),
+            n = -6.99,
+            Ea = (16570.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (8.510e+19, 'cm^3/(mol*s)'),
+            n = -2.04,
+            Ea = (4869.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.370e+34, 'cm^3/(mol*s)'),
+            n = -6.13,
+            Ea = (17030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 1)
+            Arrhenius(
+                A = (1.200e+18, 'cm^3/(mol*s)'),
+            n = -1.53,
+            Ea = (4783.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 2)
+            ],
+        ),  # at P = 30 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.580e+31, 'cm^3/(mol*s)'),
+            n = -5.21,
+            Ea = (17640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (7.810e+16, 'cm^3/(mol*s)'),
+            n = -1.26,
+            Ea = (5011.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -25596,114 +27624,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.170e+23, 'cm^3/(mol*s)'),
-        n = -3.23,
-        Ea = (2385.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (2.410e+12, 'cm^3/(mol*s)'),
-        n = 0.26,
-        Ea = (9107.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (1.830e+24, 'cm^3/(mol*s)'),
-        n = -3.42,
-        Ea = (2841.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 1)
-        Arrhenius(
-            A = (3.550e+12, 'cm^3/(mol*s)'),
-        n = 0.21,
-        Ea = (8850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 2)
-        Arrhenius(
-            A = (1.430e+16, 'cm^3/(mol*s)'),
-        n = -0.72,
-        Ea = (14120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (6.730e+24, 'cm^3/(mol*s)'),
-        n = -3.56,
-        Ea = (3611.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.420e+24, 'cm^3/(mol*s)'),
-        n = -3.5,
-        Ea = (4328.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 1)
-        Arrhenius(
-            A = (3.320e+26, 'cm^3/(mol*s)'),
-        n = -3.39,
-        Ea = (29480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 2)
-        Arrhenius(
-            A = (1.340e+24, 'cm^3/(mol*s)'),
-        n = -3.28,
-        Ea = (5104.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (7.640e+37, 'cm^3/(mol*s)'),
-        n = -6.27,
-        Ea = (48940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (2.250e+26, 'cm^3/(mol*s)'),
-        n = -3.89,
-        Ea = (7605.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 1)
-        Arrhenius(
-            A = (1.950e-04, 'cm^3/(mol*s)'),
-        n = 4.53,
-        Ea = (-8317.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 2)
-        Arrhenius(
-            A = (5.420e+29, 'cm^3/(mol*s)'),
-        n = -4.85,
-        Ea = (11330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.380e+08, 'cm^3/(mol*s)'),
-        n = 1.27,
-        Ea = (-1152.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.040e+33, 'cm^3/(mol*s)'),
-        n = -5.95,
-        Ea = (16070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 1)
-        Arrhenius(
-            A = (1.070e+12, 'cm^3/(mol*s)'),
-        n = 0.23,
-        Ea = (2073.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 2)
-        Arrhenius(
-            A = (1.110e+34, 'cm^3/(mol*s)'),
-        n = -5.96,
-        Ea = (19250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (6.780e+10, 'cm^3/(mol*s)'),
-        n = 0.58,
-        Ea = (2743.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.170e+23, 'cm^3/(mol*s)'),
+            n = -3.23,
+            Ea = (2385.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (2.410e+12, 'cm^3/(mol*s)'),
+            n = 0.26,
+            Ea = (9107.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.830e+24, 'cm^3/(mol*s)'),
+            n = -3.42,
+            Ea = (2841.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 1)
+            Arrhenius(
+                A = (3.550e+12, 'cm^3/(mol*s)'),
+            n = 0.21,
+            Ea = (8850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 2)
+            ],
+        ),  # at P = 0.03 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.430e+16, 'cm^3/(mol*s)'),
+            n = -0.72,
+            Ea = (14120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (6.730e+24, 'cm^3/(mol*s)'),
+            n = -3.56,
+            Ea = (3611.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.420e+24, 'cm^3/(mol*s)'),
+            n = -3.5,
+            Ea = (4328.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 1)
+            Arrhenius(
+                A = (3.320e+26, 'cm^3/(mol*s)'),
+            n = -3.39,
+            Ea = (29480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 2)
+            ],
+        ),  # at P = 0.3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.340e+24, 'cm^3/(mol*s)'),
+            n = -3.28,
+            Ea = (5104.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (7.640e+37, 'cm^3/(mol*s)'),
+            n = -6.27,
+            Ea = (48940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.250e+26, 'cm^3/(mol*s)'),
+            n = -3.89,
+            Ea = (7605.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 1)
+            Arrhenius(
+                A = (1.950e-04, 'cm^3/(mol*s)'),
+            n = 4.53,
+            Ea = (-8317.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 2)
+            ],
+        ),  # at P = 3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.420e+29, 'cm^3/(mol*s)'),
+            n = -4.85,
+            Ea = (11330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.380e+08, 'cm^3/(mol*s)'),
+            n = 1.27,
+            Ea = (-1152.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.040e+33, 'cm^3/(mol*s)'),
+            n = -5.95,
+            Ea = (16070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 1)
+            Arrhenius(
+                A = (1.070e+12, 'cm^3/(mol*s)'),
+            n = 0.23,
+            Ea = (2073.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 2)
+            ],
+        ),  # at P = 30 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.110e+34, 'cm^3/(mol*s)'),
+            n = -5.96,
+            Ea = (19250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (6.780e+10, 'cm^3/(mol*s)'),
+            n = 0.58,
+            Ea = (2743.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -25717,114 +27781,150 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.930e-22, 'cm^3/(mol*s)'),
-        n = 9.64,
-        Ea = (-17240.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 1)
-        Arrhenius(
-            A = (1.820e+14, 'cm^3/(mol*s)'),
-        n = 0.07,
-        Ea = (1462.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.01 atm (term 2)
-        Arrhenius(
-            A = (3.810e-08, 'cm^3/(mol*s)'),
-        n = 5.85,
-        Ea = (-8176.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 1)
-        Arrhenius(
-            A = (5.470e+14, 'cm^3/(mol*s)'),
-        n = -0.07,
-        Ea = (1805.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.03 atm (term 2)
-        Arrhenius(
-            A = (8.470e+18, 'cm^3/(mol*s)'),
-        n = -1.36,
-        Ea = (4261.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 1)
-        Arrhenius(
-            A = (3.120e+10, 'cm^3/(mol*s)'),
-        n = 1.09,
-        Ea = (212.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.1 atm (term 2)
-        Arrhenius(
-            A = (5.780e+20, 'cm^3/(mol*s)'),
-        n = -1.87,
-        Ea = (5601.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 1)
-        Arrhenius(
-            A = (5.140e+10, 'cm^3/(mol*s)'),
-        n = 1.05,
-        Ea = (841.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.3 atm (term 2)
-        Arrhenius(
-            A = (1.530e+24, 'cm^3/(mol*s)'),
-        n = -2.86,
-        Ea = (8239.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (2.140e+12, 'cm^3/(mol*s)'),
-        n = 0.62,
-        Ea = (2224.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.530e+25, 'cm^3/(mol*s)'),
-        n = -3.07,
-        Ea = (9906.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 1)
-        Arrhenius(
-            A = (2.000e+11, 'cm^3/(mol*s)'),
-        n = 0.91,
-        Ea = (2347.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 3.0 atm (term 2)
-        Arrhenius(
-            A = (5.150e+28, 'cm^3/(mol*s)'),
-        n = -4.04,
-        Ea = (13590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.260e+13, 'cm^3/(mol*s)'),
-        n = 0.44,
-        Ea = (4156.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (6.150e+29, 'cm^3/(mol*s)'),
-        n = -4.26,
-        Ea = (16090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 1)
-        Arrhenius(
-            A = (1.280e+13, 'cm^3/(mol*s)'),
-        n = 0.45,
-        Ea = (5074.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 30.0 atm (term 2)
-        Arrhenius(
-            A = (1.080e+29, 'cm^3/(mol*s)'),
-        n = -3.95,
-        Ea = (17890.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (1.400e+12, 'cm^3/(mol*s)'),
-        n = 0.7,
-        Ea = (5533.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.930e-22, 'cm^3/(mol*s)'),
+            n = 9.64,
+            Ea = (-17240.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 1)
+            Arrhenius(
+                A = (1.820e+14, 'cm^3/(mol*s)'),
+            n = 0.07,
+            Ea = (1462.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.01 atm (term 2)
+            ],
+        ),  # at P = 0.01 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.810e-08, 'cm^3/(mol*s)'),
+            n = 5.85,
+            Ea = (-8176.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 1)
+            Arrhenius(
+                A = (5.470e+14, 'cm^3/(mol*s)'),
+            n = -0.07,
+            Ea = (1805.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.03 atm (term 2)
+            ],
+        ),  # at P = 0.03 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.470e+18, 'cm^3/(mol*s)'),
+            n = -1.36,
+            Ea = (4261.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 1)
+            Arrhenius(
+                A = (3.120e+10, 'cm^3/(mol*s)'),
+            n = 1.09,
+            Ea = (212.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.1 atm (term 2)
+            ],
+        ),  # at P = 0.1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.780e+20, 'cm^3/(mol*s)'),
+            n = -1.87,
+            Ea = (5601.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 1)
+            Arrhenius(
+                A = (5.140e+10, 'cm^3/(mol*s)'),
+            n = 1.05,
+            Ea = (841.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.3 atm (term 2)
+            ],
+        ),  # at P = 0.3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.530e+24, 'cm^3/(mol*s)'),
+            n = -2.86,
+            Ea = (8239.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (2.140e+12, 'cm^3/(mol*s)'),
+            n = 0.62,
+            Ea = (2224.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.530e+25, 'cm^3/(mol*s)'),
+            n = -3.07,
+            Ea = (9906.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 1)
+            Arrhenius(
+                A = (2.000e+11, 'cm^3/(mol*s)'),
+            n = 0.91,
+            Ea = (2347.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 3 atm (term 2)
+            ],
+        ),  # at P = 3 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.150e+28, 'cm^3/(mol*s)'),
+            n = -4.04,
+            Ea = (13590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.260e+13, 'cm^3/(mol*s)'),
+            n = 0.44,
+            Ea = (4156.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.150e+29, 'cm^3/(mol*s)'),
+            n = -4.26,
+            Ea = (16090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 1)
+            Arrhenius(
+                A = (1.280e+13, 'cm^3/(mol*s)'),
+            n = 0.45,
+            Ea = (5074.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 30 atm (term 2)
+            ],
+        ),  # at P = 30 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.080e+29, 'cm^3/(mol*s)'),
+            n = -3.95,
+            Ea = (17890.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (1.400e+12, 'cm^3/(mol*s)'),
+            n = 0.7,
+            Ea = (5533.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
@@ -27209,78 +29309,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.770e+52, 'cm^3/(mol*s)'),
-        n = -12.51,
-        Ea = (13040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (4.230e+50, 'cm^3/(mol*s)'),
-        n = -13.36,
-        Ea = (2448.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (8.160e+59, 'cm^3/(mol*s)'),
-        n = -14.09,
-        Ea = (20770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (5.880e+91, 'cm^3/(mol*s)'),
-        n = -24.7,
-        Ea = (26410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.980e+65, 'cm^3/(mol*s)'),
-        n = -15.12,
-        Ea = (30460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.140e+56, 'cm^3/(mol*s)'),
-        n = -13.08,
-        Ea = (16980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (4.500e+49, 'cm^3/(mol*s)'),
-        n = -11.12,
-        Ea = (15160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (5.490e+59, 'cm^3/(mol*s)'),
-        n = -13.21,
-        Ea = (31300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.240e+49, 'cm^3/(mol*s)'),
-        n = -9.97,
-        Ea = (28460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (5.860e+38, 'cm^3/(mol*s)'),
-        n = -7.84,
-        Ea = (10640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.320e+47, 'cm^3/(mol*s)'),
-        n = -9.2,
-        Ea = (33830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.270e+20, 'cm^3/(mol*s)'),
-        n = -2.08,
-        Ea = (3352.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.770e+52, 'cm^3/(mol*s)'),
+            n = -12.51,
+            Ea = (13040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (4.230e+50, 'cm^3/(mol*s)'),
+            n = -13.36,
+            Ea = (2448.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.160e+59, 'cm^3/(mol*s)'),
+            n = -14.09,
+            Ea = (20770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (5.880e+91, 'cm^3/(mol*s)'),
+            n = -24.7,
+            Ea = (26410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.980e+65, 'cm^3/(mol*s)'),
+            n = -15.12,
+            Ea = (30460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.140e+56, 'cm^3/(mol*s)'),
+            n = -13.08,
+            Ea = (16980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.500e+49, 'cm^3/(mol*s)'),
+            n = -11.12,
+            Ea = (15160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (5.490e+59, 'cm^3/(mol*s)'),
+            n = -13.21,
+            Ea = (31300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.240e+49, 'cm^3/(mol*s)'),
+            n = -9.97,
+            Ea = (28460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (5.860e+38, 'cm^3/(mol*s)'),
+            n = -7.84,
+            Ea = (10640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+47, 'cm^3/(mol*s)'),
+            n = -9.2,
+            Ea = (33830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.270e+20, 'cm^3/(mol*s)'),
+            n = -2.08,
+            Ea = (3352.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27302,78 +29426,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.320e+58, 's^-1'),
-        n = -13.86,
-        Ea = (116500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (3.490e+127, 's^-1'),
-        n = -36.18,
-        Ea = (136800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.330e+66, 's^-1'),
-        n = -15.61,
-        Ea = (126400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.620e+65, 's^-1'),
-        n = -16.15,
-        Ea = (117800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.190e+69, 's^-1'),
-        n = -16.01,
-        Ea = (133700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (9.560e+59, 's^-1'),
-        n = -14.1,
-        Ea = (119400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.700e+64, 's^-1'),
-        n = -14.46,
-        Ea = (136100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.610e+55, 's^-1'),
-        n = -12.64,
-        Ea = (120200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.260e+46, 's^-1'),
-        n = -9.84,
-        Ea = (119000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (4.380e+56, 's^-1'),
-        n = -11.92,
-        Ea = (136900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (4.490e+44, 's^-1'),
-        n = -8.37,
-        Ea = (135300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (8.670e+35, 's^-1'),
-        n = -6.88,
-        Ea = (117900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+58, 's^-1'),
+            n = -13.86,
+            Ea = (116500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (3.490e+127, 's^-1'),
+            n = -36.18,
+            Ea = (136800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.330e+66, 's^-1'),
+            n = -15.61,
+            Ea = (126400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.620e+65, 's^-1'),
+            n = -16.15,
+            Ea = (117800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.190e+69, 's^-1'),
+            n = -16.01,
+            Ea = (133700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (9.560e+59, 's^-1'),
+            n = -14.1,
+            Ea = (119400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.700e+64, 's^-1'),
+            n = -14.46,
+            Ea = (136100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.610e+55, 's^-1'),
+            n = -12.64,
+            Ea = (120200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+46, 's^-1'),
+            n = -9.84,
+            Ea = (119000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (4.380e+56, 's^-1'),
+            n = -11.92,
+            Ea = (136900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.490e+44, 's^-1'),
+            n = -8.37,
+            Ea = (135300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (8.670e+35, 's^-1'),
+            n = -6.88,
+            Ea = (117900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27392,78 +29540,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.890e+56, 's^-1'),
-        n = -13.27,
-        Ea = (111000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (6.630e+158, 's^-1'),
-        n = -45.78,
-        Ea = (143100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.790e+61, 's^-1'),
-        n = -14.05,
-        Ea = (119400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.870e+79, 's^-1'),
-        n = -20.54,
-        Ea = (118000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.370e+63, 's^-1'),
-        n = -14.18,
-        Ea = (127100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.690e+53, 's^-1'),
-        n = -12.07,
-        Ea = (111900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.510e+47, 's^-1'),
-        n = -10.04,
-        Ea = (110500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.580e+57, 's^-1'),
-        n = -12.07,
-        Ea = (127400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.110e+46, 's^-1'),
-        n = -8.81,
-        Ea = (123500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.950e+37, 's^-1'),
-        n = -7.01,
-        Ea = (106900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.500e+34, 's^-1'),
-        n = -5.23,
-        Ea = (117000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (3.640e+26, 's^-1'),
-        n = -3.66,
-        Ea = (102500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.890e+56, 's^-1'),
+            n = -13.27,
+            Ea = (111000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (6.630e+158, 's^-1'),
+            n = -45.78,
+            Ea = (143100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.790e+61, 's^-1'),
+            n = -14.05,
+            Ea = (119400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.870e+79, 's^-1'),
+            n = -20.54,
+            Ea = (118000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.370e+63, 's^-1'),
+            n = -14.18,
+            Ea = (127100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.690e+53, 's^-1'),
+            n = -12.07,
+            Ea = (111900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.510e+47, 's^-1'),
+            n = -10.04,
+            Ea = (110500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.580e+57, 's^-1'),
+            n = -12.07,
+            Ea = (127400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.110e+46, 's^-1'),
+            n = -8.81,
+            Ea = (123500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.950e+37, 's^-1'),
+            n = -7.01,
+            Ea = (106900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.500e+34, 's^-1'),
+            n = -5.23,
+            Ea = (117000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (3.640e+26, 's^-1'),
+            n = -3.66,
+            Ea = (102500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27474,78 +29646,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.420e+64, 's^-1'),
-        n = -15.26,
-        Ea = (96560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.550e+198, 's^-1'),
-        n = -57.65,
-        Ea = (140200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.510e+66, 's^-1'),
-        n = -15.52,
-        Ea = (101800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.210e+96, 's^-1'),
-        n = -25.69,
-        Ea = (103800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (4.560e+73, 's^-1'),
-        n = -17.15,
-        Ea = (112700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (6.210e+46, 's^-1'),
-        n = -10.03,
-        Ea = (87180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (4.120e+54, 's^-1'),
-        n = -12.34,
-        Ea = (92140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.310e+64, 's^-1'),
-        n = -14.32,
-        Ea = (109300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (9.360e+47, 's^-1'),
-        n = -10.29,
-        Ea = (91660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.880e+58, 's^-1'),
-        n = -12.4,
-        Ea = (109400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.090e+49, 's^-1'),
-        n = -9.57,
-        Ea = (108000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (7.310e+39, 's^-1'),
-        n = -7.95,
-        Ea = (89810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.420e+64, 's^-1'),
+            n = -15.26,
+            Ea = (96560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.550e+198, 's^-1'),
+            n = -57.65,
+            Ea = (140200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.510e+66, 's^-1'),
+            n = -15.52,
+            Ea = (101800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.210e+96, 's^-1'),
+            n = -25.69,
+            Ea = (103800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.560e+73, 's^-1'),
+            n = -17.15,
+            Ea = (112700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (6.210e+46, 's^-1'),
+            n = -10.03,
+            Ea = (87180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.120e+54, 's^-1'),
+            n = -12.34,
+            Ea = (92140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.310e+64, 's^-1'),
+            n = -14.32,
+            Ea = (109300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.360e+47, 's^-1'),
+            n = -10.29,
+            Ea = (91660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.880e+58, 's^-1'),
+            n = -12.4,
+            Ea = (109400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.090e+49, 's^-1'),
+            n = -9.57,
+            Ea = (108000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (7.310e+39, 's^-1'),
+            n = -7.95,
+            Ea = (89810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27557,78 +29753,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.590e+187, 's^-1'),
-        n = -46.33,
-        Ea = (328500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.690e+49, 's^-1'),
-        n = -11.46,
-        Ea = (102300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.480e+52, 's^-1'),
-        n = -11.83,
-        Ea = (105600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (3.690e+194, 's^-1'),
-        n = -57.12,
-        Ea = (152000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.160e+59, 's^-1'),
-        n = -13.33,
-        Ea = (113300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.400e+90, 's^-1'),
-        n = -23.86,
-        Ea = (117500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.280e+46, 's^-1'),
-        n = -9.83,
-        Ea = (103600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.100e+65, 's^-1'),
-        n = -14.64,
-        Ea = (123300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.130e+48, 's^-1'),
-        n = -10.25,
-        Ea = (104500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.130e+58, 's^-1'),
-        n = -12.36,
-        Ea = (121700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (9.550e+48, 's^-1'),
-        n = -9.5,
-        Ea = (118500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.470e+39, 's^-1'),
-        n = -7.48,
-        Ea = (101300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.590e+187, 's^-1'),
+            n = -46.33,
+            Ea = (328500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.690e+49, 's^-1'),
+            n = -11.46,
+            Ea = (102300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.480e+52, 's^-1'),
+            n = -11.83,
+            Ea = (105600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (3.690e+194, 's^-1'),
+            n = -57.12,
+            Ea = (152000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.160e+59, 's^-1'),
+            n = -13.33,
+            Ea = (113300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.400e+90, 's^-1'),
+            n = -23.86,
+            Ea = (117500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.280e+46, 's^-1'),
+            n = -9.83,
+            Ea = (103600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.100e+65, 's^-1'),
+            n = -14.64,
+            Ea = (123300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.130e+48, 's^-1'),
+            n = -10.25,
+            Ea = (104500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.130e+58, 's^-1'),
+            n = -12.36,
+            Ea = (121700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.550e+48, 's^-1'),
+            n = -9.5,
+            Ea = (118500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.470e+39, 's^-1'),
+            n = -7.48,
+            Ea = (101300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27640,78 +29860,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.230e+49, 's^-1'),
-        n = -11.36,
-        Ea = (94840.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (6.390e+190, 's^-1'),
-        n = -56.33,
-        Ea = (140800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.020e+53, 's^-1'),
-        n = -11.98,
-        Ea = (100700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.110e+93, 's^-1'),
-        n = -25.25,
-        Ea = (108200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.410e+39, 's^-1'),
-        n = -8.18,
-        Ea = (90610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.580e+58, 's^-1'),
-        n = -13.12,
-        Ea = (110200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (8.330e+41, 's^-1'),
-        n = -8.92,
-        Ea = (91940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.120e+52, 's^-1'),
-        n = -11.0,
-        Ea = (108600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.110e+45, 's^-1'),
-        n = -8.85,
-        Ea = (106200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.990e+36, 's^-1'),
-        n = -7.15,
-        Ea = (89940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.350e+37, 's^-1'),
-        n = -6.5,
-        Ea = (102600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (5.650e+28, 's^-1'),
-        n = -4.81,
-        Ea = (87060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.230e+49, 's^-1'),
+            n = -11.36,
+            Ea = (94840.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (6.390e+190, 's^-1'),
+            n = -56.33,
+            Ea = (140800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.020e+53, 's^-1'),
+            n = -11.98,
+            Ea = (100700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.110e+93, 's^-1'),
+            n = -25.25,
+            Ea = (108200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.410e+39, 's^-1'),
+            n = -8.18,
+            Ea = (90610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.580e+58, 's^-1'),
+            n = -13.12,
+            Ea = (110200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.330e+41, 's^-1'),
+            n = -8.92,
+            Ea = (91940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.120e+52, 's^-1'),
+            n = -11.0,
+            Ea = (108600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.110e+45, 's^-1'),
+            n = -8.85,
+            Ea = (106200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.990e+36, 's^-1'),
+            n = -7.15,
+            Ea = (89940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.350e+37, 's^-1'),
+            n = -6.5,
+            Ea = (102600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (5.650e+28, 's^-1'),
+            n = -4.81,
+            Ea = (87060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27722,78 +29966,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.390e+59, 's^-1'),
-        n = -13.52,
-        Ea = (89830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.530e+51, 's^-1'),
-        n = -12.17,
-        Ea = (55540.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.080e+65, 's^-1'),
-        n = -14.55,
-        Ea = (102000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (7.020e+48, 's^-1'),
-        n = -11.14,
-        Ea = (56230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (6.750e+92, 's^-1'),
-        n = -21.42,
-        Ea = (145500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.880e+44, 's^-1'),
-        n = -9.49,
-        Ea = (56000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.570e+183, 's^-1'),
-        n = -44.43,
-        Ea = (285500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (8.810e+37, 's^-1'),
-        n = -7.39,
-        Ea = (54640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.050e+37, 's^-1'),
-        n = -6.85,
-        Ea = (57240.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.890e+113, 's^-1'),
-        n = -31.33,
-        Ea = (79760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (5.810e+47, 's^-1'),
-        n = -9.59,
-        Ea = (71720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (4.450e+23, 's^-1'),
-        n = -3.1,
-        Ea = (47920.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.390e+59, 's^-1'),
+            n = -13.52,
+            Ea = (89830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.530e+51, 's^-1'),
+            n = -12.17,
+            Ea = (55540.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.080e+65, 's^-1'),
+            n = -14.55,
+            Ea = (102000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (7.020e+48, 's^-1'),
+            n = -11.14,
+            Ea = (56230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.750e+92, 's^-1'),
+            n = -21.42,
+            Ea = (145500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.880e+44, 's^-1'),
+            n = -9.49,
+            Ea = (56000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.570e+183, 's^-1'),
+            n = -44.43,
+            Ea = (285500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (8.810e+37, 's^-1'),
+            n = -7.39,
+            Ea = (54640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.050e+37, 's^-1'),
+            n = -6.85,
+            Ea = (57240.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.890e+113, 's^-1'),
+            n = -31.33,
+            Ea = (79760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.810e+47, 's^-1'),
+            n = -9.59,
+            Ea = (71720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (4.450e+23, 's^-1'),
+            n = -3.1,
+            Ea = (47920.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27804,78 +30072,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.370e+82, 's^-1'),
-        n = -19.77,
-        Ea = (128100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (3.920e+41, 's^-1'),
-        n = -9.35,
-        Ea = (69820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (9.400e+27, 's^-1'),
-        n = -4.84,
-        Ea = (78110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.300e+27, 's^-1'),
-        n = -5.01,
-        Ea = (62120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.560e+46, 's^-1'),
-        n = -9.49,
-        Ea = (92970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.750e+40, 's^-1'),
-        n = -8.67,
-        Ea = (65830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (8.110e+106, 's^-1'),
-        n = -25.06,
-        Ea = (175100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.720e+43, 's^-1'),
-        n = -9.15,
-        Ea = (69330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.900e+42, 's^-1'),
-        n = -8.39,
-        Ea = (72040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.100e+183, 's^-1'),
-        n = -53.24,
-        Ea = (117700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.550e+58, 's^-1'),
-        n = -12.46,
-        Ea = (90580.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (7.940e+29, 's^-1'),
-        n = -4.79,
-        Ea = (64880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.370e+82, 's^-1'),
+            n = -19.77,
+            Ea = (128100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (3.920e+41, 's^-1'),
+            n = -9.35,
+            Ea = (69820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.400e+27, 's^-1'),
+            n = -4.84,
+            Ea = (78110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.300e+27, 's^-1'),
+            n = -5.01,
+            Ea = (62120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.560e+46, 's^-1'),
+            n = -9.49,
+            Ea = (92970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.750e+40, 's^-1'),
+            n = -8.67,
+            Ea = (65830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.110e+106, 's^-1'),
+            n = -25.06,
+            Ea = (175100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.720e+43, 's^-1'),
+            n = -9.15,
+            Ea = (69330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.900e+42, 's^-1'),
+            n = -8.39,
+            Ea = (72040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.100e+183, 's^-1'),
+            n = -53.24,
+            Ea = (117700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.550e+58, 's^-1'),
+            n = -12.46,
+            Ea = (90580.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (7.940e+29, 's^-1'),
+            n = -4.79,
+            Ea = (64880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27887,78 +30179,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (7.570e+39, 's^-1'),
-        n = -8.19,
-        Ea = (105000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (9.150e+43, 's^-1'),
-        n = -10.38,
-        Ea = (85820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (2.300e+53, 's^-1'),
-        n = -11.51,
-        Ea = (120500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.330e+42, 's^-1'),
-        n = -9.41,
-        Ea = (87900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (3.090e+73, 's^-1'),
-        n = -16.52,
-        Ea = (149000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (4.070e+37, 's^-1'),
-        n = -7.61,
-        Ea = (89200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (7.260e+22, 's^-1'),
-        n = -2.66,
-        Ea = (108800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.210e+25, 's^-1'),
-        n = -3.76,
-        Ea = (83970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.400e+28, 's^-1'),
-        n = -4.54,
-        Ea = (87150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (3.910e+22, 's^-1'),
-        n = -4.84,
-        Ea = (69840.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (4.040e+40, 's^-1'),
-        n = -7.59,
-        Ea = (101000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (9.280e+46, 's^-1'),
-        n = -10.5,
-        Ea = (93670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.570e+39, 's^-1'),
+            n = -8.19,
+            Ea = (105000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (9.150e+43, 's^-1'),
+            n = -10.38,
+            Ea = (85820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.300e+53, 's^-1'),
+            n = -11.51,
+            Ea = (120500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.330e+42, 's^-1'),
+            n = -9.41,
+            Ea = (87900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.090e+73, 's^-1'),
+            n = -16.52,
+            Ea = (149000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (4.070e+37, 's^-1'),
+            n = -7.61,
+            Ea = (89200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.260e+22, 's^-1'),
+            n = -2.66,
+            Ea = (108800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.210e+25, 's^-1'),
+            n = -3.76,
+            Ea = (83970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.400e+28, 's^-1'),
+            n = -4.54,
+            Ea = (87150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (3.910e+22, 's^-1'),
+            n = -4.84,
+            Ea = (69840.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.040e+40, 's^-1'),
+            n = -7.59,
+            Ea = (101000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (9.280e+46, 's^-1'),
+            n = -10.5,
+            Ea = (93670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -27970,78 +30286,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.940e+45, 's^-1'),
-        n = -9.62,
-        Ea = (106800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (9.610e+39, 's^-1'),
-        n = -8.99,
-        Ea = (79110.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.010e+60, 's^-1'),
-        n = -13.05,
-        Ea = (126300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.590e+36, 's^-1'),
-        n = -7.42,
-        Ea = (81260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.740e+98, 's^-1'),
-        n = -22.83,
-        Ea = (177500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.020e+28, 's^-1'),
-        n = -4.66,
-        Ea = (80190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.090e+20, 's^-1'),
-        n = -2.3,
-        Ea = (77890.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.750e+144, 's^-1'),
-        n = -42.36,
-        Ea = (112500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (6.360e+21, 's^-1'),
-        n = -2.41,
-        Ea = (80820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.440e+133, 's^-1'),
-        n = -37.96,
-        Ea = (116500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (5.050e+25, 's^-1'),
-        n = -3.3,
-        Ea = (87990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (7.340e+49, 's^-1'),
-        n = -11.69,
-        Ea = (88850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.940e+45, 's^-1'),
+            n = -9.62,
+            Ea = (106800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (9.610e+39, 's^-1'),
+            n = -8.99,
+            Ea = (79110.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.010e+60, 's^-1'),
+            n = -13.05,
+            Ea = (126300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.590e+36, 's^-1'),
+            n = -7.42,
+            Ea = (81260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.740e+98, 's^-1'),
+            n = -22.83,
+            Ea = (177500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.020e+28, 's^-1'),
+            n = -4.66,
+            Ea = (80190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.090e+20, 's^-1'),
+            n = -2.3,
+            Ea = (77890.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.750e+144, 's^-1'),
+            n = -42.36,
+            Ea = (112500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.360e+21, 's^-1'),
+            n = -2.41,
+            Ea = (80820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.440e+133, 's^-1'),
+            n = -37.96,
+            Ea = (116500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.050e+25, 's^-1'),
+            n = -3.3,
+            Ea = (87990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (7.340e+49, 's^-1'),
+            n = -11.69,
+            Ea = (88850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28052,78 +30392,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.300e+10, 's^-1'),
-        n = -1.0,
-        Ea = (55950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (6.560e+13, 's^-1'),
-        n = -2.19,
-        Ea = (49570.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (6.670e+16, 's^-1'),
-        n = -2.15,
-        Ea = (69560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (8.770e+20, 's^-1'),
-        n = -3.81,
-        Ea = (52520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.660e+58, 's^-1'),
-        n = -13.01,
-        Ea = (106300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (4.040e+46, 's^-1'),
-        n = -10.84,
-        Ea = (66460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.540e+82, 's^-1'),
-        n = -18.83,
-        Ea = (141800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.300e+47, 's^-1'),
-        n = -10.48,
-        Ea = (68810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (4.180e+186, 's^-1'),
-        n = -45.53,
-        Ea = (287200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.430e+43, 's^-1'),
-        n = -8.96,
-        Ea = (69580.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.890e+40, 's^-1'),
-        n = -7.67,
-        Ea = (71500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.250e+179, 's^-1'),
-        n = -51.57,
-        Ea = (117600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.300e+10, 's^-1'),
+            n = -1.0,
+            Ea = (55950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (6.560e+13, 's^-1'),
+            n = -2.19,
+            Ea = (49570.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.670e+16, 's^-1'),
+            n = -2.15,
+            Ea = (69560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (8.770e+20, 's^-1'),
+            n = -3.81,
+            Ea = (52520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.660e+58, 's^-1'),
+            n = -13.01,
+            Ea = (106300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (4.040e+46, 's^-1'),
+            n = -10.84,
+            Ea = (66460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.540e+82, 's^-1'),
+            n = -18.83,
+            Ea = (141800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.300e+47, 's^-1'),
+            n = -10.48,
+            Ea = (68810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.180e+186, 's^-1'),
+            n = -45.53,
+            Ea = (287200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.430e+43, 's^-1'),
+            n = -8.96,
+            Ea = (69580.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.890e+40, 's^-1'),
+            n = -7.67,
+            Ea = (71500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.250e+179, 's^-1'),
+            n = -51.57,
+            Ea = (117600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28134,78 +30498,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.190e+15, 's^-1'),
-        n = -2.77,
-        Ea = (59880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (4.320e+15, 's^-1'),
-        n = -2.92,
-        Ea = (56080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (4.160e+11, 's^-1'),
-        n = -1.19,
-        Ea = (62190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (9.120e+14, 's^-1'),
-        n = -2.26,
-        Ea = (56200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.090e+13, 's^-1'),
-        n = -1.06,
-        Ea = (73310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.470e+17, 's^-1'),
-        n = -2.6,
-        Ea = (58290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.360e+84, 's^-1'),
-        n = -19.59,
-        Ea = (150500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.410e+33, 's^-1'),
-        n = -6.92,
-        Ea = (69860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.450e+171, 's^-1'),
-        n = -42.09,
-        Ea = (270600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (4.560e+35, 's^-1'),
-        n = -7.1,
-        Ea = (76280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.840e+40, 's^-1'),
-        n = -8.0,
-        Ea = (85130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (2.060e+179, 's^-1'),
-        n = -52.47,
-        Ea = (128200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.190e+15, 's^-1'),
+            n = -2.77,
+            Ea = (59880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (4.320e+15, 's^-1'),
+            n = -2.92,
+            Ea = (56080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.160e+11, 's^-1'),
+            n = -1.19,
+            Ea = (62190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (9.120e+14, 's^-1'),
+            n = -2.26,
+            Ea = (56200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.090e+13, 's^-1'),
+            n = -1.06,
+            Ea = (73310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.470e+17, 's^-1'),
+            n = -2.6,
+            Ea = (58290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.360e+84, 's^-1'),
+            n = -19.59,
+            Ea = (150500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.410e+33, 's^-1'),
+            n = -6.92,
+            Ea = (69860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.450e+171, 's^-1'),
+            n = -42.09,
+            Ea = (270600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (4.560e+35, 's^-1'),
+            n = -7.1,
+            Ea = (76280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.840e+40, 's^-1'),
+            n = -8.0,
+            Ea = (85130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (2.060e+179, 's^-1'),
+            n = -52.47,
+            Ea = (128200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28216,78 +30604,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.150e+14, 's^-1'),
-        n = -3.06,
-        Ea = (51230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.550e+52, 's^-1'),
-        n = -12.24,
-        Ea = (112600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.300e+24, 's^-1'),
-        n = -5.5,
-        Ea = (55910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (4.290e+67, 's^-1'),
-        n = -15.88,
-        Ea = (132400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (6.760e+14, 's^-1'),
-        n = -1.5,
-        Ea = (73200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.420e+45, 's^-1'),
-        n = -11.17,
-        Ea = (66910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.080e+34, 's^-1'),
-        n = -6.41,
-        Ea = (96280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.340e+46, 's^-1'),
-        n = -10.88,
-        Ea = (70090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (7.640e+133, 's^-1'),
-        n = -32.16,
-        Ea = (224600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (6.800e+42, 's^-1'),
-        n = -9.38,
-        Ea = (73130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (5.800e+34, 's^-1'),
-        n = -8.86,
-        Ea = (57540.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (2.270e+45, 's^-1'),
-        n = -9.53,
-        Ea = (81020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.150e+14, 's^-1'),
+            n = -3.06,
+            Ea = (51230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.550e+52, 's^-1'),
+            n = -12.24,
+            Ea = (112600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.300e+24, 's^-1'),
+            n = -5.5,
+            Ea = (55910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (4.290e+67, 's^-1'),
+            n = -15.88,
+            Ea = (132400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.760e+14, 's^-1'),
+            n = -1.5,
+            Ea = (73200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.420e+45, 's^-1'),
+            n = -11.17,
+            Ea = (66910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.080e+34, 's^-1'),
+            n = -6.41,
+            Ea = (96280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.340e+46, 's^-1'),
+            n = -10.88,
+            Ea = (70090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.640e+133, 's^-1'),
+            n = -32.16,
+            Ea = (224600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (6.800e+42, 's^-1'),
+            n = -9.38,
+            Ea = (73130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.800e+34, 's^-1'),
+            n = -8.86,
+            Ea = (57540.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (2.270e+45, 's^-1'),
+            n = -9.53,
+            Ea = (81020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28299,78 +30711,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.200e-03, 's^-1'),
-        n = 3.01,
-        Ea = (68500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (5.280e-06, 's^-1'),
-        n = 2.38,
-        Ea = (55000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.480e-07, 's^-1'),
-        n = 4.24,
-        Ea = (63060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (3.440e-08, 's^-1'),
-        n = 3.97,
-        Ea = (57670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (6.260e-05, 's^-1'),
-        n = 3.85,
-        Ea = (70270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.370e-01, 's^-1'),
-        n = 2.78,
-        Ea = (64070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.130e+02, 's^-1'),
-        n = 2.62,
-        Ea = (89030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.440e+06, 's^-1'),
-        n = 0.92,
-        Ea = (70130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.600e+121, 's^-1'),
-        n = -28.73,
-        Ea = (226700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (6.490e+19, 's^-1'),
-        n = -2.65,
-        Ea = (81230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.400e+165, 's^-1'),
-        n = -39.52,
-        Ea = (310400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (6.000e+20, 's^-1'),
-        n = -2.66,
-        Ea = (86580.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.200e-03, 's^-1'),
+            n = 3.01,
+            Ea = (68500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (5.280e-06, 's^-1'),
+            n = 2.38,
+            Ea = (55000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.480e-07, 's^-1'),
+            n = 4.24,
+            Ea = (63060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (3.440e-08, 's^-1'),
+            n = 3.97,
+            Ea = (57670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.260e-05, 's^-1'),
+            n = 3.85,
+            Ea = (70270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.370e-01, 's^-1'),
+            n = 2.78,
+            Ea = (64070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.130e+02, 's^-1'),
+            n = 2.62,
+            Ea = (89030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.440e+06, 's^-1'),
+            n = 0.92,
+            Ea = (70130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.600e+121, 's^-1'),
+            n = -28.73,
+            Ea = (226700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (6.490e+19, 's^-1'),
+            n = -2.65,
+            Ea = (81230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.400e+165, 's^-1'),
+            n = -39.52,
+            Ea = (310400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (6.000e+20, 's^-1'),
+            n = -2.66,
+            Ea = (86580.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28382,78 +30818,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.490e-03, 's^-1'),
-        n = 2.7,
-        Ea = (57780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.360e+44, 's^-1'),
-        n = -9.39,
-        Ea = (110400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (4.340e-03, 's^-1'),
-        n = 3.0,
-        Ea = (59070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.500e+55, 's^-1'),
-        n = -11.97,
-        Ea = (125300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.020e+03, 's^-1'),
-        n = 1.7,
-        Ea = (62490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (6.980e+57, 's^-1'),
-        n = -12.24,
-        Ea = (134700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (7.730e+06, 's^-1'),
-        n = 0.97,
-        Ea = (64940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.660e+78, 's^-1'),
-        n = -17.24,
-        Ea = (165000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.870e+69, 's^-1'),
-        n = -14.54,
-        Ea = (161100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (3.070e+17, 's^-1'),
-        n = -1.79,
-        Ea = (72700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.040e+159, 's^-1'),
-        n = -37.6,
-        Ea = (293000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (4.400e+16, 's^-1'),
-        n = -1.19,
-        Ea = (76390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.490e-03, 's^-1'),
+            n = 2.7,
+            Ea = (57780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.360e+44, 's^-1'),
+            n = -9.39,
+            Ea = (110400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.340e-03, 's^-1'),
+            n = 3.0,
+            Ea = (59070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.500e+55, 's^-1'),
+            n = -11.97,
+            Ea = (125300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.020e+03, 's^-1'),
+            n = 1.7,
+            Ea = (62490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (6.980e+57, 's^-1'),
+            n = -12.24,
+            Ea = (134700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.730e+06, 's^-1'),
+            n = 0.97,
+            Ea = (64940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.660e+78, 's^-1'),
+            n = -17.24,
+            Ea = (165000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.870e+69, 's^-1'),
+            n = -14.54,
+            Ea = (161100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (3.070e+17, 's^-1'),
+            n = -1.79,
+            Ea = (72700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.040e+159, 's^-1'),
+            n = -37.6,
+            Ea = (293000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (4.400e+16, 's^-1'),
+            n = -1.19,
+            Ea = (76390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28464,78 +30924,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.280e+54, 'cm^3/(mol*s)'),
-        n = -12.65,
-        Ea = (68650.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.770e+88, 'cm^3/(mol*s)'),
-        n = -24.08,
-        Ea = (73900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.090e+36, 'cm^3/(mol*s)'),
-        n = -7.64,
-        Ea = (56790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.490e+62, 'cm^3/(mol*s)'),
-        n = -14.56,
-        Ea = (79730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.690e+52, 'cm^3/(mol*s)'),
-        n = -11.49,
-        Ea = (76010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.480e+41, 'cm^3/(mol*s)'),
-        n = -9.12,
-        Ea = (58940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.640e+44, 'cm^3/(mol*s)'),
-        n = -8.98,
-        Ea = (74000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.000e+33, 'cm^3/(mol*s)'),
-        n = -6.64,
-        Ea = (56150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (4.300e+23, 'cm^3/(mol*s)'),
-        n = -3.6,
-        Ea = (52310.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (7.660e+33, 'cm^3/(mol*s)'),
-        n = -5.84,
-        Ea = (69450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (6.500e+26, 'cm^3/(mol*s)'),
-        n = -3.75,
-        Ea = (67720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (9.560e+11, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (47720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.280e+54, 'cm^3/(mol*s)'),
+            n = -12.65,
+            Ea = (68650.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.770e+88, 'cm^3/(mol*s)'),
+            n = -24.08,
+            Ea = (73900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.090e+36, 'cm^3/(mol*s)'),
+            n = -7.64,
+            Ea = (56790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.490e+62, 'cm^3/(mol*s)'),
+            n = -14.56,
+            Ea = (79730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.690e+52, 'cm^3/(mol*s)'),
+            n = -11.49,
+            Ea = (76010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.480e+41, 'cm^3/(mol*s)'),
+            n = -9.12,
+            Ea = (58940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.640e+44, 'cm^3/(mol*s)'),
+            n = -8.98,
+            Ea = (74000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.000e+33, 'cm^3/(mol*s)'),
+            n = -6.64,
+            Ea = (56150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.300e+23, 'cm^3/(mol*s)'),
+            n = -3.6,
+            Ea = (52310.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (7.660e+33, 'cm^3/(mol*s)'),
+            n = -5.84,
+            Ea = (69450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.500e+26, 'cm^3/(mol*s)'),
+            n = -3.75,
+            Ea = (67720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (9.560e+11, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (47720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28546,78 +31030,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.530e+50, 'cm^3/(mol*s)'),
-        n = -11.91,
-        Ea = (67620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.460e+184, 'cm^3/(mol*s)'),
-        n = -54.26,
-        Ea = (112000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (6.260e+53, 'cm^3/(mol*s)'),
-        n = -12.45,
-        Ea = (74780.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.150e+84, 'cm^3/(mol*s)'),
-        n = -22.68,
-        Ea = (78610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (8.700e+45, 'cm^3/(mol*s)'),
-        n = -10.54,
-        Ea = (68460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (6.170e+56, 'cm^3/(mol*s)'),
-        n = -12.92,
-        Ea = (83720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.180e+52, 'cm^3/(mol*s)'),
-        n = -11.31,
-        Ea = (86560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.400e+42, 'cm^3/(mol*s)'),
-        n = -9.51,
-        Ea = (69760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (6.840e+43, 'cm^3/(mol*s)'),
-        n = -8.81,
-        Ea = (87380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.530e+34, 'cm^3/(mol*s)'),
-        n = -7.0,
-        Ea = (69730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.700e+32, 'cm^3/(mol*s)'),
-        n = -5.5,
-        Ea = (85670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.090e+23, 'cm^3/(mol*s)'),
-        n = -3.8,
-        Ea = (68210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.530e+50, 'cm^3/(mol*s)'),
+            n = -11.91,
+            Ea = (67620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.460e+184, 'cm^3/(mol*s)'),
+            n = -54.26,
+            Ea = (112000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.260e+53, 'cm^3/(mol*s)'),
+            n = -12.45,
+            Ea = (74780.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.150e+84, 'cm^3/(mol*s)'),
+            n = -22.68,
+            Ea = (78610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.700e+45, 'cm^3/(mol*s)'),
+            n = -10.54,
+            Ea = (68460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (6.170e+56, 'cm^3/(mol*s)'),
+            n = -12.92,
+            Ea = (83720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.180e+52, 'cm^3/(mol*s)'),
+            n = -11.31,
+            Ea = (86560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.400e+42, 'cm^3/(mol*s)'),
+            n = -9.51,
+            Ea = (69760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.840e+43, 'cm^3/(mol*s)'),
+            n = -8.81,
+            Ea = (87380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.530e+34, 'cm^3/(mol*s)'),
+            n = -7.0,
+            Ea = (69730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.700e+32, 'cm^3/(mol*s)'),
+            n = -5.5,
+            Ea = (85670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.090e+23, 'cm^3/(mol*s)'),
+            n = -3.8,
+            Ea = (68210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28628,78 +31136,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.270e+60, 'cm^3/(mol*s)'),
-        n = -13.88,
-        Ea = (104000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (4.570e+28, 'cm^3/(mol*s)'),
-        n = -6.11,
-        Ea = (54550.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (5.280e+70, 'cm^3/(mol*s)'),
-        n = -16.37,
-        Ea = (121700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (8.550e+20, 'cm^3/(mol*s)'),
-        n = -3.58,
-        Ea = (52260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (9.260e+102, 'cm^3/(mol*s)'),
-        n = -24.65,
-        Ea = (165000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.660e+13, 'cm^3/(mol*s)'),
-        n = -1.22,
-        Ea = (49730.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.740e+09, 'cm^3/(mol*s)'),
-        n = 0.31,
-        Ea = (63910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (9.420e+10, 'cm^3/(mol*s)'),
-        n = -0.29,
-        Ea = (49960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.070e+148, 'cm^3/(mol*s)'),
-        n = -44.22,
-        Ea = (95820.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (7.900e+11, 'cm^3/(mol*s)'),
-        n = -0.35,
-        Ea = (53880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (6.410e+52, 'cm^3/(mol*s)'),
-        n = -13.59,
-        Ea = (67630.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.970e+17, 'cm^3/(mol*s)'),
-        n = -1.68,
-        Ea = (62800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.270e+60, 'cm^3/(mol*s)'),
+            n = -13.88,
+            Ea = (104000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (4.570e+28, 'cm^3/(mol*s)'),
+            n = -6.11,
+            Ea = (54550.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.280e+70, 'cm^3/(mol*s)'),
+            n = -16.37,
+            Ea = (121700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (8.550e+20, 'cm^3/(mol*s)'),
+            n = -3.58,
+            Ea = (52260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.260e+102, 'cm^3/(mol*s)'),
+            n = -24.65,
+            Ea = (165000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.660e+13, 'cm^3/(mol*s)'),
+            n = -1.22,
+            Ea = (49730.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.740e+09, 'cm^3/(mol*s)'),
+            n = 0.31,
+            Ea = (63910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (9.420e+10, 'cm^3/(mol*s)'),
+            n = -0.29,
+            Ea = (49960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.070e+148, 'cm^3/(mol*s)'),
+            n = -44.22,
+            Ea = (95820.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (7.900e+11, 'cm^3/(mol*s)'),
+            n = -0.35,
+            Ea = (53880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.410e+52, 'cm^3/(mol*s)'),
+            n = -13.59,
+            Ea = (67630.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.970e+17, 'cm^3/(mol*s)'),
+            n = -1.68,
+            Ea = (62800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28710,78 +31242,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (9.010e+31, 'cm^3/(mol*s)'),
-        n = -6.85,
-        Ea = (57270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.990e+47, 'cm^3/(mol*s)'),
-        n = -11.8,
-        Ea = (50070.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.440e+54, 'cm^3/(mol*s)'),
-        n = -12.46,
-        Ea = (86480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (3.770e+45, 'cm^3/(mol*s)'),
-        n = -10.94,
-        Ea = (50790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.980e+49, 'cm^3/(mol*s)'),
-        n = -10.57,
-        Ea = (89450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (7.790e+42, 'cm^3/(mol*s)'),
-        n = -9.82,
-        Ea = (51360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.650e+109, 'cm^3/(mol*s)'),
-        n = -25.98,
-        Ea = (174600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (6.460e+37, 'cm^3/(mol*s)'),
-        n = -8.03,
-        Ea = (50850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.210e-04, 'cm^3/(mol*s)'),
-        n = 3.89,
-        Ea = (27670.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (8.500e+39, 'cm^3/(mol*s)'),
-        n = -8.35,
-        Ea = (55170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.250e+29, 'cm^3/(mol*s)'),
-        n = -4.98,
-        Ea = (51280.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.190e+97, 'cm^3/(mol*s)'),
-        n = -26.79,
-        Ea = (70800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.010e+31, 'cm^3/(mol*s)'),
+            n = -6.85,
+            Ea = (57270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.990e+47, 'cm^3/(mol*s)'),
+            n = -11.8,
+            Ea = (50070.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.440e+54, 'cm^3/(mol*s)'),
+            n = -12.46,
+            Ea = (86480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (3.770e+45, 'cm^3/(mol*s)'),
+            n = -10.94,
+            Ea = (50790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.980e+49, 'cm^3/(mol*s)'),
+            n = -10.57,
+            Ea = (89450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (7.790e+42, 'cm^3/(mol*s)'),
+            n = -9.82,
+            Ea = (51360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.650e+109, 'cm^3/(mol*s)'),
+            n = -25.98,
+            Ea = (174600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (6.460e+37, 'cm^3/(mol*s)'),
+            n = -8.03,
+            Ea = (50850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.210e-04, 'cm^3/(mol*s)'),
+            n = 3.89,
+            Ea = (27670.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (8.500e+39, 'cm^3/(mol*s)'),
+            n = -8.35,
+            Ea = (55170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.250e+29, 'cm^3/(mol*s)'),
+            n = -4.98,
+            Ea = (51280.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.190e+97, 'cm^3/(mol*s)'),
+            n = -26.79,
+            Ea = (70800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28793,78 +31349,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.910e+47, 'cm^3/(mol*s)'),
-        n = -10.53,
-        Ea = (84970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (8.500e+25, 'cm^3/(mol*s)'),
-        n = -4.37,
-        Ea = (66480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.520e+84, 'cm^3/(mol*s)'),
-        n = -23.57,
-        Ea = (83420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (9.900e+32, 'cm^3/(mol*s)'),
-        n = -6.27,
-        Ea = (72990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.660e+39, 'cm^3/(mol*s)'),
-        n = -7.9,
-        Ea = (80830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (6.780e+91, 'cm^3/(mol*s)'),
-        n = -25.24,
-        Ea = (93440.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.770e+31, 'cm^3/(mol*s)'),
-        n = -5.98,
-        Ea = (78610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (4.670e+47, 'cm^3/(mol*s)'),
-        n = -10.06,
-        Ea = (94330.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.890e+43, 'cm^3/(mol*s)'),
-        n = -8.72,
-        Ea = (99370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (4.320e+33, 'cm^3/(mol*s)'),
-        n = -6.74,
-        Ea = (83300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (4.480e+33, 'cm^3/(mol*s)'),
-        n = -5.81,
-        Ea = (101200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (2.800e+23, 'cm^3/(mol*s)'),
-        n = -3.86,
-        Ea = (83430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.910e+47, 'cm^3/(mol*s)'),
+            n = -10.53,
+            Ea = (84970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (8.500e+25, 'cm^3/(mol*s)'),
+            n = -4.37,
+            Ea = (66480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.520e+84, 'cm^3/(mol*s)'),
+            n = -23.57,
+            Ea = (83420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (9.900e+32, 'cm^3/(mol*s)'),
+            n = -6.27,
+            Ea = (72990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.660e+39, 'cm^3/(mol*s)'),
+            n = -7.9,
+            Ea = (80830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (6.780e+91, 'cm^3/(mol*s)'),
+            n = -25.24,
+            Ea = (93440.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.770e+31, 'cm^3/(mol*s)'),
+            n = -5.98,
+            Ea = (78610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (4.670e+47, 'cm^3/(mol*s)'),
+            n = -10.06,
+            Ea = (94330.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.890e+43, 'cm^3/(mol*s)'),
+            n = -8.72,
+            Ea = (99370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (4.320e+33, 'cm^3/(mol*s)'),
+            n = -6.74,
+            Ea = (83300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.480e+33, 'cm^3/(mol*s)'),
+            n = -5.81,
+            Ea = (101200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (2.800e+23, 'cm^3/(mol*s)'),
+            n = -3.86,
+            Ea = (83430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28876,78 +31456,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (6.120e+30, 'cm^3/(mol*s)'),
-        n = -4.93,
-        Ea = (81210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.950e+14, 'cm^3/(mol*s)'),
-        n = -0.67,
-        Ea = (58690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (7.910e+60, 'cm^3/(mol*s)'),
-        n = -13.19,
-        Ea = (113600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.020e+17, 'cm^3/(mol*s)'),
-        n = -1.26,
-        Ea = (63530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (9.530e+25, 'cm^3/(mol*s)'),
-        n = -3.66,
-        Ea = (73450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.220e+12, 'cm^3/(mol*s)'),
-        n = -0.15,
-        Ea = (62260.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (6.300e+34, 'cm^3/(mol*s)'),
-        n = -5.94,
-        Ea = (85460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (7.190e+17, 'cm^3/(mol*s)'),
-        n = -1.65,
-        Ea = (68130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.680e+32, 'cm^3/(mol*s)'),
-        n = -5.13,
-        Ea = (89400.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.630e+20, 'cm^3/(mol*s)'),
-        n = -2.54,
-        Ea = (70490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (7.440e+19, 'cm^3/(mol*s)'),
-        n = -1.59,
-        Ea = (85290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.160e+11, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (67530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.120e+30, 'cm^3/(mol*s)'),
+            n = -4.93,
+            Ea = (81210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.950e+14, 'cm^3/(mol*s)'),
+            n = -0.67,
+            Ea = (58690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.910e+60, 'cm^3/(mol*s)'),
+            n = -13.19,
+            Ea = (113600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.020e+17, 'cm^3/(mol*s)'),
+            n = -1.26,
+            Ea = (63530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.530e+25, 'cm^3/(mol*s)'),
+            n = -3.66,
+            Ea = (73450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.220e+12, 'cm^3/(mol*s)'),
+            n = -0.15,
+            Ea = (62260.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.300e+34, 'cm^3/(mol*s)'),
+            n = -5.94,
+            Ea = (85460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (7.190e+17, 'cm^3/(mol*s)'),
+            n = -1.65,
+            Ea = (68130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.680e+32, 'cm^3/(mol*s)'),
+            n = -5.13,
+            Ea = (89400.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.630e+20, 'cm^3/(mol*s)'),
+            n = -2.54,
+            Ea = (70490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.440e+19, 'cm^3/(mol*s)'),
+            n = -1.59,
+            Ea = (85290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.160e+11, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (67530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -28959,78 +31563,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.840e+54, 'cm^3/(mol*s)'),
-        n = -12.74,
-        Ea = (25960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (8.660e+84, 'cm^3/(mol*s)'),
-        n = -23.01,
-        Ea = (29990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (7.160e+46, 'cm^3/(mol*s)'),
-        n = -10.9,
-        Ea = (17460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.030e+56, 'cm^3/(mol*s)'),
-        n = -12.92,
-        Ea = (31680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.800e+53, 'cm^3/(mol*s)'),
-        n = -11.79,
-        Ea = (33000.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (4.550e+43, 'cm^3/(mol*s)'),
-        n = -9.81,
-        Ea = (16960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.460e+46, 'cm^3/(mol*s)'),
-        n = -9.65,
-        Ea = (31320.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.180e+38, 'cm^3/(mol*s)'),
-        n = -8.06,
-        Ea = (16130.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.250e+30, 'cm^3/(mol*s)'),
-        n = -5.49,
-        Ea = (14830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (7.060e+38, 'cm^3/(mol*s)'),
-        n = -7.38,
-        Ea = (28900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.930e+23, 'cm^3/(mol*s)'),
-        n = -3.56,
-        Ea = (13350.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (6.620e+32, 'cm^3/(mol*s)'),
-        n = -5.55,
-        Ea = (28950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.840e+54, 'cm^3/(mol*s)'),
+            n = -12.74,
+            Ea = (25960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (8.660e+84, 'cm^3/(mol*s)'),
+            n = -23.01,
+            Ea = (29990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.160e+46, 'cm^3/(mol*s)'),
+            n = -10.9,
+            Ea = (17460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.030e+56, 'cm^3/(mol*s)'),
+            n = -12.92,
+            Ea = (31680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.800e+53, 'cm^3/(mol*s)'),
+            n = -11.79,
+            Ea = (33000.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (4.550e+43, 'cm^3/(mol*s)'),
+            n = -9.81,
+            Ea = (16960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.460e+46, 'cm^3/(mol*s)'),
+            n = -9.65,
+            Ea = (31320.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.180e+38, 'cm^3/(mol*s)'),
+            n = -8.06,
+            Ea = (16130.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.250e+30, 'cm^3/(mol*s)'),
+            n = -5.49,
+            Ea = (14830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (7.060e+38, 'cm^3/(mol*s)'),
+            n = -7.38,
+            Ea = (28900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.930e+23, 'cm^3/(mol*s)'),
+            n = -3.56,
+            Ea = (13350.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (6.620e+32, 'cm^3/(mol*s)'),
+            n = -5.55,
+            Ea = (28950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29041,78 +31669,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (5.800e+49, 'cm^3/(mol*s)'),
-        n = -11.69,
-        Ea = (23950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (7.220e+187, 'cm^3/(mol*s)'),
-        n = -55.43,
-        Ea = (69940.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.510e+52, 'cm^3/(mol*s)'),
-        n = -12.03,
-        Ea = (29790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (8.710e+82, 'cm^3/(mol*s)'),
-        n = -22.44,
-        Ea = (33430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.050e+43, 'cm^3/(mol*s)'),
-        n = -9.83,
-        Ea = (20210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (5.740e+53, 'cm^3/(mol*s)'),
-        n = -12.15,
-        Ea = (35830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.220e+50, 'cm^3/(mol*s)'),
-        n = -10.96,
-        Ea = (36720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.100e+41, 'cm^3/(mol*s)'),
-        n = -9.11,
-        Ea = (20750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.150e+46, 'cm^3/(mol*s)'),
-        n = -9.63,
-        Ea = (37430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (6.630e+37, 'cm^3/(mol*s)'),
-        n = -8.01,
-        Ea = (21750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.470e+40, 'cm^3/(mol*s)'),
-        n = -7.69,
-        Ea = (37990.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (5.370e+30, 'cm^3/(mol*s)'),
-        n = -5.91,
-        Ea = (20700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.800e+49, 'cm^3/(mol*s)'),
+            n = -11.69,
+            Ea = (23950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (7.220e+187, 'cm^3/(mol*s)'),
+            n = -55.43,
+            Ea = (69940.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.510e+52, 'cm^3/(mol*s)'),
+            n = -12.03,
+            Ea = (29790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (8.710e+82, 'cm^3/(mol*s)'),
+            n = -22.44,
+            Ea = (33430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.050e+43, 'cm^3/(mol*s)'),
+            n = -9.83,
+            Ea = (20210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (5.740e+53, 'cm^3/(mol*s)'),
+            n = -12.15,
+            Ea = (35830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.220e+50, 'cm^3/(mol*s)'),
+            n = -10.96,
+            Ea = (36720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.100e+41, 'cm^3/(mol*s)'),
+            n = -9.11,
+            Ea = (20750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.150e+46, 'cm^3/(mol*s)'),
+            n = -9.63,
+            Ea = (37430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (6.630e+37, 'cm^3/(mol*s)'),
+            n = -8.01,
+            Ea = (21750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.470e+40, 'cm^3/(mol*s)'),
+            n = -7.69,
+            Ea = (37990.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (5.370e+30, 'cm^3/(mol*s)'),
+            n = -5.91,
+            Ea = (20700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29123,78 +31775,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.890e+55, 'cm^3/(mol*s)'),
-        n = -12.76,
-        Ea = (56640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (6.500e+29, 'cm^3/(mol*s)'),
-        n = -6.45,
-        Ea = (12170.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (2.950e+58, 'cm^3/(mol*s)'),
-        n = -13.08,
-        Ea = (65610.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.220e+22, 'cm^3/(mol*s)'),
-        n = -4.02,
-        Ea = (9796.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (4.590e+35, 'cm^3/(mol*s)'),
-        n = -6.79,
-        Ea = (42620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.570e+12, 'cm^3/(mol*s)'),
-        n = -1.12,
-        Ea = (1857.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.340e+42, 'cm^3/(mol*s)'),
-        n = -8.31,
-        Ea = (50710.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.690e+33, 'cm^3/(mol*s)'),
-        n = -6.98,
-        Ea = (11060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.730e+176, 'cm^3/(mol*s)'),
-        n = -42.89,
-        Ea = (237200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.580e+32, 'cm^3/(mol*s)'),
-        n = -6.23,
-        Ea = (13020.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (3.710e+33, 'cm^3/(mol*s)'),
-        n = -6.21,
-        Ea = (18270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (5.910e+74, 'cm^3/(mol*s)'),
-        n = -19.73,
-        Ea = (26960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.890e+55, 'cm^3/(mol*s)'),
+            n = -12.76,
+            Ea = (56640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (6.500e+29, 'cm^3/(mol*s)'),
+            n = -6.45,
+            Ea = (12170.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.950e+58, 'cm^3/(mol*s)'),
+            n = -13.08,
+            Ea = (65610.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.220e+22, 'cm^3/(mol*s)'),
+            n = -4.02,
+            Ea = (9796.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.590e+35, 'cm^3/(mol*s)'),
+            n = -6.79,
+            Ea = (42620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.570e+12, 'cm^3/(mol*s)'),
+            n = -1.12,
+            Ea = (1857.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.340e+42, 'cm^3/(mol*s)'),
+            n = -8.31,
+            Ea = (50710.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.690e+33, 'cm^3/(mol*s)'),
+            n = -6.98,
+            Ea = (11060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.730e+176, 'cm^3/(mol*s)'),
+            n = -42.89,
+            Ea = (237200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.580e+32, 'cm^3/(mol*s)'),
+            n = -6.23,
+            Ea = (13020.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.710e+33, 'cm^3/(mol*s)'),
+            n = -6.21,
+            Ea = (18270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (5.910e+74, 'cm^3/(mol*s)'),
+            n = -19.73,
+            Ea = (26960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29205,78 +31881,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.580e-05, 'cm^3/(mol*s)'),
-        n = 2.53,
-        Ea = (4328.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (4.580e+54, 'cm^3/(mol*s)'),
-        n = -13.25,
-        Ea = (65430.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.100e+02, 'cm^3/(mol*s)'),
-        n = 0.72,
-        Ea = (6258.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (7.840e+52, 'cm^3/(mol*s)'),
-        n = -12.33,
-        Ea = (68900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (7.920e+47, 'cm^3/(mol*s)'),
-        n = -10.55,
-        Ea = (70880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.210e+08, 'cm^3/(mol*s)'),
-        n = -0.77,
-        Ea = (9183.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.360e+10, 'cm^3/(mol*s)'),
-        n = -1.02,
-        Ea = (12360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.620e+70, 'cm^3/(mol*s)'),
-        n = -16.1,
-        Ea = (106300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.000e+63, 'cm^3/(mol*s)'),
-        n = -13.94,
-        Ea = (104300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.800e+22, 'cm^3/(mol*s)'),
-        n = -4.16,
-        Ea = (23190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (3.350e+168, 'cm^3/(mol*s)'),
-        n = -40.98,
-        Ea = (256500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.450e+25, 'cm^3/(mol*s)'),
-        n = -4.6,
-        Ea = (30030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.580e-05, 'cm^3/(mol*s)'),
+            n = 2.53,
+            Ea = (4328.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (4.580e+54, 'cm^3/(mol*s)'),
+            n = -13.25,
+            Ea = (65430.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.100e+02, 'cm^3/(mol*s)'),
+            n = 0.72,
+            Ea = (6258.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (7.840e+52, 'cm^3/(mol*s)'),
+            n = -12.33,
+            Ea = (68900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.920e+47, 'cm^3/(mol*s)'),
+            n = -10.55,
+            Ea = (70880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.210e+08, 'cm^3/(mol*s)'),
+            n = -0.77,
+            Ea = (9183.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.360e+10, 'cm^3/(mol*s)'),
+            n = -1.02,
+            Ea = (12360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.620e+70, 'cm^3/(mol*s)'),
+            n = -16.1,
+            Ea = (106300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.000e+63, 'cm^3/(mol*s)'),
+            n = -13.94,
+            Ea = (104300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.800e+22, 'cm^3/(mol*s)'),
+            n = -4.16,
+            Ea = (23190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.350e+168, 'cm^3/(mol*s)'),
+            n = -40.98,
+            Ea = (256500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.450e+25, 'cm^3/(mol*s)'),
+            n = -4.6,
+            Ea = (30030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29287,78 +31987,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.330e-03, 'cm^3/(mol*s)'),
-        n = -5.93,
-        Ea = (-68950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.530e+30, 'cm^3/(mol*s)'),
-        n = -5.51,
-        Ea = (19370.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.830e+36, 'cm^3/(mol*s)'),
-        n = -7.12,
-        Ea = (26390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.100e+62, 'cm^3/(mol*s)'),
-        n = -16.26,
-        Ea = (28570.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.180e+44, 'cm^3/(mol*s)'),
-        n = -9.13,
-        Ea = (37290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.390e+33, 'cm^3/(mol*s)'),
-        n = -6.77,
-        Ea = (23470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.110e+43, 'cm^3/(mol*s)'),
-        n = -8.81,
-        Ea = (42530.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.730e+34, 'cm^3/(mol*s)'),
-        n = -7.05,
-        Ea = (26100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.420e+35, 'cm^3/(mol*s)'),
-        n = -6.36,
-        Ea = (42720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.330e+26, 'cm^3/(mol*s)'),
-        n = -4.65,
-        Ea = (25800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.320e+21, 'cm^3/(mol*s)'),
-        n = -2.43,
-        Ea = (37750.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (3.110e+12, 'cm^3/(mol*s)'),
-        n = -0.7,
-        Ea = (23250.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.330e-03, 'cm^3/(mol*s)'),
+            n = -5.93,
+            Ea = (-68950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.530e+30, 'cm^3/(mol*s)'),
+            n = -5.51,
+            Ea = (19370.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.830e+36, 'cm^3/(mol*s)'),
+            n = -7.12,
+            Ea = (26390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.100e+62, 'cm^3/(mol*s)'),
+            n = -16.26,
+            Ea = (28570.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.180e+44, 'cm^3/(mol*s)'),
+            n = -9.13,
+            Ea = (37290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.390e+33, 'cm^3/(mol*s)'),
+            n = -6.77,
+            Ea = (23470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.110e+43, 'cm^3/(mol*s)'),
+            n = -8.81,
+            Ea = (42530.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.730e+34, 'cm^3/(mol*s)'),
+            n = -7.05,
+            Ea = (26100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.420e+35, 'cm^3/(mol*s)'),
+            n = -6.36,
+            Ea = (42720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.330e+26, 'cm^3/(mol*s)'),
+            n = -4.65,
+            Ea = (25800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+21, 'cm^3/(mol*s)'),
+            n = -2.43,
+            Ea = (37750.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (3.110e+12, 'cm^3/(mol*s)'),
+            n = -0.7,
+            Ea = (23250.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29370,78 +32094,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.690e+161, 'cm^3/(mol*s)'),
-        n = -38.82,
-        Ea = (244100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (1.970e+16, 'cm^3/(mol*s)'),
-        n = -1.4,
-        Ea = (19720.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (9.870e+107, 'cm^3/(mol*s)'),
-        n = -24.95,
-        Ea = (162600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (5.260e+20, 'cm^3/(mol*s)'),
-        n = -2.61,
-        Ea = (23900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.610e+23, 'cm^3/(mol*s)'),
-        n = -3.21,
-        Ea = (28380.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.830e+09, 'cm^3/(mol*s)'),
-        n = -3.61,
-        Ea = (-9687.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.580e+25, 'cm^3/(mol*s)'),
-        n = -3.82,
-        Ea = (34060.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.370e+98, 'cm^3/(mol*s)'),
-        n = -27.35,
-        Ea = (54270.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.140e+31, 'cm^3/(mol*s)'),
-        n = -5.25,
-        Ea = (44200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.360e+12, 'cm^3/(mol*s)'),
-        n = -0.27,
-        Ea = (26660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.480e+27, 'cm^3/(mol*s)'),
-        n = -4.01,
-        Ea = (47490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (8.780e+17, 'cm^3/(mol*s)'),
-        n = -2.11,
-        Ea = (32100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.690e+161, 'cm^3/(mol*s)'),
+            n = -38.82,
+            Ea = (244100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (1.970e+16, 'cm^3/(mol*s)'),
+            n = -1.4,
+            Ea = (19720.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.870e+107, 'cm^3/(mol*s)'),
+            n = -24.95,
+            Ea = (162600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (5.260e+20, 'cm^3/(mol*s)'),
+            n = -2.61,
+            Ea = (23900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.610e+23, 'cm^3/(mol*s)'),
+            n = -3.21,
+            Ea = (28380.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.830e+09, 'cm^3/(mol*s)'),
+            n = -3.61,
+            Ea = (-9687.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.580e+25, 'cm^3/(mol*s)'),
+            n = -3.82,
+            Ea = (34060.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.370e+98, 'cm^3/(mol*s)'),
+            n = -27.35,
+            Ea = (54270.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.140e+31, 'cm^3/(mol*s)'),
+            n = -5.25,
+            Ea = (44200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.360e+12, 'cm^3/(mol*s)'),
+            n = -0.27,
+            Ea = (26660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.480e+27, 'cm^3/(mol*s)'),
+            n = -4.01,
+            Ea = (47490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (8.780e+17, 'cm^3/(mol*s)'),
+            n = -2.11,
+            Ea = (32100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29453,78 +32201,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.200e+14, 'cm^3/(mol*s)'),
-        n = -0.46,
-        Ea = (21960.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (9.190e+12, 'cm^3/(mol*s)'),
-        n = -0.35,
-        Ea = (14560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (2.830e+14, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (56090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (7.170e+14, 'cm^3/(mol*s)'),
-        n = -0.69,
-        Ea = (18970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.370e+20, 'cm^3/(mol*s)'),
-        n = -2.07,
-        Ea = (25870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.080e+132, 'cm^3/(mol*s)'),
-        n = -37.85,
-        Ea = (60870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.140e+27, 'cm^3/(mol*s)'),
-        n = -3.97,
-        Ea = (37160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (7.070e+11, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (21140.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.130e+24, 'cm^3/(mol*s)'),
-        n = -2.88,
-        Ea = (40520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (9.320e+14, 'cm^3/(mol*s)'),
-        n = -1.03,
-        Ea = (25210.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.160e+14, 'cm^3/(mol*s)'),
-        n = -0.05,
-        Ea = (38930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (3.860e+05, 'cm^3/(mol*s)'),
-        n = 1.67,
-        Ea = (24490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.200e+14, 'cm^3/(mol*s)'),
+            n = -0.46,
+            Ea = (21960.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (9.190e+12, 'cm^3/(mol*s)'),
+            n = -0.35,
+            Ea = (14560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.830e+14, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (56090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (7.170e+14, 'cm^3/(mol*s)'),
+            n = -0.69,
+            Ea = (18970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.370e+20, 'cm^3/(mol*s)'),
+            n = -2.07,
+            Ea = (25870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.080e+132, 'cm^3/(mol*s)'),
+            n = -37.85,
+            Ea = (60870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.140e+27, 'cm^3/(mol*s)'),
+            n = -3.97,
+            Ea = (37160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (7.070e+11, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (21140.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.130e+24, 'cm^3/(mol*s)'),
+            n = -2.88,
+            Ea = (40520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (9.320e+14, 'cm^3/(mol*s)'),
+            n = -1.03,
+            Ea = (25210.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.160e+14, 'cm^3/(mol*s)'),
+            n = -0.05,
+            Ea = (38930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (3.860e+05, 'cm^3/(mol*s)'),
+            n = 1.67,
+            Ea = (24490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29536,78 +32308,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (3.770e+52, 'cm^3/(mol*s)'),
-        n = -12.51,
-        Ea = (13040.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (4.230e+50, 'cm^3/(mol*s)'),
-        n = -13.36,
-        Ea = (2448.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (8.160e+59, 'cm^3/(mol*s)'),
-        n = -14.09,
-        Ea = (20770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (5.880e+91, 'cm^3/(mol*s)'),
-        n = -24.7,
-        Ea = (26410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.980e+65, 'cm^3/(mol*s)'),
-        n = -15.12,
-        Ea = (30460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.140e+56, 'cm^3/(mol*s)'),
-        n = -13.08,
-        Ea = (16980.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (4.500e+49, 'cm^3/(mol*s)'),
-        n = -11.12,
-        Ea = (15160.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (5.490e+59, 'cm^3/(mol*s)'),
-        n = -13.21,
-        Ea = (31300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.240e+49, 'cm^3/(mol*s)'),
-        n = -9.97,
-        Ea = (28460.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (5.860e+38, 'cm^3/(mol*s)'),
-        n = -7.84,
-        Ea = (10640.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.320e+47, 'cm^3/(mol*s)'),
-        n = -9.2,
-        Ea = (33830.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.270e+20, 'cm^3/(mol*s)'),
-        n = -2.08,
-        Ea = (3352.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.770e+52, 'cm^3/(mol*s)'),
+            n = -12.51,
+            Ea = (13040.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (4.230e+50, 'cm^3/(mol*s)'),
+            n = -13.36,
+            Ea = (2448.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.160e+59, 'cm^3/(mol*s)'),
+            n = -14.09,
+            Ea = (20770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (5.880e+91, 'cm^3/(mol*s)'),
+            n = -24.7,
+            Ea = (26410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.980e+65, 'cm^3/(mol*s)'),
+            n = -15.12,
+            Ea = (30460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.140e+56, 'cm^3/(mol*s)'),
+            n = -13.08,
+            Ea = (16980.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.500e+49, 'cm^3/(mol*s)'),
+            n = -11.12,
+            Ea = (15160.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (5.490e+59, 'cm^3/(mol*s)'),
+            n = -13.21,
+            Ea = (31300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.240e+49, 'cm^3/(mol*s)'),
+            n = -9.97,
+            Ea = (28460.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (5.860e+38, 'cm^3/(mol*s)'),
+            n = -7.84,
+            Ea = (10640.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.320e+47, 'cm^3/(mol*s)'),
+            n = -9.2,
+            Ea = (33830.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.270e+20, 'cm^3/(mol*s)'),
+            n = -2.08,
+            Ea = (3352.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29618,78 +32414,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.450e+164, 'cm^3/(mol*s)'),
-        n = -40.68,
-        Ea = (203100.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (2.970e+47, 'cm^3/(mol*s)'),
-        n = -11.29,
-        Ea = (10360.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (9.320e+48, 'cm^3/(mol*s)'),
-        n = -11.25,
-        Ea = (12150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (6.980e+41, 'cm^3/(mol*s)'),
-        n = -12.13,
-        Ea = (-12080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.970e+55, 'cm^3/(mol*s)'),
-        n = -12.6,
-        Ea = (18810.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.280e+105, 'cm^3/(mol*s)'),
-        n = -28.96,
-        Ea = (31290.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (8.710e+44, 'cm^3/(mol*s)'),
-        n = -9.62,
-        Ea = (11590.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.060e+63, 'cm^3/(mol*s)'),
-        n = -14.33,
-        Ea = (29850.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (3.500e+56, 'cm^3/(mol*s)'),
-        n = -12.18,
-        Ea = (28620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (7.540e+47, 'cm^3/(mol*s)'),
-        n = -10.46,
-        Ea = (13180.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (8.390e+47, 'cm^3/(mol*s)'),
-        n = -9.52,
-        Ea = (25910.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (3.930e+39, 'cm^3/(mol*s)'),
-        n = -7.87,
-        Ea = (10200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.450e+164, 'cm^3/(mol*s)'),
+            n = -40.68,
+            Ea = (203100.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (2.970e+47, 'cm^3/(mol*s)'),
+            n = -11.29,
+            Ea = (10360.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (9.320e+48, 'cm^3/(mol*s)'),
+            n = -11.25,
+            Ea = (12150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (6.980e+41, 'cm^3/(mol*s)'),
+            n = -12.13,
+            Ea = (-12080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.970e+55, 'cm^3/(mol*s)'),
+            n = -12.6,
+            Ea = (18810.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.280e+105, 'cm^3/(mol*s)'),
+            n = -28.96,
+            Ea = (31290.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.710e+44, 'cm^3/(mol*s)'),
+            n = -9.62,
+            Ea = (11590.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.060e+63, 'cm^3/(mol*s)'),
+            n = -14.33,
+            Ea = (29850.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.500e+56, 'cm^3/(mol*s)'),
+            n = -12.18,
+            Ea = (28620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (7.540e+47, 'cm^3/(mol*s)'),
+            n = -10.46,
+            Ea = (13180.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.390e+47, 'cm^3/(mol*s)'),
+            n = -9.52,
+            Ea = (25910.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (3.930e+39, 'cm^3/(mol*s)'),
+            n = -7.87,
+            Ea = (10200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29701,78 +32521,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.540e+30, 'cm^3/(mol*s)'),
-        n = -6.01,
-        Ea = (21390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (2.610e+44, 'cm^3/(mol*s)'),
-        n = -10.96,
-        Ea = (9592.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (6.930e+43, 'cm^3/(mol*s)'),
-        n = -9.3,
-        Ea = (34860.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (7.060e+42, 'cm^3/(mol*s)'),
-        n = -9.98,
-        Ea = (11150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (2.570e+64, 'cm^3/(mol*s)'),
-        n = -14.44,
-        Ea = (62490.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (9.380e+36, 'cm^3/(mol*s)'),
-        n = -7.83,
-        Ea = (11420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.520e+26, 'cm^3/(mol*s)'),
-        n = -3.95,
-        Ea = (29760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.190e+26, 'cm^3/(mol*s)'),
-        n = -4.42,
-        Ea = (7390.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (8.100e-05, 'cm^3/(mol*s)'),
-        n = -4.12,
-        Ea = (-71150.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.080e+25, 'cm^3/(mol*s)'),
-        n = -3.91,
-        Ea = (7963.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.260e+34, 'cm^3/(mol*s)'),
-        n = -6.18,
-        Ea = (18600.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (6.060e+70, 'cm^3/(mol*s)'),
-        n = -18.39,
-        Ea = (24760.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.540e+30, 'cm^3/(mol*s)'),
+            n = -6.01,
+            Ea = (21390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (2.610e+44, 'cm^3/(mol*s)'),
+            n = -10.96,
+            Ea = (9592.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.930e+43, 'cm^3/(mol*s)'),
+            n = -9.3,
+            Ea = (34860.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (7.060e+42, 'cm^3/(mol*s)'),
+            n = -9.98,
+            Ea = (11150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.570e+64, 'cm^3/(mol*s)'),
+            n = -14.44,
+            Ea = (62490.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (9.380e+36, 'cm^3/(mol*s)'),
+            n = -7.83,
+            Ea = (11420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.520e+26, 'cm^3/(mol*s)'),
+            n = -3.95,
+            Ea = (29760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.190e+26, 'cm^3/(mol*s)'),
+            n = -4.42,
+            Ea = (7390.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.100e-05, 'cm^3/(mol*s)'),
+            n = -4.12,
+            Ea = (-71150.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.080e+25, 'cm^3/(mol*s)'),
+            n = -3.91,
+            Ea = (7963.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+34, 'cm^3/(mol*s)'),
+            n = -6.18,
+            Ea = (18600.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (6.060e+70, 'cm^3/(mol*s)'),
+            n = -18.39,
+            Ea = (24760.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 
@@ -29784,78 +32628,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (7.560e+13, 'cm^3/(mol*s)'),
-        n = -3.21,
-        Ea = (3247.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (2.030e+45, 'cm^3/(mol*s)'),
-        n = -10.6,
-        Ea = (45090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (2.290e+15, 'cm^3/(mol*s)'),
-        n = -3.1,
-        Ea = (3692.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (6.000e+45, 'cm^3/(mol*s)'),
-        n = -10.36,
-        Ea = (48200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (3.370e+10, 'cm^3/(mol*s)'),
-        n = -1.19,
-        Ea = (2402.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (2.360e+54, 'cm^3/(mol*s)'),
-        n = -12.21,
-        Ea = (64340.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.790e+05, 'cm^3/(mol*s)'),
-        n = 0.51,
-        Ea = (773.2, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (2.940e+88, 'cm^3/(mol*s)'),
-        n = -20.8,
-        Ea = (113300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.280e+77, 'cm^3/(mol*s)'),
-        n = -17.44,
-        Ea = (107700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.110e+12, 'cm^3/(mol*s)'),
-        n = -1.08,
-        Ea = (5283.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.550e+155, 'cm^3/(mol*s)'),
-        n = -37.45,
-        Ea = (223900.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (4.050e+12, 'cm^3/(mol*s)'),
-        n = -0.95,
-        Ea = (8932.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.560e+13, 'cm^3/(mol*s)'),
+            n = -3.21,
+            Ea = (3247.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (2.030e+45, 'cm^3/(mol*s)'),
+            n = -10.6,
+            Ea = (45090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.290e+15, 'cm^3/(mol*s)'),
+            n = -3.1,
+            Ea = (3692.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (6.000e+45, 'cm^3/(mol*s)'),
+            n = -10.36,
+            Ea = (48200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.370e+10, 'cm^3/(mol*s)'),
+            n = -1.19,
+            Ea = (2402.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (2.360e+54, 'cm^3/(mol*s)'),
+            n = -12.21,
+            Ea = (64340.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.790e+05, 'cm^3/(mol*s)'),
+            n = 0.51,
+            Ea = (773.2, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (2.940e+88, 'cm^3/(mol*s)'),
+            n = -20.8,
+            Ea = (113300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.280e+77, 'cm^3/(mol*s)'),
+            n = -17.44,
+            Ea = (107700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.110e+12, 'cm^3/(mol*s)'),
+            n = -1.08,
+            Ea = (5283.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.550e+155, 'cm^3/(mol*s)'),
+            n = -37.45,
+            Ea = (223900.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (4.050e+12, 'cm^3/(mol*s)'),
+            n = -0.95,
+            Ea = (8932.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29866,78 +32734,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (8.830e+52, 'cm^3/(mol*s)'),
-        n = -10.86,
-        Ea = (59080.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (7.180e+26, 'cm^3/(mol*s)'),
-        n = -4.28,
-        Ea = (6208.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.300e+50, 'cm^3/(mol*s)'),
-        n = -10.21,
-        Ea = (52880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (2.710e+31, 'cm^3/(mol*s)'),
-        n = -5.54,
-        Ea = (10190.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (1.470e+00, 'cm^3/(mol*s)'),
-        n = -6.48,
-        Ea = (-77520.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (1.450e+34, 'cm^3/(mol*s)'),
-        n = -6.18,
-        Ea = (15230.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (2.480e+47, 'cm^3/(mol*s)'),
-        n = -10.86,
-        Ea = (19420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (3.400e+40, 'cm^3/(mol*s)'),
-        n = -7.79,
-        Ea = (25480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.130e+29, 'cm^3/(mol*s)'),
-        n = -5.34,
-        Ea = (14880.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.520e+40, 'cm^3/(mol*s)'),
-        n = -7.52,
-        Ea = (32560.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (5.190e+27, 'cm^3/(mol*s)'),
-        n = -3.97,
-        Ea = (29420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (1.220e+19, 'cm^3/(mol*s)'),
-        n = -2.48,
-        Ea = (11420.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (8.830e+52, 'cm^3/(mol*s)'),
+            n = -10.86,
+            Ea = (59080.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (7.180e+26, 'cm^3/(mol*s)'),
+            n = -4.28,
+            Ea = (6208.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.300e+50, 'cm^3/(mol*s)'),
+            n = -10.21,
+            Ea = (52880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (2.710e+31, 'cm^3/(mol*s)'),
+            n = -5.54,
+            Ea = (10190.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.470e+00, 'cm^3/(mol*s)'),
+            n = -6.48,
+            Ea = (-77520.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (1.450e+34, 'cm^3/(mol*s)'),
+            n = -6.18,
+            Ea = (15230.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.480e+47, 'cm^3/(mol*s)'),
+            n = -10.86,
+            Ea = (19420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (3.400e+40, 'cm^3/(mol*s)'),
+            n = -7.79,
+            Ea = (25480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.130e+29, 'cm^3/(mol*s)'),
+            n = -5.34,
+            Ea = (14880.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.520e+40, 'cm^3/(mol*s)'),
+            n = -7.52,
+            Ea = (32560.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.190e+27, 'cm^3/(mol*s)'),
+            n = -3.97,
+            Ea = (29420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (1.220e+19, 'cm^3/(mol*s)'),
+            n = -2.48,
+            Ea = (11420.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -29948,78 +32840,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.310e-04, 'cm^3/(mol*s)'),
-        n = 4.42,
-        Ea = (-12090.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (3.230e+25, 'cm^3/(mol*s)'),
-        n = -3.48,
-        Ea = (5329.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (4.430e+101, 'cm^3/(mol*s)'),
-        n = -22.99,
-        Ea = (127700.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (8.330e+27, 'cm^3/(mol*s)'),
-        n = -4.12,
-        Ea = (7874.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (5.420e+17, 'cm^3/(mol*s)'),
-        n = -4.83,
-        Ea = (-20970.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (3.730e+30, 'cm^3/(mol*s)'),
-        n = -4.78,
-        Ea = (12200.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (1.860e+33, 'cm^3/(mol*s)'),
-        n = -5.43,
-        Ea = (17950.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (1.610e+86, 'cm^3/(mol*s)'),
-        n = -22.76,
-        Ea = (30870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (6.770e+22, 'cm^3/(mol*s)'),
-        n = -2.81,
-        Ea = (11450.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (1.270e+36, 'cm^3/(mol*s)'),
-        n = -6.09,
-        Ea = (25930.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.450e+33, 'cm^3/(mol*s)'),
-        n = -5.17,
-        Ea = (29660.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (9.480e+23, 'cm^3/(mol*s)'),
-        n = -3.28,
-        Ea = (15120.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.310e-04, 'cm^3/(mol*s)'),
+            n = 4.42,
+            Ea = (-12090.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (3.230e+25, 'cm^3/(mol*s)'),
+            n = -3.48,
+            Ea = (5329.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.430e+101, 'cm^3/(mol*s)'),
+            n = -22.99,
+            Ea = (127700.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (8.330e+27, 'cm^3/(mol*s)'),
+            n = -4.12,
+            Ea = (7874.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.420e+17, 'cm^3/(mol*s)'),
+            n = -4.83,
+            Ea = (-20970.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (3.730e+30, 'cm^3/(mol*s)'),
+            n = -4.78,
+            Ea = (12200.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.860e+33, 'cm^3/(mol*s)'),
+            n = -5.43,
+            Ea = (17950.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (1.610e+86, 'cm^3/(mol*s)'),
+            n = -22.76,
+            Ea = (30870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.770e+22, 'cm^3/(mol*s)'),
+            n = -2.81,
+            Ea = (11450.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (1.270e+36, 'cm^3/(mol*s)'),
+            n = -6.09,
+            Ea = (25930.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.450e+33, 'cm^3/(mol*s)'),
+            n = -5.17,
+            Ea = (29660.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (9.480e+23, 'cm^3/(mol*s)'),
+            n = -3.28,
+            Ea = (15120.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -30031,78 +32947,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (2.110e+14, 'cm^3/(mol*s)'),
-        n = -0.36,
-        Ea = (5281.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (2.340e+10, 'cm^3/(mol*s)'),
-        n = -1.88,
-        Ea = (-13770.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (1.340e+15, 'cm^3/(mol*s)'),
-        n = 0.0,
-        Ea = (43410.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (3.260e+15, 'cm^3/(mol*s)'),
-        n = -0.69,
-        Ea = (6275.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (3.220e+106, 'cm^3/(mol*s)'),
-        n = -24.2,
-        Ea = (144500.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (5.250e+18, 'cm^3/(mol*s)'),
-        n = -1.56,
-        Ea = (9301.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (3.190e+04, 'cm^3/(mol*s)'),
-        n = -2.42,
-        Ea = (-32010.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (5.190e+21, 'cm^3/(mol*s)'),
-        n = -2.32,
-        Ea = (13620.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (1.260e+26, 'cm^3/(mol*s)'),
-        n = -3.43,
-        Ea = (20680.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (2.060e+84, 'cm^3/(mol*s)'),
-        n = -22.44,
-        Ea = (34870.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (2.880e+18, 'cm^3/(mol*s)'),
-        n = -1.84,
-        Ea = (13440.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (2.730e+29, 'cm^3/(mol*s)'),
-        n = -4.2,
-        Ea = (29580.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.110e+14, 'cm^3/(mol*s)'),
+            n = -0.36,
+            Ea = (5281.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (2.340e+10, 'cm^3/(mol*s)'),
+            n = -1.88,
+            Ea = (-13770.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.340e+15, 'cm^3/(mol*s)'),
+            n = 0.0,
+            Ea = (43410.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (3.260e+15, 'cm^3/(mol*s)'),
+            n = -0.69,
+            Ea = (6275.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.220e+106, 'cm^3/(mol*s)'),
+            n = -24.2,
+            Ea = (144500.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (5.250e+18, 'cm^3/(mol*s)'),
+            n = -1.56,
+            Ea = (9301.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.190e+04, 'cm^3/(mol*s)'),
+            n = -2.42,
+            Ea = (-32010.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (5.190e+21, 'cm^3/(mol*s)'),
+            n = -2.32,
+            Ea = (13620.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.260e+26, 'cm^3/(mol*s)'),
+            n = -3.43,
+            Ea = (20680.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (2.060e+84, 'cm^3/(mol*s)'),
+            n = -22.44,
+            Ea = (34870.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.880e+18, 'cm^3/(mol*s)'),
+            n = -1.84,
+            Ea = (13440.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (2.730e+29, 'cm^3/(mol*s)'),
+            n = -4.2,
+            Ea = (29580.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -30114,78 +33054,102 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0009869, 0.009869, 0.09869, 0.9869, 9.869, 98.69], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (4.010e+49, 'cm^3/(mol*s)'),
-        n = -9.48,
-        Ea = (63470.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 1)
-        Arrhenius(
-            A = (3.360e+12, 'cm^3/(mol*s)'),
-        n = 0.15,
-        Ea = (1914.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0009869 atm (term 2)
-        Arrhenius(
-            A = (3.590e+41, 'cm^3/(mol*s)'),
-        n = -7.31,
-        Ea = (52480.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 1)
-        Arrhenius(
-            A = (1.180e+15, 'cm^3/(mol*s)'),
-        n = -0.56,
-        Ea = (4030.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.009869 atm (term 2)
-        Arrhenius(
-            A = (6.660e+162, 'cm^3/(mol*s)'),
-        n = -38.76,
-        Ea = (221800.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 1)
-        Arrhenius(
-            A = (4.590e+16, 'cm^3/(mol*s)'),
-        n = -0.94,
-        Ea = (6807.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.09869 atm (term 2)
-        Arrhenius(
-            A = (5.650e+19, 'cm^3/(mol*s)'),
-        n = -1.7,
-        Ea = (12350.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 1)
-        Arrhenius(
-            A = (4.600e+69, 'cm^3/(mol*s)'),
-        n = -18.07,
-        Ea = (24690.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.9869 atm (term 2)
-        Arrhenius(
-            A = (2.820e+23, 'cm^3/(mol*s)'),
-        n = -2.59,
-        Ea = (21300.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 1)
-        Arrhenius(
-            A = (4.500e+12, 'cm^3/(mol*s)'),
-        n = -0.04,
-        Ea = (7451.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 9.869 atm (term 2)
-        Arrhenius(
-            A = (1.310e+16, 'cm^3/(mol*s)'),
-        n = -0.49,
-        Ea = (20510.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 1)
-        Arrhenius(
-            A = (5.670e+07, 'cm^3/(mol*s)'),
-        n = 1.23,
-        Ea = (6348.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 98.69 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (4.010e+49, 'cm^3/(mol*s)'),
+            n = -9.48,
+            Ea = (63470.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 1)
+            Arrhenius(
+                A = (3.360e+12, 'cm^3/(mol*s)'),
+            n = 0.15,
+            Ea = (1914.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0009869 atm (term 2)
+            ],
+        ),  # at P = 0.0009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (3.590e+41, 'cm^3/(mol*s)'),
+            n = -7.31,
+            Ea = (52480.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 1)
+            Arrhenius(
+                A = (1.180e+15, 'cm^3/(mol*s)'),
+            n = -0.56,
+            Ea = (4030.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.009869 atm (term 2)
+            ],
+        ),  # at P = 0.009869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (6.660e+162, 'cm^3/(mol*s)'),
+            n = -38.76,
+            Ea = (221800.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 1)
+            Arrhenius(
+                A = (4.590e+16, 'cm^3/(mol*s)'),
+            n = -0.94,
+            Ea = (6807.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.09869 atm (term 2)
+            ],
+        ),  # at P = 0.09869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.650e+19, 'cm^3/(mol*s)'),
+            n = -1.7,
+            Ea = (12350.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 1)
+            Arrhenius(
+                A = (4.600e+69, 'cm^3/(mol*s)'),
+            n = -18.07,
+            Ea = (24690.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.9869 atm (term 2)
+            ],
+        ),  # at P = 0.9869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (2.820e+23, 'cm^3/(mol*s)'),
+            n = -2.59,
+            Ea = (21300.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 1)
+            Arrhenius(
+                A = (4.500e+12, 'cm^3/(mol*s)'),
+            n = -0.04,
+            Ea = (7451.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 9.869 atm (term 2)
+            ],
+        ),  # at P = 9.869 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.310e+16, 'cm^3/(mol*s)'),
+            n = -0.49,
+            Ea = (20510.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 1)
+            Arrhenius(
+                A = (5.670e+07, 'cm^3/(mol*s)'),
+            n = 1.23,
+            Ea = (6348.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 98.69 atm (term 2)
+            ],
+        ),  # at P = 98.69 atm, terms summed
         ],
     ),
 )
@@ -30291,66 +33255,86 @@ entry(
     kinetics = PDepArrhenius(
         pressures = ([0.0263, 0.118, 1.0, 10.0, 100.0], 'atm'),
         arrhenius = [
-        Arrhenius(
-            A = (1.440e+63, 'cm^3/(mol*s)'),
-        n = -15.66,
-        Ea = (24018.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0263 atm (term 1)
-        Arrhenius(
-            A = (4.170e+32, 'cm^3/(mol*s)'),
-        n = -6.493,
-        Ea = (9726.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.0263 atm (term 2)
-        Arrhenius(
-            A = (1.890e+57, 'cm^3/(mol*s)'),
-        n = -13.616,
-        Ea = (22832.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.118 atm (term 1)
-        Arrhenius(
-            A = (1.610e+30, 'cm^3/(mol*s)'),
-        n = -5.613,
-        Ea = (9389.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 0.118 atm (term 2)
-        Arrhenius(
-            A = (7.310e+49, 'cm^3/(mol*s)'),
-        n = -11.049,
-        Ea = (21571.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 1)
-        Arrhenius(
-            A = (3.470e+26, 'cm^3/(mol*s)'),
-        n = -4.333,
-        Ea = (8703.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 1.0 atm (term 2)
-        Arrhenius(
-            A = (1.910e+41, 'cm^3/(mol*s)'),
-        n = -8.18,
-        Ea = (19790.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 1)
-        Arrhenius(
-            A = (1.050e+25, 'cm^3/(mol*s)'),
-        n = -3.791,
-        Ea = (8466.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 10.0 atm (term 2)
-        Arrhenius(
-            A = (5.860e+35, 'cm^3/(mol*s)'),
-        n = -6.329,
-        Ea = (19322.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 1)
-        Arrhenius(
-            A = (5.530e+20, 'cm^3/(mol*s)'),
-        n = -2.319,
-        Ea = (7604.0, 'cal/mol'),
-        T0 = (1, 'K'),
-        ),  # at P = 100.0 atm (term 2)
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.440e+63, 'cm^3/(mol*s)'),
+            n = -15.66,
+            Ea = (24018.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0263 atm (term 1)
+            Arrhenius(
+                A = (4.170e+32, 'cm^3/(mol*s)'),
+            n = -6.493,
+            Ea = (9726.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.0263 atm (term 2)
+            ],
+        ),  # at P = 0.0263 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.890e+57, 'cm^3/(mol*s)'),
+            n = -13.616,
+            Ea = (22832.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.118 atm (term 1)
+            Arrhenius(
+                A = (1.610e+30, 'cm^3/(mol*s)'),
+            n = -5.613,
+            Ea = (9389.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 0.118 atm (term 2)
+            ],
+        ),  # at P = 0.118 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (7.310e+49, 'cm^3/(mol*s)'),
+            n = -11.049,
+            Ea = (21571.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 1)
+            Arrhenius(
+                A = (3.470e+26, 'cm^3/(mol*s)'),
+            n = -4.333,
+            Ea = (8703.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 1 atm (term 2)
+            ],
+        ),  # at P = 1 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (1.910e+41, 'cm^3/(mol*s)'),
+            n = -8.18,
+            Ea = (19790.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 1)
+            Arrhenius(
+                A = (1.050e+25, 'cm^3/(mol*s)'),
+            n = -3.791,
+            Ea = (8466.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 10 atm (term 2)
+            ],
+        ),  # at P = 10 atm, terms summed
+        MultiArrhenius(
+            arrhenius = [
+            Arrhenius(
+                A = (5.860e+35, 'cm^3/(mol*s)'),
+            n = -6.329,
+            Ea = (19322.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 1)
+            Arrhenius(
+                A = (5.530e+20, 'cm^3/(mol*s)'),
+            n = -2.319,
+            Ea = (7604.0, 'cal/mol'),
+            T0 = (1, 'K'),
+            ),  # at P = 100 atm (term 2)
+            ],
+        ),  # at P = 100 atm, terms summed
         ],
     ),
 )
