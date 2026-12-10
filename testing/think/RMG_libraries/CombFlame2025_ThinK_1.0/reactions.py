@@ -5970,8 +5970,25 @@ entry(
     index = 742,
     label = "CH3CCH + H <=> CH3CCH2",
     degeneracy = 1.0,
-    kinetics = PDepArrhenius(pressures=([0.00132,0.0395,1,10,100],'atm'), arrhenius=[MultiArrhenius(arrhenius=[Arrhenius(A=(-1.36e+53,'cm^3/(mol*s)'), n=-13.27, Ea=(9784,'cal/mol'), T0=(1,'K')), Arrhenius(A=(3.93e+52,'cm^3/(mol*s)'), n=-13.09, Ea=(9655,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.17e+52,'cm^3/(mol*s)'), n=-12.69, Ea=(14226,'cal/mol'), T0=(1,'K')), Arrhenius(A=(2.59e+45,'cm^3/(mol*s)'), n=-11.23, Ea=(8046,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(2.87e+53,'cm^3/(mol*s)'), n=-12.51, Ea=(16853,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.93e+39,'cm^3/(mol*s)'), n=-11.91, Ea=(7458,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(9.52e+51,'cm^3/(mol*s)'), n=-11.74, Ea=(18331,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.81e+34,'cm^3/(mol*s)'), n=-7.29, Ea=(6722,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(4.51e+52,'cm^3/(mol*s)'), n=-11.58, Ea=(22207,'cal/mol'), T0=(1,'K')), Arrhenius(A=(5.65e+29,'cm^3/(mol*s)'), n=-5.39, Ea=(6150,'cal/mol'), T0=(1,'K'))])]),
+    kinetics = PDepArrhenius(pressures=([0.00132,0.0395,1,10,100],'atm'), arrhenius=[MultiArrhenius(arrhenius=[Arrhenius(A=(8.85e+51,'cm^3/(mol*s)'), n=-13.04, Ea=(12325,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.97e+46,'cm^3/(mol*s)'), n=-11.91, Ea=(7456,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.17e+52,'cm^3/(mol*s)'), n=-12.69, Ea=(14226,'cal/mol'), T0=(1,'K')), Arrhenius(A=(2.59e+45,'cm^3/(mol*s)'), n=-11.23, Ea=(8046,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(2.87e+53,'cm^3/(mol*s)'), n=-12.51, Ea=(16853,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.93e+39,'cm^3/(mol*s)'), n=-9.11, Ea=(7458,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(9.52e+51,'cm^3/(mol*s)'), n=-11.74, Ea=(18331,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.81e+34,'cm^3/(mol*s)'), n=-7.29, Ea=(6722,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(4.51e+52,'cm^3/(mol*s)'), n=-11.58, Ea=(22207,'cal/mol'), T0=(1,'K')), Arrhenius(A=(5.65e+29,'cm^3/(mol*s)'), n=-5.39, Ea=(6150,'cal/mol'), T0=(1,'K'))])]),
     shortDesc = """The chemkin file reaction is CH3CCH + H <=> CH3CCH2""",
+    longDesc = """
+Corrected from the published ThInK 1.0 mechanism to the values in its cited source,
+J. A. Miller, J. P. Senosiain, S. J. Klippenstein, Y. Georgievskii, J. Phys. Chem. A 112, 9429 (2008),
+Table 3 (H + Propyne -> CH3CCH2, Ar bath gas), with A converted from cm^3/(molecule*s) to
+cm^3/(mol*s) (x 6.022e23):
+
+* 1 Torr (0.00132 atm): ThInK had -1.36e53 T^-13.27 exp(-9784/RT) + 3.93e52 T^-13.09 exp(-9655/RT),
+  which appears nowhere in the paper and is negative at about 320-410 K. Replaced by the paper's
+  0.147e29 -> 8.85e51, n=-13.04, Ea=12325 and 0.327e23 -> 1.97e46, n=-11.91, Ea=7456.
+* 760 Torr (1 atm): ThInK had n=-11.91 for the second term (the paper's 1 Torr value). Replaced by
+  the paper's n=-9.11. With -11.91 the 1 atm rate falls below the 30 Torr rate under about 550 K.
+* 30, 7600 and 76000 Torr: unchanged; ThInK already matches the paper.
+
+The paper states its fits are accurate for 250-2500 K. ThInK's single-expression 1 atm line
+(2.88e53 T^-12.51 exp(-16853/RT)) reproduces the uncorrected PLOG, not the paper.
+See testing/think/plot_CH3CCH_H_rate.ipynb on RMG-Py branch think_nora.
+""",
 )
 
 entry(
