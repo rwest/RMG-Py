@@ -1,0 +1,165 @@
+# ---
+# jupyter:
+#   jupytext:
+#     formats: ipynb,py:percent
+#     text_representation:
+#       extension: .py
+#       format_name: percent
+#       format_version: '1.3'
+#       jupytext_version: 1.19.1
+#   kernelspec:
+#     display_name: py313
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# # CH3CCH + H ⇌ CH3CCH2 in ThInK 1.0 versus its cited source
+#
+# ThInK 1.0 (Klippenstein et al., Combust. Flame 282, 114501, 2025) cites
+# J. A. Miller, J. P. Senosiain, S. J. Klippenstein, Y. Georgievskii, *J. Phys. Chem. A* **112**, 9429 (2008)
+# for this rate. That paper says its fits are accurate for 250 K ≤ T ≤ 2500 K.
+# Comparing ThInK's PLOG lines with the paper's Table 3 (H + Propyne → CH3CCH2, argon bath gas):
+#
+# * **760 Torr (1 atm):** the paper's second term has n = −9.11. ThInK has −11.91, which is the
+#   paper's 1 Torr value, so it looks like a transcription error.
+# * **1 Torr (0.00132 atm):** ThInK's two terms (one with negative A) appear nowhere in the paper;
+#   the paper's two terms are both positive. ThInK's sum goes negative at about 320–410 K and is
+#   3–5× below the paper at 500–700 K. Wherever it came from, it looks wrong.
+# * **30, 7600 and 76000 Torr:** ThInK matches the paper.
+#
+# Units throughout: cm³ mol⁻¹ s⁻¹. Running this (as a notebook or with `python`) also writes the
+# figures as PNG files next to it.
+
+# %%
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import numpy as np
+from matplotlib.lines import Line2D
+
+R = 1.987204  # cal/(mol*K)
+NA = 6.02214076e23  # Table 3 gives A in cm^3/(molecule*s)
+HERE = Path(__file__).parent if "__file__" in globals() else Path.cwd()
+T = np.linspace(250.0, 2500.0, 1000)
+x = 1000.0 / T
+
+
+def arrhenius(A, n, Ea, T):
+    return A * T ** n * np.exp(-Ea / (R * T))
+
+
+def k_sum(terms, T):
+    return sum(arrhenius(A, n, Ea, T) for A, n, Ea in terms)
+
+
+def log10_positive(k):
+    """log10 k, with NaN (a gap in the plot) wherever k <= 0."""
+    with np.errstate(invalid="ignore", divide="ignore"):
+        return np.where(k > 0, np.log10(np.where(k > 0, k, 1.0)), np.nan)
+
+
+def inverse(v):
+    with np.errstate(divide="ignore"):  # matplotlib probes v = 0 when setting up the axis
+        return 1000.0 / np.asarray(v, dtype=float)
+
+
+def style_axes(ax, title):
+    ax.set_xlabel("1000 / T  (1/K)")
+    ax.set_ylabel("log$_{10}$ k   (k in cm$^3$ mol$^{-1}$ s$^{-1}$)")
+    ax.set_title(title, fontsize=12)
+    top = ax.secondary_xaxis("top", functions=(inverse, inverse))  # T along the top
+    top.set_xticks([2500, 1500, 1000, 700, 500, 400, 300, 250])
+    top.set_xlabel("T  (K)")
+    ax.grid(True, color="#e5e5e5", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines["right"].set_visible(False)
+
+
+# %% [markdown]
+# ## PLOG parameters
+#
+# Terms by pressure in atm, as (A, n, Ea) in cm³ mol⁻¹ s⁻¹ and cal/mol.
+# `THINK` is ThInK 1.0 as published; `MILLER` is Table 3 of Miller et al. (2008), converted from
+# cm³ molecule⁻¹ s⁻¹.
+
+# %%
+THINK = {
+    0.00132: [(-1.36e53, -13.27, 9784.0), (3.93e52, -13.09, 9655.0)],
+    0.0395: [(3.17e52, -12.69, 14226.0), (2.59e45, -11.23, 8046.0)],
+    1.0: [(2.87e53, -12.51, 16853.0), (6.93e39, -11.91, 7458.0)],
+    10.0: [(9.52e51, -11.74, 18331.0), (6.81e34, -7.29, 6722.0)],
+    100.0: [(4.51e52, -11.58, 22207.0), (5.65e29, -5.39, 6150.0)],
+}
+MILLER = {
+    0.00132: [(0.147e29 * NA, -13.04, 12325.0), (0.327e23 * NA, -11.91, 7456.0)],
+    0.0395: [(0.527e29 * NA, -12.69, 14226.0), (0.430e22 * NA, -11.23, 8046.0)],
+    1.0: [(0.476e30 * NA, -12.51, 16853.0), (0.115e17 * NA, -9.11, 7458.0)],
+    10.0: [(0.158e29 * NA, -11.74, 18331.0), (0.113e12 * NA, -7.29, 6722.0)],
+    100.0: [(0.749e29 * NA, -11.58, 22207.0), (0.938e6 * NA, -5.39, 6150.0)],
+}
+TORR = {0.00132: "1 Torr", 0.0395: "30 Torr", 1.0: "760 Torr (1 atm)", 10.0: "7600 Torr (10 atm)",
+        100.0: "76000 Torr (100 atm)"}
+
+# %% [markdown]
+# ## Figure 1: 1 atm
+#
+# 1. ThInK as published: the two summed PLOG terms at 1 atm, with n₂ = −11.91.
+# 2. Corrected: the same with n₂ = −9.11, which equals the paper's Table 3 values.
+# 3. The reaction line before the PLOGs (2.88E+53 −12.510 16853). The ThInK file says
+#    "The first line in the PLOG expressions is meant to reproduce the 1 atm rate constant to the
+#    extent possible with a single modified Arrhenius expression."
+#
+# The single-expression line lies on top of the uncorrected PLOG: with n₂ = −11.91 the second term
+# is negligible. The corrected rate is faster below about 700 K (about 3× at 400 K, 40× at 300 K).
+
+# %%
+k_single = arrhenius(2.88e53, -12.510, 16853.0, T)
+series = [
+    # (label, k, color, linestyle)
+    ("ThInK 1 atm PLOG as published (n$_2$ = −11.91)", k_sum(THINK[1.0], T), "#257de0", ":"),
+    ("Corrected (n$_2$ = −9.11, as in Miller 2008 Table 3)", k_sum(MILLER[1.0], T), "#f47230", "--"),
+    ("Single-expression line, 2.88E+53 −12.51 16853", k_single, "#00b894", ":"),
+]
+fig, ax = plt.subplots(figsize=(7.5, 5))
+for label, k, color, ls in series:
+    ax.plot(x, log10_positive(k), color=color, linestyle=ls, linewidth=2, label=label)
+style_axes(ax, "CH$_3$CCH + H ⇌ CH$_3$CCH$_2$ at 1 atm (ThInK 1.0)")
+ax.legend(frameon=False, fontsize=9, loc="lower left")
+fig.tight_layout()
+fig.savefig(HERE / "CH3CCH_H_CH3CCH2_1atm.png", dpi=200)
+plt.show()
+
+# %% [markdown]
+# ## Figure 2: all PLOG pressures
+#
+# Dotted lines show ThInK as published and dashed lines show Miller et al. (2008) Table 3.
+# Each pressure has a distinct color, with darker colors at higher pressures. At 30, 7600 and
+# 76000 Torr the two coincide. Where ThInK's 1 Torr sum is not positive, log₁₀ k is undefined and
+# the line has a gap. With ThInK's n₂ at 1 atm, the 1 atm rate falls below the 30 Torr rate under
+# about 550 K, which is unphysical for an addition reaction.
+
+# %%
+PRESSURE_COLORS = ["#FBB647", "#07AF8B", "#0F7DCB", "#A82A40", "#4B2C7A"]
+
+fig, ax = plt.subplots(figsize=(10, 5.5))
+for P, color in zip(sorted(THINK), PRESSURE_COLORS):
+    ax.plot(x, log10_positive(k_sum(THINK[P], T)), color=color, linestyle=":", linewidth=2)
+    ax.plot(x, log10_positive(k_sum(MILLER[P], T)), color=color, linestyle="--", linewidth=2)
+style_axes(ax, "CH$_3$CCH + H ⇌ CH$_3$CCH$_2$: ThInK 1.0 vs Miller et al. 2008")
+
+pressure_handles = [Line2D([], [], color=c, linewidth=3, label=TORR[P])
+                    for P, c in zip(sorted(THINK), PRESSURE_COLORS)]
+style_handles = [
+    Line2D([], [], color="#555555", linestyle=":", linewidth=2, label="ThInK 1.0 as published"),
+    Line2D([], [], color="#555555", linestyle="--", linewidth=2, label="Corrected (Miller 2008 Table 3)"),
+]
+leg1 = ax.legend(handles=pressure_handles, title="Pressure", frameon=False, fontsize=9, title_fontsize=9,
+                 loc="upper left", bbox_to_anchor=(1.02, 1.0), alignment="left")
+ax.add_artist(leg1)
+ax.legend(handles=style_handles, frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(1.02, 0.55))
+ax.text(2.79, 9.3, "1 Torr ThInK:\nk ≤ 0 here\n(≈320–410 K)", ha="center", va="center", fontsize=8,
+        color="#555555")
+fig.tight_layout()
+fig.savefig(HERE / "CH3CCH_H_CH3CCH2_all_pressures.png", dpi=200)
+plt.show()
