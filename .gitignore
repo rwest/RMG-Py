@@ -56,6 +56,10 @@ nbproject/*
 # Unit test files
 .coverage*
 testing/*
+!testing/think/
+testing/think/*
+!testing/think/input.py
+!testing/think/RMG_libraries
 htmlcov/*
 
 # Quantum Mechanics temporary, cache, and result files
