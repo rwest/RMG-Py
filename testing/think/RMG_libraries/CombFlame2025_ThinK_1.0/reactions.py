@@ -3916,13 +3916,15 @@ entry(
     shortDesc = """The chemkin file reaction is CH2C <=> C2H2""",
 )
 
-entry(
-    index = 487,
-    label = "C2H2 + O2 <=> H + H + CO + CO",
-    degeneracy = 1.0,
-    kinetics = Arrhenius(A=(7.4e+09,'cm^3/(mol*s)'), n=0.866, Ea=(52875,'cal/mol'), T0=(1,'K')),
-    shortDesc = """The chemkin file reaction is C2H2 + O2 <=> H + H + CO + CO""",
-)
+# Commented out because RMG cannot load reactions with more than 3 products.
+# This removes a channel that is in the published ThInK mechanism; see RMG-database issue 701.
+# entry(
+#     index = 487,
+#     label = "C2H2 + O2 <=> H + H + CO + CO",
+#     degeneracy = 1.0,
+#     kinetics = Arrhenius(A=(7.4e+09,'cm^3/(mol*s)'), n=0.866, Ea=(52875,'cal/mol'), T0=(1,'K')),
+#     shortDesc = """The chemkin file reaction is C2H2 + O2 <=> H + H + CO + CO""",
+# )
 
 entry(
     index = 488,
@@ -4077,13 +4079,15 @@ entry(
     shortDesc = """The chemkin file reaction is CH2C + C2H2 <=> CH2CHCCH""",
 )
 
-entry(
-    index = 507,
-    label = "CH2C + O2 <=> H + H + CO + CO",
-    degeneracy = 1.0,
-    kinetics = Arrhenius(A=(1e+13,'cm^3/(mol*s)'), n=0, Ea=(0,'cal/mol'), T0=(1,'K')),
-    shortDesc = """The chemkin file reaction is CH2C + O2 <=> H + H + CO + CO""",
-)
+# Commented out because RMG cannot load reactions with more than 3 products.
+# This removes a channel that is in the published ThInK mechanism; see RMG-database issue 701.
+# entry(
+#     index = 507,
+#     label = "CH2C + O2 <=> H + H + CO + CO",
+#     degeneracy = 1.0,
+#     kinetics = Arrhenius(A=(1e+13,'cm^3/(mol*s)'), n=0, Ea=(0,'cal/mol'), T0=(1,'K')),
+#     shortDesc = """The chemkin file reaction is CH2C + O2 <=> H + H + CO + CO""",
+# )
 
 entry(
     index = 508,
