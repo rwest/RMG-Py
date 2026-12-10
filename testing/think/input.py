@@ -24,7 +24,7 @@ thermo_libs = [
     # 'DFT_QCI_thermo',
     # 'CBS_QB3_1dHR',
     # 'BurkeH2O2',
-    '/Users/rwest/Code/RMG-Py/testing/think/RMG_libraries/thermo/Think.py',
+    '/Users/rwest/Code/RMG-Py/testing/think/RMG_libraries/thermo/CombFlame2025_ThinK_1.0.py',
     'primaryThermoLibrary',
 ]
 
@@ -47,7 +47,7 @@ kinetic_libs = [
 database(
     thermoLibraries = thermo_libs,
     reactionLibraries = kinetic_libs,
-    seedMechanisms = ['/Users/rwest/Code/RMG-Py/testing/think/RMG_libraries/Think_Fixed'], #"ANL_Brown_pdep", "ANL_Brown_pdep_2", 'Brown_difluoromethane_seed'],  # no seed
+    seedMechanisms = ['/Users/rwest/Code/RMG-Py/testing/think/RMG_libraries/CombFlame2025_ThinK_1.0'], #"ANL_Brown_pdep", "ANL_Brown_pdep_2", 'Brown_difluoromethane_seed'],  # no seed
     kineticsDepositories = ['training'],
     kineticsFamilies = ['default', 'Disproportionation-Y'],
     frequenciesLibraries = ['halogens_G4'],
