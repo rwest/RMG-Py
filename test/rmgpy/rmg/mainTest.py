@@ -170,10 +170,18 @@ class TestMain:
         for rxnsys in self.rmg.reaction_systems:
             Rmem = RMG_Memory(rxnsys, None)
             Rmem.generate_cond()
-            Rmem.get_cond()
+            conditions = [Rmem.get_cond()]
             Rmem.add_t_conv_N(1.0, 0.2, 2)
             Rmem.generate_cond()
-            Rmem.get_cond()
+            conditions.append(Rmem.get_cond())
+            # Every chosen condition, including the first, must lie within the reactor's ranges
+            for cond in conditions:
+                if cond is None:
+                    continue
+                if isinstance(getattr(rxnsys, "Trange", None), list) and "T" in cond:
+                    assert rxnsys.Trange[0].value_si <= cond["T"] <= rxnsys.Trange[1].value_si * (1 + 1e-6)
+                if isinstance(getattr(rxnsys, "Prange", None), list) and "P" in cond:
+                    assert rxnsys.Prange[0].value_si * (1 - 1e-6) <= cond["P"] <= rxnsys.Prange[1].value_si * (1 + 1e-6)
 
     def test_make_cantera_input_file_from_ck(self):
         """

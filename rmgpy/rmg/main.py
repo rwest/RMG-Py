@@ -2518,7 +2518,10 @@ class RMG_Memory(object):
         the resulting condition is added to the end of condition_list
         """
         if self.condition_list == []:
-            self.condition_list.append({key: value[0] for key, value in self.Ranges.items()})
+            new_cond = {key: value[0] for key, value in self.Ranges.items()}
+            if "P" in new_cond:
+                new_cond["P"] = np.exp(new_cond["P"])  # Ranges["P"] holds ln(P/Pa)
+            self.condition_list.append(new_cond)
             self.scaled_condition_list.append({key: 0.0 for key, value in self.Ranges.items()})
         elif len(self.condition_list[0]) == 0:
             pass

@@ -37,6 +37,7 @@ import math
 import numpy as np
 
 import rmgpy.constants as constants
+from rmgpy.exceptions import KineticsError
 from rmgpy.kinetics.arrhenius import (
     Arrhenius,
     ArrheniusEP,
@@ -710,6 +711,25 @@ class TestPDepArrhenius:
             Pmax=(self.Pmax, "bar"),
             comment=self.comment,
         )
+
+    def test_mismatched_lengths_raise(self):
+        """
+        Test that PDepArrhenius refuses a different number of pressures and Arrhenius expressions,
+        e.g. a multi-term PLOG flattened into one list instead of one MultiArrhenius per pressure,
+        which would otherwise pair pressures with the wrong expressions.
+        """
+        with pytest.raises(KineticsError):
+            PDepArrhenius(pressures=(self.pressures, "bar"), arrhenius=self.arrhenius + [self.arrhenius1])
+
+    def test_multi_arrhenius_term_at_one_pressure(self):
+        """
+        Test that a MultiArrhenius at one pressure sums its terms, as Chemkin PLOG does for duplicate pressures.
+        """
+        multi = MultiArrhenius(arrhenius=[self.arrhenius0, self.arrhenius1])
+        kinetics = PDepArrhenius(pressures=(self.pressures, "bar"), arrhenius=[self.arrhenius0, multi])
+        T = 1000.0
+        expected = self.arrhenius0.get_rate_coefficient(T) + self.arrhenius1.get_rate_coefficient(T)
+        assert kinetics.get_rate_coefficient(T, 10.0e5) == pytest.approx(expected, rel=1e-12)
 
     def test_pressures(self):
         """

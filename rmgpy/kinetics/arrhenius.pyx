@@ -813,7 +813,7 @@ cdef class PDepArrhenius(PDepKineticsModel):
     Attribute       Description
     =============== ============================================================
     `pressures`     The list of pressures
-    `arrhenius`     The list of :class:`Arrhenius` objects at each pressure
+    `arrhenius`     The list of :class:`Arrhenius` (or :class:`MultiArrhenius`) objects, one per pressure
     `Tmin`          The minimum temperature in K at which the model is valid, or zero if unknown or undefined
     `Tmax`          The maximum temperature in K at which the model is valid, or zero if unknown or undefined
     `Pmin`          The minimum pressure in bar at which the model is valid, or zero if unknown or undefined
@@ -831,6 +831,14 @@ cdef class PDepArrhenius(PDepKineticsModel):
                                    comment=comment)
         self.pressures = pressures
         self.arrhenius = arrhenius or []
+        if self._pressures is not None and self.arrhenius and len(self._pressures.value_si) != len(self.arrhenius):
+            # Each pressure must pair with exactly one expression. Several PLOG terms that are summed at
+            # one pressure belong in a single MultiArrhenius, not as separate items in the list.
+            raise KineticsError(
+                f"PDepArrhenius has {len(self._pressures.value_si)} pressures but {len(self.arrhenius)} "
+                f"Arrhenius expressions; give exactly one per pressure (use a MultiArrhenius to sum several "
+                f"terms at the same pressure)."
+            )
 
     def __repr__(self):
         """
