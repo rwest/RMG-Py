@@ -64,13 +64,16 @@
 # * both 1 Torr (1.32E-03 atm) lines are replaced by the paper's two positive terms;
 # * the second 1 atm line's n goes from −11.910 to −9.110.
 #
-# The 30, 7600 and 76000 Torr lines already match the paper. The reaction line's single 1 atm
-# expression (2.88E+53 −12.510 16853) is left as published; it reproduces the uncorrected 1 atm PLOG
-# (Figure 1), not the corrected one, but it is not used when PLOG lines are present. The
-# CombFlame2025_ThinK_1.0 RMG library on this branch has these corrected values.
+# The 30, 7600 and 76000 Torr lines already match the paper. The CombFlame2025_ThinK_1.0 RMG
+# library on this branch has these corrected values.
+#
+# The reaction line's single 1 atm expression is not used when PLOG lines are present, but the
+# published one (2.88E+53 −12.510 16853) reproduces the uncorrected 1 atm PLOG, so it is replaced by
+# a new fit to the corrected 1 atm rate (made below, in the Figure 1 section: 300–2500 K, within a
+# factor of about 1.9).
 
 # %% [raw]
-# CH3CCH+H=CH3CCH2                          	2.88E+53  -12.510   16853
+# CH3CCH+H=CH3CCH2                          	4.28E+42  -9.396   10659
 #   PLOG/  1.32E-03      8.85E+51     -13.040       12325/
 #   PLOG/  1.32E-03      1.97E+46     -11.910        7456/
 #   PLOG/  3.95E-02      3.17E+52     -12.690       14226/
@@ -82,7 +85,8 @@
 #   PLOG/  1.00E+02      4.51E+52     -11.580       22207/
 #   PLOG/  1.00E+02      5.65E+29      -5.390        6150/
 # ! JA Miller, JP Senosiain, SJ Klippenstein, Y Georgievskii JPCA, 112:9429 (2008).
-# ! 1 Torr lines and the second 1 atm n corrected to Table 3 of that paper.
+# ! 1 Torr lines and the second 1 atm n corrected to Table 3 of that paper; first line refit
+# ! to the corrected 1 atm rate over 300-2500 K.
 # ! DH = -34.8
 
 # %%
@@ -164,8 +168,45 @@ TORR = {0.00132: "1 Torr", 0.0395: "30 Torr", 1.0: "760 Torr (1 atm)", 10.0: "76
 #    "The first line in the PLOG expressions is meant to reproduce the 1 atm rate constant to the
 #    extent possible with a single modified Arrhenius expression."
 #
-# The single-expression line lies on top of the uncorrected PLOG: with n₂ = −11.91 the second term
-# is negligible. The corrected rate is faster below about 700 K (about 3× at 400 K, 40× at 300 K).
+# 4. A new single-expression line: a modified Arrhenius fit to the corrected 1 atm rate (below).
+#
+# The published single-expression line lies on top of the uncorrected PLOG: with n₂ = −11.91 the
+# second term is negligible. The corrected rate is faster below about 700 K (about 3× at 400 K, 40×
+# at 300 K).
+#
+# ### A new single-expression fit to the corrected 1 atm rate
+#
+# This uses RMG's `Arrhenius.fit_to_data` (linear least squares on ln k), so it needs an RMG-Py
+# environment (`rmgpy` importable). The corrected rate rises to a maximum near 650 K and falls slowly
+# below it, which one modified Arrhenius cannot follow everywhere, so the fit range is a compromise:
+#
+# | fit range (points evenly spaced in 1/T) | worst error within the range |
+# |---|---|
+# | 250–2500 K (the paper's stated range) | 2.7× |
+# | 300–2500 K (used here) | 1.9× |
+# | 500–2500 K | 1.07×, but much worse below 500 K |
+#
+# 300 K is the lowest temperature at which Cantera checks rates, and below about 300 K this reaction
+# matters little in combustion. Change `FIT_TMIN` and `FIT_TMAX` to try others. The fitted parameters
+# are rounded as they would be written in a Chemkin file, and the plotted line uses the rounded ones.
+
+# %%
+from rmgpy.kinetics import Arrhenius
+
+FIT_TMIN, FIT_TMAX, FIT_POINTS = 300.0, 2500.0, 50
+T_fit = 1.0 / np.linspace(1.0 / FIT_TMAX, 1.0 / FIT_TMIN, FIT_POINTS)
+k_fit_data = k_sum(MILLER[1.0], T_fit) * 1e-6  # cm^3/(mol*s) -> m^3/(mol*s)
+fit = Arrhenius().fit_to_data(T_fit, k_fit_data, "m^3/(mol*s)", T0=1)
+
+A_fit = float(f"{fit.A.value_si * 1e6:.2e}")  # cm^3/(mol*s), 3 significant figures
+n_fit = round(fit.n.value_si, 3)
+Ea_fit = round(fit.Ea.value_si / 4.184)  # J/mol -> cal/mol
+T_check = np.linspace(FIT_TMIN, FIT_TMAX, 2000)
+ratio = arrhenius(A_fit, n_fit, Ea_fit, T_check) / k_sum(MILLER[1.0], T_check)
+worst = np.argmax(np.maximum(ratio, 1 / ratio))
+print(f"Chemkin reaction line:  CH3CCH+H=CH3CCH2   {A_fit:.2E}  {n_fit:.3f}   {Ea_fit:d}")
+print(f"Worst error over {FIT_TMIN:.0f}-{FIT_TMAX:.0f} K: factor {max(ratio[worst], 1 / ratio[worst]):.2f}"
+      f" at {T_check[worst]:.0f} K (fit {'above' if ratio[worst] > 1 else 'below'} the PLOG)")
 
 # %%
 k_single = arrhenius(2.88e53, -12.510, 16853.0, T)
@@ -173,7 +214,9 @@ series = [
     # (label, k, color, linestyle)
     ("ThInK 1 atm PLOG as published (n$_2$ = −11.91)", k_sum(THINK[1.0], T), "#257de0", ":"),
     ("Corrected (n$_2$ = −9.11, as in Miller 2008 Table 3)", k_sum(MILLER[1.0], T), "#f47230", "--"),
-    ("Single-expression line, 2.88E+53 −12.51 16853", k_single, "#00b894", ":"),
+    ("Published single-expression line, 2.88E+53 −12.51 16853", k_single, "#00b894", ":"),
+    (f"New single-expression fit, {A_fit:.2E} {n_fit:.3f} {Ea_fit:d}",
+     arrhenius(A_fit, n_fit, Ea_fit, T), "#f2a600", "-."),
 ]
 fig, ax = plt.subplots(figsize=(7.5, 5))
 for label, k, color, ls in series:
