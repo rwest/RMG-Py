@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.1
+#       jupytext_version: 1.19.3
 #   kernelspec:
 #     display_name: py313
 #     language: python
@@ -30,6 +30,60 @@
 #
 # Units throughout: cm³ mol⁻¹ s⁻¹. Running this (as a notebook or with `python`) also writes the
 # figures as PNG files next to it.
+
+# %% [markdown]
+# ## The Chemkin entry
+#
+# As published, in `ThInK_1_0_Mech.txt` (lines 6437–6449 of the copy in comocheng/RMG-models
+# `CombFlame2025_ThinK_1.0`; trailing whitespace removed). Each `PLOG/` line gives a pressure in
+# atm, then A (cm³ mol⁻¹ s⁻¹), n and Ea (cal/mol). Two lines at the same pressure are summed. The
+# Arrhenius parameters on the reaction line itself are not used when PLOG lines are present; the
+# file's header says "The first line in the PLOG expressions is meant to reproduce the 1 atm rate
+# constant to the extent possible with a single modified Arrhenius expression."
+
+# %% [raw]
+# CH3CCH+H=CH3CCH2                          	2.88E+53  -12.510   16853
+#   PLOG/  1.32E-03     -1.36E+53     -13.270        9784/
+#   PLOG/  1.32E-03      3.93E+52     -13.090        9655/
+#   PLOG/  3.95E-02      3.17E+52     -12.690       14226/
+#   PLOG/  3.95E-02      2.59E+45     -11.230        8046/
+#   PLOG/  1.00E+00      2.87E+53     -12.510       16853/
+#   PLOG/  1.00E+00      6.93E+39     -11.910        7458/
+#   PLOG/  1.00E+01      9.52E+51     -11.740       18331/
+#   PLOG/  1.00E+01      6.81E+34      -7.290        6722/
+#   PLOG/  1.00E+02      4.51E+52     -11.580       22207/
+#   PLOG/  1.00E+02      5.65E+29      -5.390        6150/
+# ! JA Miller, JP Senosiain, SJ Klippenstein, Y Georgievskii JPCA, 112:9429 (2008).
+# ! DH = -34.8
+
+# %% [markdown]
+# Proposed fix, using Miller et al. (2008) Table 3 with A converted from cm³ molecule⁻¹ s⁻¹ to
+# cm³ mol⁻¹ s⁻¹ (× 6.022 × 10²³) and rounded to three significant figures like the rest of the file.
+# Three lines change:
+#
+# * both 1 Torr (1.32E-03 atm) lines are replaced by the paper's two positive terms;
+# * the second 1 atm line's n goes from −11.910 to −9.110.
+#
+# The 30, 7600 and 76000 Torr lines already match the paper. The reaction line's single 1 atm
+# expression (2.88E+53 −12.510 16853) is left as published; it reproduces the uncorrected 1 atm PLOG
+# (Figure 1), not the corrected one, but it is not used when PLOG lines are present. The
+# CombFlame2025_ThinK_1.0 RMG library on this branch has these corrected values.
+
+# %% [raw]
+# CH3CCH+H=CH3CCH2                          	2.88E+53  -12.510   16853
+#   PLOG/  1.32E-03      8.85E+51     -13.040       12325/
+#   PLOG/  1.32E-03      1.97E+46     -11.910        7456/
+#   PLOG/  3.95E-02      3.17E+52     -12.690       14226/
+#   PLOG/  3.95E-02      2.59E+45     -11.230        8046/
+#   PLOG/  1.00E+00      2.87E+53     -12.510       16853/
+#   PLOG/  1.00E+00      6.93E+39      -9.110        7458/
+#   PLOG/  1.00E+01      9.52E+51     -11.740       18331/
+#   PLOG/  1.00E+01      6.81E+34      -7.290        6722/
+#   PLOG/  1.00E+02      4.51E+52     -11.580       22207/
+#   PLOG/  1.00E+02      5.65E+29      -5.390        6150/
+# ! JA Miller, JP Senosiain, SJ Klippenstein, Y Georgievskii JPCA, 112:9429 (2008).
+# ! 1 Torr lines and the second 1 atm n corrected to Table 3 of that paper.
+# ! DH = -34.8
 
 # %%
 from pathlib import Path
