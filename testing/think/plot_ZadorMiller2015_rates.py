@@ -45,6 +45,7 @@ import io
 import re
 from pathlib import Path
 
+import matplotlib as mpl
 import matplotlib.pyplot as plt
 import numpy as np
 import openpyxl
@@ -132,6 +133,12 @@ print(f"{len(PLOGS)} PLOG reactions in mmc3.txt; {len(TABLES)} tabulated reactio
 # line continues it over 300–2500 K. Where a PLOG sum is not positive, log₁₀ k is undefined and the
 # line has a gap. + markers are the tabulated master-equation rates. The legend gives, for each
 # pressure, the fitted temperature range and the paper's stated mean and maximum fit error.
+#
+# The lower panel shows the same tabulated rates (no fits) against log₁₀ P, one color per
+# temperature, with the high-pressure limit (the table's `inf` row) at the right. Faint lines join
+# neighbouring pressures to guide the eye. Zeros, blanks and `***` cells in the table are not
+# plotted. At a fixed temperature a thermal rate coefficient should rise smoothly with pressure
+# toward its high-pressure limit (see the discussion under the first reaction below).
 
 # %%
 PRESSURE_COLORS = ["#FBB647", "#F47230", "#07AF8B", "#0F7DCB", "#A82A40", "#6B3FA0", "#2B1A4A"]
@@ -160,7 +167,40 @@ def table_key(chemkin_name):
     return " + ".join(lhs.split("+")) + " --> " + " + ".join(rhs.split("+"))
 
 
-def plot_reaction(name, title, filename, ax=None):
+T_CMAP = mpl.colormaps["plasma"].resampled(256)
+T_NORM = mpl.colors.Normalize(vmin=300.0, vmax=2500.0)
+X_INF = 3.0  # where the high-pressure limit is drawn on the log10 P axis
+
+
+def plot_pressure_dependence(ax, table, to_mol, units):
+    """log10 k against log10 P at each tabulated temperature, with the high-pressure limit at X_INF."""
+    finite = sorted(P for P in table if np.isfinite(P))
+    temperatures = sorted({t for P in table for t in table[P]})
+    for t in temperatures:
+        color = T_CMAP(T_NORM(t))
+        pts = [(np.log10(P), table[P][t] * to_mol) for P in finite if table[P].get(t, 0) > 0]
+        if pts:
+            xs, ks = zip(*pts)
+            ax.plot(xs, np.log10(ks), color=color, linewidth=0.8, alpha=0.35)
+            ax.plot(xs, np.log10(ks), "+", color=color, markersize=8, markeredgewidth=1.4)
+        k_inf = table.get(float("inf"), {}).get(t, 0)
+        if k_inf > 0:
+            ax.plot(X_INF, np.log10(k_inf * to_mol), "+", color=color, markersize=8, markeredgewidth=1.4)
+    ax.axvline(0.5 * (np.log10(finite[-1]) + X_INF), color="#999999", linewidth=0.8, linestyle="--")
+    ax.set_xticks([np.log10(P) for P in finite] + [X_INF])
+    # 0.1 and 0.133 bar are close together: put the 0.133 label on a second line
+    ax.set_xticklabels([("\n" if P == 0.133 else "") + f"{P:g}" for P in finite] + ["∞"])
+    ax.set_xlabel("P  (bar, log scale; ∞ = high-pressure limit)")
+    ax.set_ylabel(f"log$_{{10}}$ k   (k in {units})")
+    ax.set_title("Tabulated rates against pressure, one color per temperature", fontsize=11)
+    ax.grid(True, color="#e5e5e5", linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.spines["right"].set_visible(False)
+    cbar = ax.figure.colorbar(mpl.cm.ScalarMappable(norm=T_NORM, cmap=T_CMAP), ax=ax, pad=0.02)
+    cbar.set_label("T  (K)")
+
+
+def plot_reaction(name, title, filename):
     plog = PLOGS[name]
     table = TABLES[table_key(name)]
     bimolecular = "+" in name.split("=")[0]
@@ -168,7 +208,7 @@ def plot_reaction(name, title, filename, ax=None):
     units = "cm$^3$ mol$^{-1}$ s$^{-1}$" if bimolecular else "s$^{-1}$"
     x = 1000.0 / T
 
-    fig, ax = plt.subplots(figsize=(10, 5.5))
+    fig, (ax, axp) = plt.subplots(2, 1, figsize=(10, 10.5), height_ratios=[1, 0.85])
     handles = []
     for P_atm, color in zip(sorted(plog["terms"]), PRESSURE_COLORS):
         k = k_sum(plog["terms"][P_atm], T)
@@ -179,6 +219,7 @@ def plot_reaction(name, title, filename, ax=None):
         P_bar = min(table, key=lambda p: abs(np.log(p / (P_atm / ATM_PER_BAR))))
         Ts = np.array(sorted(table[P_bar]))
         ks = np.array([table[P_bar][t] for t in Ts]) * to_mol
+        Ts, ks = Ts[ks > 0], ks[ks > 0]
         ax.plot(1000.0 / Ts, np.log10(ks), "+", color=color, markersize=9, markeredgewidth=1.6)
         repeated = len(plog["terms"][P_atm]) == 2 and plog["terms"][P_atm][0] == plog["terms"][P_atm][1]
         handles.append(Line2D([], [], color=color, linewidth=2, marker="+", markersize=9,
@@ -206,6 +247,7 @@ def plot_reaction(name, title, filename, ax=None):
     if any(h.get_label().endswith("¹") for h in handles):
         style.append(Line2D([], [], linestyle="none", label="¹ the same expression written twice"))
     ax.legend(handles=style, frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.02, 0.42))
+    plot_pressure_dependence(axp, table, to_mol, units)
     fig.tight_layout()
     fig.savefig(HERE / filename, dpi=200, bbox_inches="tight", bbox_extra_artists=[leg1])
     plt.show()
@@ -220,6 +262,58 @@ def plot_reaction(name, title, filename, ax=None):
 # %%
 plot_reaction("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$  (Zádor & Miller 2015)",
               "ZM2015_CH3COHCH_CH3COCH2.png")
+
+# %% [markdown]
+# ### How should k depend on pressure here?
+#
+# For a thermal unimolecular reaction out of a single well, k at fixed T rises smoothly and
+# monotonically with pressure, from the low-pressure limit (k ∝ P) to the high-pressure limit k∞:
+# on log–log axes the slope runs from 1 down to 0.
+#
+# This isomerization is different. Crossing its barrier gives *hot* acetonyl, CH3C(O)CH2, which
+# must be stabilized by collisions before it falls apart to CH2CO + CH3. In the master-equation
+# results, hot acetonyl that falls apart is counted as CH3C(OH)CH → CH2CO + CH3 (well-skipping),
+# and only stabilized acetonyl as CH3C(OH)CH → CH3C(O)CH2. Both the activation of CH3C(OH)CH and
+# the stabilization of the hot acetonyl need collisions, so at low pressure the isomerization can
+# fall off as steeply as P² (slope up to 2). Meanwhile the CH2CO + CH3 channel *falls* with pressure
+# at low T, as its own lower panel shows.
+#
+# Their sum is the total rate of crossing the isomerization barrier (plus any direct route to
+# CH2CO + CH3). It should behave like an ordinary falloff curve: rising with pressure toward the
+# isomerization's k∞. The table below checks this: (k_isomerization + k_CH2CO+CH3) / k∞.
+# A blank means one of the two is missing from the spreadsheet.
+
+# %%
+iso = TABLES["CH3C(OH)CH --> CH3C(O)CH2"]
+skip = TABLES["CH3C(OH)CH --> CH2CO + CH3"]
+k_inf = iso[float("inf")]
+pressures = sorted(P for P in iso if np.isfinite(P))
+print("    T   " + "".join(f"{P:>8g}" for P in pressures) + "   bar")
+for t in [500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0]:
+    cells = []
+    for P in pressures:
+        if t in iso[P] and t in skip[P] and k_inf.get(t, 0) > 0:
+            cells.append(f"{(iso[P][t] + skip[P][t]) / k_inf[t]:8.3f}")
+        else:
+            cells.append(" " * 8)
+    print(f"{t:6.0f}  " + "".join(cells))
+
+# %% [markdown]
+# The sum behaves well: it rises steadily toward k∞ at every temperature except 700 K, where it
+# overshoots k∞ at 10 bar (1.09) and drops back at 100 bar (0.94), so at least one 700 K entry is
+# off. Otherwise the master-equation results look consistent, and the problems lie with particular
+# isomerization entries and with the fits:
+#
+# * **300 and 400 K: zeros.** k∞ is also 0 there, yet CH2CO + CH3 (which goes over the same barrier)
+#   is 10⁻⁸–10⁻⁴ s⁻¹. The zeros mean "too small to resolve", not zero. No fit should be trusted below
+#   500 K.
+# * **Low pressure, 500–800 K.** At 500 K the 0.001 bar value (0.013 s⁻¹) is above the 0.1 bar value
+#   (0.0071) and the 0.01 bar value is 0. At 600–800 K the 0.001 and 0.01 bar values are all about
+#   0.2 s⁻¹, regardless of T and P, although at a slope of 1–2 they should differ by 10–100× per
+#   decade of pressure. These look like numerical noise from the small-eigenvalue extraction near
+#   where the wells merge (the `***` region), which the spreadsheet warns about.
+# * Elsewhere, the isomerization rises smoothly with pressure, with log–log slopes of about 2 near
+#   0.1 bar, falling to about 1 near 1–10 bar and toward 0 near 100 bar, as expected.
 
 # %% [markdown]
 # ## CH3C(OH)CH ⇌ CH2CO + CH3
