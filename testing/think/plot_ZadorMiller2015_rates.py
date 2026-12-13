@@ -774,83 +774,98 @@ lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
 print("\n".join(lines))
 
 # %% [markdown]
-# # Refitting CH3C(OH)CH ⇌ CH2CO + CH3 at 0.1 bar
+# # Refitting CH3C(OH)CH ⇌ CH2CO + CH3 at 0.1 and 0.133 bar
 #
-# The supplement's 0.1 bar fit for this reaction is the difference of two nearly equal terms below
-# 400 K (one has A = −1.61E+24), so the sum goes negative at 306–370 K. Only that pressure is
-# refitted here; the other pressures are kept as published.
+# Two of the supplement's fits for this reaction are poor:
 #
-# The table at 0.1 bar (300–1100 K, then `***`) looks consistent: the smooth surface of step 1 above,
-# fitted to both channels at all pressures, is within 0.1 decades of every value. So the refit goes
-# straight to the table: the sum of two modified Arrhenius terms, both with positive A, fitted to
-# log₁₀ k at the nine tabulated temperatures with equal weights, over 300–1100 K as in the paper,
-# with the same bounds on n and Ea as the refit above. One term is not enough: it misses by up to
-# 1.7×. The fit is started from several points and the best kept; the parameters are then rounded
-# as they would be written in Chemkin.
+# * **0.1 bar:** the fit is the difference of two nearly equal terms below 400 K (one has
+#   A = −1.61E+24), so the sum goes negative at 306–370 K.
+# * **0.133 bar (100 Torr):** one expression is written twice, and the paper states errors of
+#   25.4% (mean) and 65.7% (max). It makes kinks in the plot against pressure, near 400 K and at
+#   1100–1600 K.
+#
+# Only these two pressures are refitted; the others are kept as published.
+#
+# The table at both pressures (300–1100 K, then `***`) looks consistent: the smooth surface of step 1
+# above, fitted to both channels at all pressures, is within about 0.1 decades of every value
+# (printed below). So each refit goes straight to the table: the sum of two modified Arrhenius
+# terms, both with positive A, fitted to log₁₀ k at the nine tabulated temperatures with equal
+# weights, over 300–1100 K as in the paper, with the same bounds on n and Ea as the refit above. One
+# term is not enough (it misses by up to the factor printed below). The fit is started from several
+# points and the best kept; the parameters are then rounded as they would be written in Chemkin.
 
 # %%
 SKIP_NAME = "CH3C(OH)CH=CH2CHO+CH3"  # the mmc3.txt name
-P_SKIP_ATM = 9.869e-02  # 0.1 bar
-T_skip = np.array(sorted(SKIP[0.1]))
-y_skip = np.log10([SKIP[0.1][t] for t in T_skip])
+SKIP_REFIT_P = {0.1: 9.869e-02, 0.133: 1.313e-01}  # bar: atm, as in mmc3.txt
+EPS = 1e-6
 
 
-def skip_residuals(c):
-    return log10_k_terms(c, T_skip) - y_skip
+def refit_two_positive_terms(T_fit, y_fit):
+    """Two positive-A modified Arrhenius terms fitted to log10 k: (rounded terms, one-term fit)."""
+    residuals = lambda c: log10_k_terms(c, T_fit) - y_fit
+    X = np.column_stack([np.ones_like(T_fit), np.log(T_fit), -1 / (R * T_fit)])
+    c1, *_ = np.linalg.lstsq(X, y_fit * LN10, rcond=None)
+    one = least_squares(residuals, np.clip(c1, np.array(LOWER) + EPS, np.array(UPPER) - EPS),
+                        bounds=(LOWER, UPPER), x_scale=[1.0, 0.5, 1000.0])
+    best = None
+    lnA, n, Ea = one.x
+    for second in ([lnA - 10, 0.0, 0.3 * Ea], [-30.0, 10.0, 0.0], [0.0, 3.0, 1.0e4], [20.0, -3.0, 2.5e4],
+                   [40.0, -5.0, 3.0e4]):
+        start = np.clip([lnA, n, Ea, *second], np.array(LOWER * 2) + EPS, np.array(UPPER * 2) - EPS)
+        r = least_squares(residuals, start, bounds=(LOWER * 2, UPPER * 2), x_scale=[1.0, 0.5, 1000.0] * 2,
+                          max_nfev=20000)
+        if best is None or r.cost < best.cost:
+            best = r
+    return rounded(best.x), one.x
 
 
-eps = 1e-6
-X = np.column_stack([np.ones_like(T_skip), np.log(T_skip), -1 / (R * T_skip)])
-c1, *_ = np.linalg.lstsq(X, y_skip * LN10, rcond=None)
-one_skip = least_squares(skip_residuals, np.clip(c1, np.array(LOWER) + eps, np.array(UPPER) - eps),
-                         bounds=(LOWER, UPPER), x_scale=[1.0, 0.5, 1000.0])
-best = None
-lnA, n, Ea = one_skip.x
-for second in ([lnA - 10, 0.0, 0.3 * Ea], [-30.0, 10.0, 0.0], [0.0, 3.0, 1.0e4], [20.0, -3.0, 2.5e4],
-               [40.0, -5.0, 3.0e4]):
-    start = np.clip([lnA, n, Ea, *second], np.array(LOWER * 2) + eps, np.array(UPPER * 2) - eps)
-    r = least_squares(skip_residuals, start, bounds=(LOWER * 2, UPPER * 2), x_scale=[1.0, 0.5, 1000.0] * 2,
-                      max_nfev=20000)
-    if best is None or r.cost < best.cost:
-        best = r
-SKIP_REFIT = rounded(best.x)
+skip_plog = {"terms": dict(PLOGS[SKIP_NAME]["terms"]), "fit": dict(PLOGS[SKIP_NAME]["fit"])}
+T_check = np.array([1500.0, 2000.0, 2500.0])
+for P_bar, P_atm in SKIP_REFIT_P.items():
+    T_skip = np.array(sorted(SKIP[P_bar]))
+    y_skip = np.log10([SKIP[P_bar][t] for t in T_skip])
+    terms, one = refit_two_positive_terms(T_skip, y_skip)
+    ratio = 10 ** (log10_k_rounded(terms, T_skip) - y_skip)
+    mae, maxe = 100 * np.mean(np.abs(ratio - 1)), 100 * np.max(np.abs(ratio - 1))
+    skip_plog["terms"][P_atm] = terms
+    skip_plog["fit"][P_atm] = (T_skip[0], T_skip[-1], round(mae, 1), round(maxe, 1))
+    surf = surface(P_SURF, T_skip, np.full_like(T_skip, P_bar))[1]
+    print(f"{P_bar:g} bar ({P_atm} atm): table {T_skip[0]:.0f}-{T_skip[-1]:.0f} K; largest |surface - table| "
+          f"{np.max(np.abs(surf - y_skip)):.2f} decades")
+    print("  refit (A, n, Ea):", terms)
+    print("  fit / table:", np.round(ratio, 3))
+    print(f"  mean and max error: {mae:.1f}%, {maxe:.1f}%  (supplement's fit, as stated: "
+          f"{PLOGS[SKIP_NAME]['fit'][P_atm][2]:g}%, {PLOGS[SKIP_NAME]['fit'][P_atm][3]:g}%); one-term fit "
+          f"misses by up to {10 ** np.max(np.abs(log10_k_terms(one, T_skip) - y_skip)):.1f}x")
+    print(f"  log10 k at {', '.join(f'{t:.0f}' for t in T_check)} K (extrapolated):",
+          np.round(log10_k_rounded(terms, T_check), 2),
+          " smooth surface:", np.round(surface(P_SURF, T_check, np.full(3, P_bar))[1], 2))
 
-ratio = 10 ** log10_k_rounded(SKIP_REFIT, T_skip) / 10 ** y_skip
-SKIP_MAE, SKIP_MAXE = 100 * np.mean(np.abs(ratio - 1)), 100 * np.max(np.abs(ratio - 1))
-print("0.1 bar refit (A, n, Ea):", SKIP_REFIT)
-print(f"fit / table at {', '.join(f'{t:.0f}' for t in T_skip)} K:", np.round(ratio, 3))
-print(f"mean and max error over 300-1100 K: {SKIP_MAE:.1f}%, {SKIP_MAXE:.1f}%  "
-      f"(supplement's fit, as stated: {PLOGS[SKIP_NAME]['fit'][P_SKIP_ATM][2]:g}%, "
-      f"{PLOGS[SKIP_NAME]['fit'][P_SKIP_ATM][3]:g}%)")
-print(f"one-term fit misses by up to {10 ** np.max(np.abs(skip_residuals(one_skip.x))):.1f}x")
-print("both terms positive, so k > 0 everywhere; log10 k at 1500, 2000, 2500 K (extrapolated):",
-      np.round(log10_k_rounded(SKIP_REFIT, np.array([1500.0, 2000.0, 2500.0])), 2),
-      " smooth surface:", np.round(surface(P_SURF, np.array([1500.0, 2000.0, 2500.0]), np.full(3, 0.1))[1], 2))
+# 0.1 and 0.133 bar should stay in the table's order everywhere in 300-2500 K
+d = log10_k_rounded(skip_plog["terms"][1.313e-01], T_dense) - log10_k_rounded(skip_plog["terms"][9.869e-02], T_dense)
+d_table = [np.log10(SKIP[0.133][t] / SKIP[0.1][t]) for t in T_skip]
+print(f"log10 k(0.133 bar) / k(0.1 bar): table {min(d_table):+.3f} to {max(d_table):+.3f}; "
+      f"refits over 300-2500 K {d.min():+.3f} to {d.max():+.3f}")
 
 # %% [markdown]
-# The refit follows the table to within a few percent. Extrapolated above 1100 K it levels off and
-# turns down slightly near 2500 K, close to the smooth surface (printed above), rather than rising
-# steeply as a single term would.
+# Both refits follow the table to within a few percent. Extrapolated above 1100 K they level off
+# and turn down slightly near 2500 K, close to the smooth surface (printed above), rather than
+# rising steeply as a single term would.
 #
-# Same layout as the figures above, with the 0.1 bar refit (solid over 300–1100 K, dotted beyond) in
-# place of the supplement's 0.1 bar fit, and every other pressure as published. The kinks left at
-# 0.133 bar in the plot against pressure (high in 1100–1600 K, and at 400 K) come from the published
-# 100 Torr fit (one expression written twice; stated error 25% / 66%), which is not refitted here.
+# Same layout as the figures above, with the two refits (solid over 300–1100 K, dotted beyond) in
+# place of the supplement's 0.1 and 0.133 bar fits, and every other pressure as published.
 
 # %%
-skip_plog = {"terms": dict(PLOGS[SKIP_NAME]["terms"]), "fit": dict(PLOGS[SKIP_NAME]["fit"])}
-skip_plog["terms"][P_SKIP_ATM] = SKIP_REFIT
-skip_plog["fit"][P_SKIP_ATM] = (300.0, 1100.0, round(SKIP_MAE, 1), round(SKIP_MAXE, 1))
-plot_reaction(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 bar refit", "ZM2015_CH3COHCH_CH2CO_CH3_refit.png",
-              plog=skip_plog)
-plot_pressure_dependence(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 bar refit",
+plot_reaction(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 and 0.133 bar refit",
+              "ZM2015_CH3COHCH_CH2CO_CH3_refit.png", plog=skip_plog)
+plot_pressure_dependence(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 and 0.133 bar refit",
                          "ZM2015_CH3COHCH_CH2CO_CH3_refit_vsP.png", plog=skip_plog)
 
 # %% [markdown]
 # ## Proposed Chemkin entry
 #
-# ThInK's entry (line 3872) with the two 0.1 bar (9.87E-02 atm) lines replaced; everything else,
-# including the reaction line and the 100 Torr expression written twice, is as in ThInK.
+# ThInK's entry (line 3872) with the 0.1 bar (9.87E-02 atm) and 0.133 bar (1.31E-01 atm) lines
+# replaced; everything else, including the reaction line, is as in ThInK.
 
 # %%
 lines = ["CH3C(OH)CH=CH2CO+CH3                   \t\t3.67E+21   -3.650   29870"]
@@ -859,7 +874,7 @@ for P_atm in sorted(skip_plog["terms"]):
         lines.append(f"  PLOG/  {P_atm:8.2E}  {A:12.2E}  {n:10.3f}  {Ea:9.0f}/")
 lines.append("   ! k_inf             4.28E+06       1.800      30840")
 lines.append("! J Zador, JA Miller, PCI 35:181 (2013).")
-lines.append("! 0.1 bar (9.87E-02 atm) refit to the paper's tabulated rates (mmc2.xlsx), 300-1100 K,")
-lines.append("! as two positive terms; the published fit went negative at 306-370 K")
+lines.append("! 0.1 and 0.133 bar (9.87E-02, 1.31E-01 atm) refit to the paper's tabulated rates (mmc2.xlsx),")
+lines.append("! 300-1100 K, as two positive terms; the published 0.1 bar fit went negative at 306-370 K")
 lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
 print("\n".join(lines))
