@@ -423,10 +423,9 @@ plot_pressure_dependence("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + 
 # The + markers are the sum of the two tabulated rates, at the temperatures where both are
 # tabulated and positive. The isomerization is 0 at 300–400 K (and at 500 K at 0.01 bar), meaning
 # "too small to resolve", and blank at several other points, so the sum is not known there and is
-# not plotted. The lines are the sum of the two
-# published PLOG fits, at the pressures they share; the solid range is where both fits were
-# fitted, and the legend's mean / max errors are of this sum against the summed table, over that
-# range (not the paper's figures).
+# not plotted. The lines are the sum of the two published PLOG fits, at the pressures they share;
+# the solid range is where both fits were fitted, and the legend's mean / max errors are of this sum
+# against the summed table, over that range (not the paper's figures).
 
 # %%
 BARRIER_CHANNELS = ("CH3C(OH)CH=CH3C(O)CH2", "CH3C(OH)CH=CH2CHO+CH3")
@@ -924,9 +923,28 @@ plot_pressure_dependence(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 an
                          "ZM2015_CH3COHCH_CH2CO_CH3_refit_vsP.png", plog=skip_plog)
 
 # %% [markdown]
-# ### Sum of the two channels, refitted
+# ## Proposed Chemkin entry
 #
-# As for the published fits above: the sum of the isomerization refit (all pressures) and the
+# ThInK's entry (line 3872) with the 0.1 bar (9.87E-02 atm) and 0.133 bar (1.31E-01 atm) lines
+# replaced; everything else, including the reaction line, is as in ThInK.
+
+# %%
+lines = ["CH3C(OH)CH=CH2CO+CH3                   \t\t3.67E+21   -3.650   29870"]
+for P_atm in sorted(skip_plog["terms"]):
+    for A, n, Ea in skip_plog["terms"][P_atm]:
+        lines.append(f"  PLOG/  {P_atm:8.2E}  {A:12.2E}  {n:10.3f}  {Ea:9.0f}/")
+lines.append("   ! k_inf             4.28E+06       1.800      30840")
+lines.append("! J Zador, JA Miller, PCI 35:181 (2013).")
+lines.append("! 0.1 and 0.133 bar (9.87E-02, 1.31E-01 atm) refit to the paper's tabulated rates (mmc2.xlsx),")
+lines.append("! 300-1100 K, as two positive terms; the published 0.1 bar fit went negative at 306-370 K")
+lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
+print("\n".join(lines))
+
+# %% [markdown]
+# # Both channels over the isomerization barrier, refitted
+#
+# As for the published fits (in "Both channels over the isomerization barrier" above), now with both
+# reactions refitted: the sum of the isomerization refit (all pressures) and the
 # CH2CO + CH3 fits with 0.1 and 0.133 bar refitted, against the sum of the tabulated rates. The
 # solid range is where both fits were fitted (the CH2CO + CH3 fit's range; the isomerization refit
 # covers 300–2500 K).
@@ -944,21 +962,3 @@ plot_reaction(BARRIER_CHANNELS, "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO +
               "ZM2015_CH3COHCH_barrier_sum_refit.png", plog=[refit_plog, skip_plog])
 plot_pressure_dependence(BARRIER_CHANNELS, "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO + CH$_3$, summed: refits",
                          "ZM2015_CH3COHCH_barrier_sum_refit_vsP.png", plog=[refit_plog, skip_plog])
-
-# %% [markdown]
-# ## Proposed Chemkin entry
-#
-# ThInK's entry (line 3872) with the 0.1 bar (9.87E-02 atm) and 0.133 bar (1.31E-01 atm) lines
-# replaced; everything else, including the reaction line, is as in ThInK.
-
-# %%
-lines = ["CH3C(OH)CH=CH2CO+CH3                   \t\t3.67E+21   -3.650   29870"]
-for P_atm in sorted(skip_plog["terms"]):
-    for A, n, Ea in skip_plog["terms"][P_atm]:
-        lines.append(f"  PLOG/  {P_atm:8.2E}  {A:12.2E}  {n:10.3f}  {Ea:9.0f}/")
-lines.append("   ! k_inf             4.28E+06       1.800      30840")
-lines.append("! J Zador, JA Miller, PCI 35:181 (2013).")
-lines.append("! 0.1 and 0.133 bar (9.87E-02, 1.31E-01 atm) refit to the paper's tabulated rates (mmc2.xlsx),")
-lines.append("! 300-1100 K, as two positive terms; the published 0.1 bar fit went negative at 306-370 K")
-lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
-print("\n".join(lines))
