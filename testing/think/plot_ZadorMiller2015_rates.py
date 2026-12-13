@@ -835,6 +835,55 @@ lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
 print("\n".join(lines))
 
 # %% [markdown]
+# ## Proposed RMG library entry
+#
+# The same fit as an entry for an RMG reaction library or seed mechanism, in the format RMG writes,
+# with the label (ThInK's species names) and index of this reaction in the `CombFlame2025_ThinK_1.0`
+# library. A pressure with one term gets an `Arrhenius`, one with two a `MultiArrhenius` (summed).
+# RMG does not use the Chemkin reaction line's single 1 atm expression, so it is not included.
+
+
+# %%
+def rmg_library_entry(index, label, terms_by_atm, units, short_desc, long_desc):
+    """An RMG reaction library entry with PDepArrhenius kinetics; terms_by_atm maps pressure (atm) to
+    a list of (A, n, Ea) in `units` and cal/mol."""
+    def arrhenius(A, n, Ea):
+        return f"Arrhenius(A=({A:g},'{units}'), n={n:g}, Ea=({Ea:g},'cal/mol'), T0=(1,'K'))"
+
+    pressures = sorted(terms_by_atm)
+    rates = [arrhenius(*terms_by_atm[P][0]) if len(terms_by_atm[P]) == 1 else
+             "MultiArrhenius(arrhenius=[" + ", ".join(arrhenius(*t) for t in terms_by_atm[P]) + "])"
+             for P in pressures]
+    return "\n".join([
+        "entry(",
+        f"    index = {index},",
+        f'    label = "{label}",',
+        "    degeneracy = 1.0,",
+        f"    kinetics = PDepArrhenius(pressures=([{','.join(f'{P:.3g}' for P in pressures)}],'atm'), "
+        f"arrhenius=[{', '.join(rates)}]),",
+        f'    shortDesc = """{short_desc}""",',
+        "    longDesc = ",
+        '"""',
+        long_desc.strip(),
+        '""",',
+        ")",
+    ])
+
+
+print(rmg_library_entry(
+    786, "CH3C(OH)CH <=> CH3C(O)CH2", {ATM[P]: REFIT[P] for P in P_BAR}, "s^-1",
+    "J Zador, JA Miller, PCI 35:181 (2015), refit to its tabulated rates",
+    """
+J. Zador, J. A. Miller, Proc. Combust. Inst. 35, 181-188 (2015), doi:10.1016/j.proci.2014.05.103,
+as in ThInK 1.0 (Klippenstein et al., Combust. Flame 282, 114501, 2025), refit.
+The published PLOG fits use extreme parameters and are poor (stated maximum error 18,942% at
+100 Torr). Refit to the paper's tabulated master-equation rates (mmc2.xlsx), using a smooth
+surface to fill missing and suspect values, with one or two modified Arrhenius terms (positive A)
+per pressure, fitted jointly so that k rises with pressure and stays below k_inf. Valid 300-2500 K.
+See testing/think/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+"""))
+
+# %% [markdown]
 # # Refitting CH3C(OH)CH ⇌ CH2CO + CH3 at 0.1 and 0.133 bar
 #
 # Two of the supplement's fits for this reaction are poor:
@@ -939,6 +988,26 @@ lines.append("! 0.1 and 0.133 bar (9.87E-02, 1.31E-01 atm) refit to the paper's 
 lines.append("! 300-1100 K, as two positive terms; the published 0.1 bar fit went negative at 306-370 K")
 lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
 print("\n".join(lines))
+
+# %% [markdown]
+# ## Proposed RMG library entry
+#
+# As for the isomerization above: ThInK's pressures and fits, with the 0.1 and 0.133 bar ones
+# replaced, and the label and index of this reaction in the `CombFlame2025_ThinK_1.0` library.
+
+# %%
+print(rmg_library_entry(
+    445, "CH3C(OH)CH <=> CH2CO + CH3", skip_plog["terms"], "s^-1",
+    "J Zador, JA Miller, PCI 35:181 (2015); 0.1 and 0.133 bar refit to its tabulated rates",
+    """
+J. Zador, J. A. Miller, Proc. Combust. Inst. 35, 181-188 (2015), doi:10.1016/j.proci.2014.05.103,
+as in ThInK 1.0 (Klippenstein et al., Combust. Flame 282, 114501, 2025), with two pressures refit.
+The published 0.1 bar (0.0987 atm) fit went negative at 306-370 K, and the 0.133 bar (100 Torr,
+0.131 atm) fit was one expression written twice (stated errors 25% mean, 66% max). Both were
+refit to the paper's tabulated master-equation rates (mmc2.xlsx) over 300-1100 K, each as two
+modified Arrhenius terms with positive A (errors under 3%). Other pressures as published.
+See testing/think/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+"""))
 
 # %% [markdown]
 # # Both channels over the isomerization barrier, refitted
