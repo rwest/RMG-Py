@@ -177,9 +177,45 @@ T_NORM = mpl.colors.Normalize(vmin=300.0, vmax=MAX_T)
 X_INF = 3.0  # where the high-pressure limit is drawn on the log10 P axis
 
 
+def sum_tables(tables):
+    """Channels' tables summed. A channel with no row at a pressure (e.g. no high-pressure limit for
+    a well-skipping channel) adds nothing there; within a row, only temperatures where every channel
+    has a positive value are kept (a 0 means "too small to resolve", so the sum is not known)."""
+    total = {}
+    for P in sorted(set().union(*tables)):
+        rows = [t[P] for t in tables if P in t]
+        total[P] = {T: sum(r[T] for r in rows) for T in sorted(set.intersection(*(set(r) for r in rows)))
+                    if all(r[T] > 0 for r in rows)}
+    return total
+
+
+def sum_plogs(plogs, table, to_mol):
+    """Channels' PLOG fits summed, at the first channel's pressures (each other channel's nearest
+    pressure, within 1%): the terms are concatenated, the fit range is the overlap of the channels'
+    ranges, and the mean / max error is of the sum against the summed table, over that range."""
+    total = {"terms": {}, "fit": {}}
+    for P in sorted(plogs[0]["terms"]):
+        matches = [min(p["terms"], key=lambda q: abs(np.log(q / P))) for p in plogs]
+        if any(abs(np.log(q / P)) > 0.01 for q in matches):
+            continue
+        total["terms"][P] = [term for p, q in zip(plogs, matches) for term in p["terms"][q]]
+        ranges = [p["fit"].get(q, (300.0, 2500.0)) for p, q in zip(plogs, matches)]
+        Tmin, Tmax = max(r[0] for r in ranges), min(r[1] for r in ranges)
+        P_bar = min(table, key=lambda p: abs(np.log(p / (P / ATM_PER_BAR))))
+        pts = [(t, k * to_mol) for t, k in table[P_bar].items() if Tmin <= t <= Tmax and k > 0]
+        err = np.array([k_sum(total["terms"][P], t) / k - 1 for t, k in pts]) if pts else np.array([np.nan])
+        total["fit"][P] = (Tmin, Tmax, round(100 * np.mean(np.abs(err)), 1), round(100 * np.max(np.abs(err)), 1))
+    return total
+
+
 def reaction_data(name, plog=None):
     """The PLOG fit (`plog`, if given, else the supplement's), the table, the factor that converts
-    the table to the fit's units, and those units' label."""
+    the table to the fit's units, and those units' label. `name` may be a tuple of channels out of
+    one well, for their sum; `plog` is then None or a list with one entry (or None) per channel."""
+    if isinstance(name, tuple):
+        parts = [reaction_data(n, p) for n, p in zip(name, plog or [None] * len(name))]
+        table = sum_tables([part[1] for part in parts])
+        return sum_plogs([part[0] for part in parts], table, parts[0][2]), table, parts[0][2], parts[0][3]
     plog = plog or PLOGS[name]
     table = TABLES[table_key(name)]
     bimolecular = "+" in name.split("=")[0]
@@ -373,6 +409,32 @@ plot_reaction("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$  (Z�
               "ZM2015_CH3COHCH_CH2CO_CH3.png")
 plot_pressure_dependence("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$  (Zádor & Miller 2015)",
                          "ZM2015_CH3COHCH_CH2CO_CH3_vsP.png")
+
+# %% [markdown]
+# ## Both channels over the isomerization barrier: CH3C(OH)CH → CH3C(O)CH2 + CH2CO + CH3
+#
+# Both reactions above go over the same barrier, from CH3C(OH)CH to hot acetonyl, and differ only in
+# whether the acetonyl is stabilized or falls apart (see "How should k depend on pressure here?"
+# above). Their sum is the rate of crossing that barrier, so it should be a smooth, ordinary falloff
+# curve, approaching the isomerization's high-pressure limit (the table's `inf` row, at ∞ in the
+# plot against pressure; the CH2CO + CH3 channel has none). The third channel out of CH3C(OH)CH,
+# back to CH3CCH + OH, goes over a different barrier and is left out.
+#
+# The + markers are the sum of the two tabulated rates, at the temperatures where both are
+# tabulated and positive. The isomerization is 0 at 300–400 K (and at 500 K at 0.01 bar), meaning
+# "too small to resolve", and blank at several other points, so the sum is not known there and is
+# not plotted. The lines are the sum of the two
+# published PLOG fits, at the pressures they share; the solid range is where both fits were
+# fitted, and the legend's mean / max errors are of this sum against the summed table, over that
+# range (not the paper's figures).
+
+# %%
+BARRIER_CHANNELS = ("CH3C(OH)CH=CH3C(O)CH2", "CH3C(OH)CH=CH2CHO+CH3")
+plot_reaction(BARRIER_CHANNELS, "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO + CH$_3$, summed  (Zádor & Miller 2015)",
+              "ZM2015_CH3COHCH_barrier_sum.png")
+plot_pressure_dependence(BARRIER_CHANNELS,
+                         "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO + CH$_3$, summed  (Zádor & Miller 2015)",
+                         "ZM2015_CH3COHCH_barrier_sum_vsP.png")
 
 # %% [markdown]
 # ## CH3CHCHO ⇌ CH2CH2CHO
@@ -860,6 +922,28 @@ plot_reaction(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 and 0.133 bar
               "ZM2015_CH3COHCH_CH2CO_CH3_refit.png", plog=skip_plog)
 plot_pressure_dependence(SKIP_NAME, "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$: 0.1 and 0.133 bar refit",
                          "ZM2015_CH3COHCH_CH2CO_CH3_refit_vsP.png", plog=skip_plog)
+
+# %% [markdown]
+# ### Sum of the two channels, refitted
+#
+# As for the published fits above: the sum of the isomerization refit (all pressures) and the
+# CH2CO + CH3 fits with 0.1 and 0.133 bar refitted, against the sum of the tabulated rates. The
+# solid range is where both fits were fitted (the CH2CO + CH3 fit's range; the isomerization refit
+# covers 300–2500 K).
+#
+# Against the summed table the sum is within about 10% on average at every pressure. Against
+# pressure it now rises smoothly toward k∞ wherever there are data. Below 500 K, where the table has
+# no sum, it is nearly independent of pressure and close to k∞ from the smooth surface (10⁻⁸·³ s⁻¹
+# at 300 K), except at 0.001–0.01 bar, where the tabulated CH2CO + CH3 rate alone is up to 3× above
+# that k∞. Above about 1200 K at 0.001–0.1 bar, beyond every table's range, the curves cross (the
+# 0.01 bar sum is above the 0.1 bar sum): there the published 0.001 and 0.01 bar CH2CO + CH3 fits
+# are extrapolated.
+
+# %%
+plot_reaction(BARRIER_CHANNELS, "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO + CH$_3$, summed: refits",
+              "ZM2015_CH3COHCH_barrier_sum_refit.png", plog=[refit_plog, skip_plog])
+plot_pressure_dependence(BARRIER_CHANNELS, "CH$_3$C(OH)CH → CH$_3$C(O)CH$_2$ + CH$_2$CO + CH$_3$, summed: refits",
+                         "ZM2015_CH3COHCH_barrier_sum_refit_vsP.png", plog=[refit_plog, skip_plog])
 
 # %% [markdown]
 # ## Proposed Chemkin entry
