@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.19.5
+#       jupytext_version: 1.19.1
 #   kernelspec:
 #     display_name: py313
 #     language: python
@@ -135,11 +135,15 @@ print(f"{len(PLOGS)} PLOG reactions in mmc3.txt; {len(TABLES)} tabulated reactio
 # the plot marks the negative range, and the ranges are printed above the figure. + markers are the tabulated master-equation rates. The legend gives, for each
 # pressure, the fitted temperature range and the paper's stated mean and maximum fit error.
 #
-# The lower panel shows the same tabulated rates (no fits) against log₁₀ P, one color per
-# temperature, with the high-pressure limit (the table's `inf` row) at the right. Faint lines join
-# neighbouring pressures to guide the eye. Zeros, blanks and `***` cells in the table are not
-# plotted. At a fixed temperature a thermal rate coefficient should rise smoothly with pressure
-# toward its high-pressure limit (see the discussion under the first reaction below).
+# `plot_pressure_dependence` (optional, a separate figure and PNG) shows the same tabulated rates
+# (+ markers) against log₁₀ P, one color per temperature, with the high-pressure limit (the table's
+# `inf` row) at the right. The lines are the fit: at each tabulated temperature it is evaluated at
+# each PLOG pressure, including where the table has no value, and the values are joined by
+# straight lines. That is how Chemkin, Cantera and RMG interpolate a PLOG (linear in log k against
+# log P). Gaps in a line are where the fit is negative. The fit has no value at ∞. Zeros, blanks and
+# `***` cells in the table are not plotted. At a fixed temperature a thermal rate coefficient should
+# rise smoothly with pressure toward its high-pressure limit (see the discussion under the first
+# reaction below).
 
 # %%
 PRESSURE_COLORS = ["#FBB647", "#F47230", "#07AF8B", "#0F7DCB", "#A82A40", "#6B3FA0", "#2B1A4A"]
@@ -167,22 +171,40 @@ def table_key(chemkin_name):
     rhs = rhs.replace("CH2CHO+CH3", "CH2CO+CH3")  # mmc3.txt typo; the table and mass balance say CH2CO
     return " + ".join(lhs.split("+")) + " --> " + " + ".join(rhs.split("+"))
 
-
-T_CMAP = mpl.colormaps["plasma"].resampled(256)
-T_NORM = mpl.colors.Normalize(vmin=300.0, vmax=2500.0)
+MAX_T = 2000.
+T_CMAP = mpl.colormaps["turbo"].resampled(256)
+T_NORM = mpl.colors.Normalize(vmin=300.0, vmax=MAX_T)
 X_INF = 3.0  # where the high-pressure limit is drawn on the log10 P axis
 
 
-def plot_pressure_dependence(ax, table, to_mol, units):
-    """log10 k against log10 P at each tabulated temperature, with the high-pressure limit at X_INF."""
+def reaction_data(name, plog=None):
+    """The PLOG fit (`plog`, if given, else the supplement's), the table, the factor that converts
+    the table to the fit's units, and those units' label."""
+    plog = plog or PLOGS[name]
+    table = TABLES[table_key(name)]
+    bimolecular = "+" in name.split("=")[0]
+    to_mol = NA if bimolecular else 1.0  # table is per molecule
+    units = "cm$^3$ mol$^{-1}$ s$^{-1}$" if bimolecular else "s$^{-1}$"
+    return plog, table, to_mol, units
+
+
+def plot_pressure_dependence(name, title, filename, plog=None):
+    """log10 k against log10 P at each tabulated temperature: the table as + markers (with the
+    high-pressure limit at X_INF), and the PLOG fit evaluated at its pressures and joined by
+    straight lines. `plog` (same layout as PLOGS[name]) replaces the supplement's fits."""
+    plog, table, to_mol, units = reaction_data(name, plog)
     finite = sorted(P for P in table if np.isfinite(P))
-    temperatures = sorted({t for P in table for t in table[P]})
+    temperatures = sorted({t for P in table for t in table[P] if t <= MAX_T})
+    fit_P_atm = sorted(plog["terms"])
+    fit_x = np.log10(np.array(fit_P_atm) / ATM_PER_BAR)
+    fig, ax = plt.subplots(figsize=(10, 5.5))
     for t in temperatures:
         color = T_CMAP(T_NORM(t))
+        k_fit = np.array([k_sum(plog["terms"][P], t) for P in fit_P_atm])
+        ax.plot(fit_x, log10_positive(k_fit), color=color, linewidth=1.2)
         pts = [(np.log10(P), table[P][t] * to_mol) for P in finite if table[P].get(t, 0) > 0]
         if pts:
             xs, ks = zip(*pts)
-            ax.plot(xs, np.log10(ks), color=color, linewidth=0.8, alpha=0.35)
             ax.plot(xs, np.log10(ks), "+", color=color, markersize=8, markeredgewidth=1.4)
         k_inf = table.get(float("inf"), {}).get(t, 0)
         if k_inf > 0:
@@ -193,25 +215,28 @@ def plot_pressure_dependence(ax, table, to_mol, units):
     ax.set_xticklabels([("\n" if P == 0.133 else "") + f"{P:g}" for P in finite] + ["∞"])
     ax.set_xlabel("P  (bar, log scale; ∞ = high-pressure limit)")
     ax.set_ylabel(f"log$_{{10}}$ k   (k in {units})")
-    ax.set_title("Tabulated rates against pressure, one color per temperature", fontsize=11)
+    ax.set_title(title + "\nagainst pressure, one color per temperature", fontsize=12)
     ax.grid(True, color="#e5e5e5", linewidth=0.8)
     ax.set_axisbelow(True)
     ax.spines["right"].set_visible(False)
-    cbar = ax.figure.colorbar(mpl.cm.ScalarMappable(norm=T_NORM, cmap=T_CMAP), ax=ax, pad=0.02)
+    cbar = fig.colorbar(mpl.cm.ScalarMappable(norm=T_NORM, cmap=T_CMAP), ax=ax, pad=0.02)
     cbar.set_label("T  (K)")
+    ax.legend(handles=[Line2D([], [], color="#555555", linewidth=1.2, label="Fit (PLOG interpolation)"),
+                       Line2D([], [], color="#555555", linestyle="none", marker="+", markersize=8,
+                              label="Tabulated (mmc2.xlsx)")],
+              frameon=False, fontsize=8, loc="best")
+    fig.tight_layout()
+    fig.savefig(HERE / filename, dpi=200, bbox_inches="tight")
+    plt.show()
 
 
 def plot_reaction(name, title, filename, plog=None):
     """Plot a reaction's PLOG fits against the table. `plog` (same layout as PLOGS[name]) replaces
     the supplement's fits, e.g. with a refit."""
-    plog = plog or PLOGS[name]
-    table = TABLES[table_key(name)]
-    bimolecular = "+" in name.split("=")[0]
-    to_mol = NA if bimolecular else 1.0  # table is per molecule
-    units = "cm$^3$ mol$^{-1}$ s$^{-1}$" if bimolecular else "s$^{-1}$"
+    plog, table, to_mol, units = reaction_data(name, plog)
     x = 1000.0 / T
 
-    fig, (ax, axp) = plt.subplots(2, 1, figsize=(10, 10.5), height_ratios=[1, 0.85])
+    fig, ax = plt.subplots(figsize=(10, 5.7))
     handles = []
     negative_ranges = []
     for P_atm, color in zip(sorted(plog["terms"]), PRESSURE_COLORS):
@@ -267,7 +292,6 @@ def plot_reaction(name, title, filename, plog=None):
     if any(h.get_label().endswith("¹") for h in handles):
         style.append(Line2D([], [], linestyle="none", label="¹ the same expression written twice"))
     ax.legend(handles=style, frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(1.02, 0.42))
-    plot_pressure_dependence(axp, table, to_mol, units)
     fig.tight_layout()
     fig.savefig(HERE / filename, dpi=200, bbox_inches="tight", bbox_extra_artists=[leg1])
     plt.show()
@@ -282,6 +306,8 @@ def plot_reaction(name, title, filename, plog=None):
 # %%
 plot_reaction("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$  (Zádor & Miller 2015)",
               "ZM2015_CH3COHCH_CH3COCH2.png")
+plot_pressure_dependence("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$  (Zádor & Miller 2015)",
+                         "ZM2015_CH3COHCH_CH3COCH2_vsP.png")
 
 # %% [markdown]
 # ### How should k depend on pressure here?
@@ -296,7 +322,7 @@ plot_reaction("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$  (Zá
 # and only stabilized acetonyl as CH3C(OH)CH → CH3C(O)CH2. Both the activation of CH3C(OH)CH and
 # the stabilization of the hot acetonyl need collisions, so at low pressure the isomerization can
 # fall off as steeply as P² (slope up to 2). Meanwhile the CH2CO + CH3 channel *falls* with pressure
-# at low T, as its own lower panel shows.
+# at low T, as its own plot against pressure shows.
 #
 # Their sum is the total rate of crossing the isomerization barrier (plus any direct route to
 # CH2CO + CH3). It should behave like an ordinary falloff curve: rising with pressure toward the
@@ -345,6 +371,8 @@ for t in [500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0]:
 # %%
 plot_reaction("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$  (Zádor & Miller 2015)",
               "ZM2015_CH3COHCH_CH2CO_CH3.png")
+plot_pressure_dependence("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$  (Zádor & Miller 2015)",
+                         "ZM2015_CH3COHCH_CH2CO_CH3_vsP.png")
 
 # %% [markdown]
 # ## CH3CHCHO ⇌ CH2CH2CHO
@@ -354,6 +382,8 @@ plot_reaction("CH3C(OH)CH=CH2CHO+CH3", "CH$_3$C(OH)CH ⇌ CH$_2$CO + CH$_3$  (Z�
 # %%
 plot_reaction("CH3CHCHO=CH2CH2CHO", "CH$_3$CHCHO ⇌ CH$_2$CH$_2$CHO  (Zádor & Miller 2015)",
               "ZM2015_CH3CHCHO_CH2CH2CHO.png")
+plot_pressure_dependence("CH3CHCHO=CH2CH2CHO", "CH$_3$CHCHO ⇌ CH$_2$CH$_2$CHO  (Zádor & Miller 2015)",
+                         "ZM2015_CH3CHCHO_CH2CH2CHO_vsP.png")
 
 # %% [markdown]
 # ## CH3CHCHO ⇌ CH2CHCHOH
@@ -363,6 +393,8 @@ plot_reaction("CH3CHCHO=CH2CH2CHO", "CH$_3$CHCHO ⇌ CH$_2$CH$_2$CHO  (Zádor & 
 # %%
 plot_reaction("CH3CHCHO=CH2CHCHOH", "CH$_3$CHCHO ⇌ CH$_2$CHCHOH  (Zádor & Miller 2015)",
               "ZM2015_CH3CHCHO_CH2CHCHOH.png")
+plot_pressure_dependence("CH3CHCHO=CH2CHCHOH", "CH$_3$CHCHO ⇌ CH$_2$CHCHOH  (Zádor & Miller 2015)",
+                         "ZM2015_CH3CHCHO_CH2CHCHOH_vsP.png")
 
 # %% [markdown]
 # # Refitting CH3C(OH)CH ⇌ CH3C(O)CH2
@@ -393,10 +425,13 @@ plot_reaction("CH3CHCHO=CH2CHCHOH", "CH$_3$CHCHO ⇌ CH$_2$CHCHOH  (Zádor & Mil
 # * k_isomerization = k_total · S and k_CH2CO+CH3 = k_total · (1 − S).
 #
 # log₁₀ P₁ and log₁₀ P₂ are each a + b·(1000/T) + c·log₁₀(T/1000), and each Troe F_cent is a
-# logistic function of T. k∞ is a modified Arrhenius fitted to the table's `inf` row (500–2500 K)
-# plus a second Arrhenius term fitted together with everything else. The second term lets k∞ curve
-# upward below 500 K (tunnelling, presumably): the table's CH2CO + CH3 rates at 300–400 K, which go
-# over the same barrier, need it, being up to 40× faster at 300 K than the first term alone.
+# logistic function of T. For k∞, ln k∞ = a + n ln T − E/T + d·(1000/T)², fitted together with
+# everything else (starting from a modified Arrhenius fitted to the table's `inf` row, 500–2500 K).
+# The d term lets k∞ curve smoothly upward at low T, as tunnelling does. The data need it: the
+# table's CH2CO + CH3 rates at 300 K, which go over the same barrier, are up to 40× faster than a
+# modified Arrhenius fitted to k∞ at 500–2500 K would allow. (A first version used a second Arrhenius
+# term instead; that gave a sharp knee just above 300 K, resting on the single 300 K column, which
+# the per-pressure fits could not follow.)
 #
 # Data used, all in log₁₀ k with an uncertainty of 0.05: the CH2CO + CH3 rates at all (T, P); the
 # isomerization rates at T ≥ 500 K and P ≥ 0.1 bar (omitting the zeros and the noisy low-pressure
@@ -432,9 +467,9 @@ def troe_log10_F(log10x, log10Fc):
 
 
 def surface_log10_kinf(p, T):
-    ln1 = C_INF[0] + C_INF[1] * np.log(T) - C_INF[2] / T + p[13]
-    ln2 = p[10] + p[11] * np.log(T / 1000) - p[12] * 1000 / T
-    return np.logaddexp(ln1, ln2) / LN10
+    """ln k_inf = a + n ln T - E/T + d (1000/T)^2: offsets p[13], p[11], p[12] from C_INF, and d = p[10]."""
+    return (C_INF[0] + p[13] + (C_INF[1] + p[11]) * np.log(T) - (C_INF[2] + p[12] * 1000) / T
+            + p[10] * (1000 / T) ** 2) / LN10
 
 
 def surface(p, T, P):
@@ -460,11 +495,11 @@ def surface_residuals(p):
     return np.concatenate([(model - y_pts) / 0.05, (surface_log10_kinf(p, T_inf) - y_inf) / 0.02])
 
 
-p_start = np.array([2.4, -3.4, 0.2, 1.0, 0.6, 5.6, 0.0, -0.6, -10.0, 39.0, -20.0, 0.0, 5.0, 0.0])
+p_start = np.array([2.4, -3.4, 0.2, 1.0, 0.6, 5.6, 0.0, -0.6, -10.0, 39.0, 0.3, 0.0, 0.0, 0.0])
 rng = np.random.default_rng(0)
 best = None
 for attempt in range(12):
-    start = p_start if attempt == 0 else p_start + rng.normal(0, [1, 1, 1, 1, 1, 1, .5, .5, 2, 5, 5, 2, 2, .2])
+    start = p_start if attempt == 0 else p_start + rng.normal(0, [1, 1, 1, 1, 1, 1, .5, .5, 2, 5, .2, .3, .5, .5])
     with np.errstate(all="ignore"):
         r = least_squares(surface_residuals, start, loss="soft_l1", f_scale=2.0, max_nfev=3000)
     if best is None or r.cost < best.cost:
@@ -478,7 +513,7 @@ for i in np.argsort(-np.abs(err))[:6]:
     print(f"  {'isomerization ' if channel[i] == 0 else 'CH2CO + CH3   '} {T_pts[i]:5.0f} K {P_pts[i]:6g} bar:"
           f"  surface / table = {10 ** err[i]:.2g}")
 print("log10 k_inf at 300, 400, 500 K:", np.round(surface_log10_kinf(P_SURF, np.array([300.0, 400, 500])), 2),
-      "  (first term alone:", np.round((C_INF[0] + C_INF[1] * np.log([300, 400, 500])
+      "  (modified Arrhenius fitted to the inf row alone:", np.round((C_INF[0] + C_INF[1] * np.log([300, 400, 500])
                                         - C_INF[2] / np.array([300, 400, 500])) / LN10, 2), ")")
 
 # %% [markdown]
@@ -519,16 +554,39 @@ fig.savefig(HERE / "ZM2015_CH3COHCH_surface.png", dpi=200, bbox_inches="tight")
 plt.show()
 
 # %% [markdown]
+# At high temperature the surface's isomerization rate peaks and then turns down, earlier and more
+# at lower pressure: printed below, from a peak near 1200 K and a drop of about 1.2 decades by 2500 K
+# at 0.001 bar, to a peak near 2050 K and a drop of 0.14 decades at 100 bar. Every peak is beyond the
+# last tabulated temperature at that pressure (the table has `***` there: the wells have merged and
+# the phenomenological rate no longer exists), so the downturn is the surface's extrapolation, not
+# data. It is plausible, since at fixed P falloff deepens and stabilizing the hot acetonyl gets
+# harder as T rises. It also matters little: by the last tabulated temperatures the isomerization is
+# already a small and shrinking share of CH3C(OH)CH's loss (printed below), the rest going mostly
+# back to CH3CCH + OH.
+
+# %%
+for P in P_BAR:
+    s_iso = surface(P_SURF, T_line, np.full_like(T_line, P))[0]
+    last = max(t for t, k in ISO[P].items() if k > 0)
+    shares = [f"{ISO[P][t] / (ISO[P][t] + SKIP[P][t] + BACK[P][t]):.2%} at {t:.0f} K"
+              for t in (1000.0, 1200.0, 1400.0, 1600.0) if t <= last and t in SKIP[P] and t in BACK[P]]
+    print(f"{P:6g} bar: last tabulated {last:.0f} K; surface peaks at {T_line[s_iso.argmax()]:.0f} K and is "
+          f"{s_iso.max() - s_iso[-1]:.2f} decades lower at 2500 K; isomerization share of loss: "
+          + (", ".join(shares) or "-"))
+
+# %% [markdown]
 # ## Step 2: target values and their uncertainties
 #
-# On a grid of the table's temperatures (300–2500 K, every 100 K) at each tabulated pressure, the
-# target log₁₀ k and its uncertainty σ (in decades) are:
+# At each tabulated pressure the targets are on a grid of the table's temperatures (300–2500 K,
+# every 100 K) plus 40 temperatures evenly spaced in 1/T, so that the curvature between 300 and
+# 400 K is pinned down. The target log₁₀ k and its uncertainty σ (in decades) are:
 #
 # | point | value | σ₀ |
 # |---|---|---|
 # | trustworthy table value: T ≥ 500 K, P ≥ 0.1 bar, within 0.5 decades of the surface | table | 0.05 |
 # | gap or suspect table value inside the tabulated range | surface | 0.3 |
-# | outside the tabulated range (below 500 K, or the high-T `***` region) | surface | 0.5 |
+# | below 500 K (where the surface rests on the CH2CO + CH3 data and k∞'s curvature) | surface | 0.3 |
+# | above the tabulated range (the high-T `***` region) | surface | 0.5 |
 #
 # and σ = √(σ₀² + σ_share² + σ_slow²), with two terms that relax the fit where the rate matters
 # little:
@@ -536,10 +594,12 @@ plt.show()
 # * σ_share = 0.3 · max(0, log₁₀(0.1 / f)), where f is the isomerization's share of CH3C(OH)CH's
 #   total loss (isomerization + CH2CO + CH3 + CH3CCH + OH; table values, or the surface where the
 #   table has none). Above 10% it adds nothing; at 1% it adds 0.3; at 0.1%, 0.6.
-# * σ_slow = 0.15 · max(0, −log₁₀ k), with k in s⁻¹: it adds 0.15 for each decade below 1 s⁻¹.
+# * σ_slow = min(0.5, 0.15 · max(0, −log₁₀ k)), with k in s⁻¹: it adds 0.15 for each decade below
+#   1 s⁻¹, up to 0.5. The cap keeps the low-temperature (tunnelling) behaviour in the fit.
 
 # %%
-T_GRID = np.arange(300.0, 2501.0, 100.0)
+T_TABLE = np.arange(300.0, 2501.0, 100.0)
+T_GRID = np.unique(np.round(np.concatenate([T_TABLE, 1 / np.linspace(1 / 2500, 1 / 300, 40)]), 1))
 TARGETS = {}
 for P in P_BAR:
     s_iso, s_skip = surface(P_SURF, T_GRID, np.full_like(T_GRID, P))
@@ -550,111 +610,165 @@ for P in P_BAR:
             v, s0, tag = np.log10(k), 0.05, "table"
         else:
             inside = t >= 500 and any(ISO[q].get(t, 0) > 0 for q in P_BAR)
-            v, s0, tag = si, (0.3 if inside else 0.5), ("filled" if inside else "extrapolated")
+            v, s0, tag = si, (0.3 if inside or t < 500 else 0.5), ("filled" if inside else "extrapolated")
         k_skip = SKIP[P].get(t, 10 ** ss)
         share = 10 ** v / (10 ** v + k_skip + BACK[P].get(t, 0.0))
         s_share = 0.3 * max(0.0, np.log10(0.1 / share))
-        s_slow = 0.15 * max(0.0, -v)
+        s_slow = min(0.5, 0.15 * max(0.0, -v))
         value.append(v)
         sigma.append(np.sqrt(s0 ** 2 + s_share ** 2 + s_slow ** 2))
         source.append(tag)
     TARGETS[P] = (np.array(value), np.array(sigma), source)
 
-print("σ (decades) by temperature and pressure; * = trustworthy table value, others from the surface")
+print("σ (decades) at the table's temperatures; * = trustworthy table value, others from the surface")
 print("    T  " + "".join(f"{P:>8g}" for P in P_BAR) + "  bar")
 for i, t in enumerate(T_GRID):
+    if t not in T_TABLE:
+        continue
     print(f"{t:6.0f} " + "".join(f"{TARGETS[P][1][i]:7.2f}{'*' if TARGETS[P][2][i] == 'table' else ' '}"
                                 for P in P_BAR))
 
 # %% [markdown]
-# ## Step 3: one modified Arrhenius per pressure, fitted together
+# ## Step 3: modified Arrhenius fits at each pressure
 #
-# Each pressure gets a single k = A Tⁿ exp(−Ea/RT): a single positive term cannot go negative and
-# extrapolates smoothly, and one term per pressure is enough here. The fit minimizes the weighted
-# squared error in log₁₀ k at every pressure, plus a penalty wherever k at one pressure falls below k
-# at the next lower pressure anywhere on a fine grid over 300–2500 K. Without the penalty, the
-# high-pressure fits fall below the 1 bar fit under about 430 K (by up to 1.8 decades), because one
-# modified Arrhenius cannot follow the tunnelling curvature there. The starting values come from
-# separate (unpenalized) weighted linear fits at each pressure.
+# Each pressure gets either one term, k = A Tⁿ exp(−Ea/RT), or the sum of two such terms with
+# positive A (which cannot go negative). Below 1 bar one term fits the targets to within their
+# uncertainties; at 1, 10 and 100 bar one term misses the low-temperature curvature (by up to 100× at
+# 300 K), so those pressures get two. n is bounded to ±12 and Ea to −20 to 150 kcal/mol, to keep
+# the coefficients in the usual range for PLOG fits.
 #
-# The fitted parameters are then rounded as they would be written in Chemkin (A to 3 significant
-# figures, n to 3 decimals, Ea to 1 cal/mol), and everything below uses the rounded values.
+# The isomerization should rise with pressure at every temperature (more collisions both activate
+# CH3C(OH)CH and stabilize the hot acetonyl), and the surface does. Fitted separately, the pressures
+# keep that order except at 300 K between 10 and 100 bar (by 0.2 decades). So the final fit is made
+# with all pressures together, adding a penalty wherever k at one pressure falls below k at the next
+# lower pressure, or rises above k∞, on a fine grid over 300–2500 K; it changes the fits very little.
+#
+# The parameters are then rounded as they would be written in Chemkin (A to 3 significant figures,
+# n to 3 decimals, Ea to 1 cal/mol), and everything below uses the rounded values.
 
 # %%
-T_MONO = np.linspace(300.0, 2500.0, 120)
+TWO_TERMS = {1.0, 10.0, 100.0}
+N_MAX = 12.0
+LOWER, UPPER = [-200.0, -N_MAX, -2.0e4], [250.0, N_MAX, 1.5e5]
+T_MONO = np.linspace(300.0, 2500.0, 150)
+LOG10_KINF_MONO = surface_log10_kinf(P_SURF, T_MONO)
 
 
-def log10_arrhenius(c, T):
-    lnA, n, Ea = c
-    return (lnA + n * np.log(T) - Ea / (R * T)) / LN10
+def log10_k_terms(c, T):
+    """log10 of a sum of modified Arrhenius terms; c = (ln A, n, Ea) for each term, flattened."""
+    return np.logaddexp.reduce([lnA + n * np.log(T) - Ea / (R * T) for lnA, n, Ea in np.reshape(c, (-1, 3))],
+                               axis=0) / LN10
 
 
-initial = []
-for P in P_BAR:
+def fit_one_pressure(P):
+    """(fit with this pressure's number of terms, one-term fit), each as flattened (ln A, n, Ea)."""
     y, s, _ = TARGETS[P]
     X = np.column_stack([np.ones_like(T_GRID), np.log(T_GRID), -1 / (R * T_GRID)])
     w = 1 / (s * LN10)
     c, *_ = np.linalg.lstsq(X * w[:, None], y * LN10 * w, rcond=None)
-    initial.append(c)
+    eps = 1e-6
+    one = least_squares(lambda c: (log10_k_terms(c, T_GRID) - y) / s,
+                        np.clip(c, np.array(LOWER) + eps, np.array(UPPER) - eps), bounds=(LOWER, UPPER),
+                        x_scale=[1.0, 0.5, 1000.0])
+    if P not in TWO_TERMS:
+        return one.x, one.x
+    best = None
+    lnA, n, Ea = one.x
+    for second in ([lnA - 10, 0.0, 0.3 * Ea], [-30.0, 10.0, 0.0], [0.0, 3.0, 1.0e4], [20.0, -3.0, 2.5e4]):
+        start = np.clip([lnA, n, Ea, *second], np.array(LOWER * 2) + eps, np.array(UPPER * 2) - eps)
+        r = least_squares(lambda c: (log10_k_terms(c, T_GRID) - y) / s, start, bounds=(LOWER * 2, UPPER * 2),
+                          x_scale=[1.0, 0.5, 1000.0] * 2, max_nfev=20000)
+        if best is None or r.cost < best.cost:
+            best = r
+    return best.x, one.x
 
 
-def fit_residuals(x, w_monotonic=30.0):
-    C = x.reshape(len(P_BAR), 3)
-    r = [(log10_arrhenius(c, T_GRID) - TARGETS[P][0]) / TARGETS[P][1] for c, P in zip(C, P_BAR)]
-    r += [w_monotonic * np.minimum(0.0, log10_arrhenius(b, T_MONO) - log10_arrhenius(a, T_MONO))
-          for a, b in zip(C[:-1], C[1:])]
+separate = {P: fit_one_pressure(P) for P in P_BAR}
+sizes = [len(separate[P][0]) for P in P_BAR]
+bounds = (np.concatenate([LOWER * (n // 3) for n in sizes]), np.concatenate([UPPER * (n // 3) for n in sizes]))
+
+
+def split(x):
+    return np.split(x, np.cumsum(sizes)[:-1])
+
+
+def joint_residuals(x, w_monotonic=30.0):
+    cs = split(x)
+    r = [(log10_k_terms(c, T_GRID) - TARGETS[P][0]) / TARGETS[P][1] for c, P in zip(cs, P_BAR)]
+    r += [w_monotonic * np.minimum(0.0, log10_k_terms(b, T_MONO) - log10_k_terms(a, T_MONO))
+          for a, b in zip(cs[:-1], cs[1:])]
+    r += [w_monotonic * np.maximum(0.0, log10_k_terms(c, T_MONO) - LOG10_KINF_MONO) for c in cs]
     return np.concatenate(r)
 
 
-solution = least_squares(fit_residuals, np.ravel(initial), x_scale=np.tile([1.0, 0.5, 1000.0], len(P_BAR)))
-REFIT = {}
-for P, (lnA, n, Ea) in zip(P_BAR, solution.x.reshape(len(P_BAR), 3)):
-    REFIT[P] = (float(f"{np.exp(lnA):.3g}"), round(n, 3), round(Ea))
+x0 = np.concatenate([separate[P][0] for P in P_BAR])
+solution = least_squares(joint_residuals, np.clip(x0, bounds[0] + 1e-6, bounds[1] - 1e-6), bounds=bounds,
+                         x_scale=np.tile([1.0, 0.5, 1000.0], len(x0) // 3), max_nfev=20000)
+
+
+def rounded(c):
+    return [(float(f"{np.exp(lnA):.3g}"), round(float(n), 3), round(float(Ea))) for lnA, n, Ea in np.reshape(c, (-1, 3))]
+
+
+def log10_k_rounded(terms, T):
+    return log10_k_terms([(np.log(A), n, Ea) for A, n, Ea in terms], T)
+
+
+REFIT = {P: rounded(c) for P, c in zip(P_BAR, split(solution.x))}
+SINGLE_1ATM = rounded(separate[1.0][1])[0]  # one-term fit at 1 bar, for the Chemkin reaction line
 
 T_dense = np.linspace(300.0, 2500.0, 2000)
-L = {P: log10_arrhenius((np.log(A), n, Ea), T_dense) for P, (A, n, Ea) in REFIT.items()}
-print("  P (bar)        A         n        Ea    worst error at table points   error at 300 K")
-for P, (A, n, Ea) in REFIT.items():
+L = {P: log10_k_rounded(REFIT[P], T_dense) for P in P_BAR}
+print(f"{'P (bar)':>8}  {'terms: A, n, Ea':58s} {'worst vs table':>14} {'300 K vs surface':>17}")
+for P in P_BAR:
     y, s, src = TARGETS[P]
-    e = log10_arrhenius((np.log(A), n, Ea), T_GRID) - y
+    e = log10_k_rounded(REFIT[P], T_GRID) - y
     tab = np.array([x == "table" for x in src])
     worst = f"{10 ** e[tab][np.argmax(np.abs(e[tab]))]:.2f}x" if tab.any() else "(none)"
-    print(f"{P:9g}  {A:10.3e} {n:8.3f} {Ea:8d}    {worst:>12}                 {10 ** e[0]:.2g}x")
+    terms = "; ".join(f"{A:.2e} {n:.2f} {Ea}" for A, n, Ea in REFIT[P])
+    print(f"{P:8g}  {terms:58s} {worst:>14} {10 ** e[0]:16.2f}x")
 steps = [np.min(L[b] - L[a]) for a, b in zip(P_BAR[:-1], P_BAR[1:])]
 print(f"Smallest log10 k(P_next) / k(P) over 300-2500 K: {min(steps):+.3f}")
 print(f"Largest log10 k / k_inf over 300-2500 K: "
       f"{max(np.max(L[P] - surface_log10_kinf(P_SURF, T_dense)) for P in P_BAR):+.2f}")
+print(f"Largest |log10 (fit / surface)| over 300-2500 K: "
+      f"{max(np.max(np.abs(L[P] - surface(P_SURF, T_dense, np.full_like(T_dense, P))[0])) for P in P_BAR):.2f}")
+print(f"Single 1 atm expression for the reaction line: {SINGLE_1ATM}; worst error vs the 1 bar PLOG over "
+      f"300-2500 K: {10 ** np.max(np.abs(log10_k_rounded([SINGLE_1ATM], T_dense) - L[1.0])):.1f}x")
 
 # %% [markdown]
-# The fits follow the trustworthy table values to within the errors printed above, and they are
-# positive, below k∞ and monotonic in pressure (to within rounding) everywhere in 300–2500 K. At
-# 300 K they are 1–2 decades below the surface at 0.01–100 bar, where k is at most about 10⁻⁸ s⁻¹:
-# the error is on the slow side, and slow enough not to matter.
+# The fits are positive, below k∞ and monotonic in pressure (to within rounding) everywhere in
+# 300–2500 K, they follow the trustworthy table values to within the errors printed above, and they
+# follow the surface, including its low-temperature curvature, to within the factor printed.
 #
 # ## The refit compared with the table
 #
-# Same layout as the figures above, with the refit (single modified Arrhenius per pressure, fitted
-# over 300–2500 K) in place of the supplement's fits.
+# Same layout as the figures above, with the refit (fitted over 300–2500 K) in place of the
+# supplement's fits.
 
 # %%
 ATM = {P: P * ATM_PER_BAR for P in P_BAR}
-refit_plog = {"terms": {ATM[P]: [REFIT[P]] for P in P_BAR},
+refit_plog = {"terms": {ATM[P]: REFIT[P] for P in P_BAR},
               "fit": {ATM[P]: (300.0, 2500.0, np.nan, np.nan) for P in P_BAR}}
 plot_reaction("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$: refit", "ZM2015_CH3COHCH_CH3COCH2_refit.png",
               plog=refit_plog)
+plot_pressure_dependence("CH3C(OH)CH=CH3C(O)CH2", "CH$_3$C(OH)CH ⇌ CH$_3$C(O)CH$_2$: refit",
+                         "ZM2015_CH3COHCH_CH3COCH2_refit_vsP.png",
+                         plog=refit_plog)
 
 # %% [markdown]
 # ## Proposed Chemkin entry
 #
 # Pressures as in ThInK (atm, 3 significant figures), except 100 Torr, which ThInK writes as
-# 1.37E-01 and the supplement as 1.313E-01. The reaction line repeats the 1 atm (0.987 atm)
-# expression, ThInK's convention for its single 1 atm expression.
+# 1.37E-01 and the supplement as 1.313E-01. Two lines at one pressure are summed. The reaction line
+# is ThInK's single expression for the 1 atm rate; here it is the one-term fit at 1 bar (0.987 atm).
 
 # %%
-lines = [f"CH3C(OH)CH=CH3C(O)CH2   {REFIT[1.0][0]:10.2E} {REFIT[1.0][1]:8.3f} {REFIT[1.0][2]:7d}"]
+lines = [f"CH3C(OH)CH=CH3C(O)CH2   {SINGLE_1ATM[0]:10.2E} {SINGLE_1ATM[1]:8.3f} {SINGLE_1ATM[2]:7d}"]
 for P in P_BAR:
-    A, n, Ea = REFIT[P]
-    lines.append(f"  PLOG/ {ATM[P]:9.2E} {A:12.2E} {n:9.3f} {Ea:9d}/")
+    for A, n, Ea in REFIT[P]:
+        lines.append(f"  PLOG/ {ATM[P]:9.2E} {A:12.2E} {n:9.3f} {Ea:9d}/")
 lines.append("! J Zador, JA Miller, PCI 35:181 (2015); refit to the paper's tabulated rates (mmc2.xlsx)")
-lines.append("! with one modified Arrhenius per pressure, valid 300-2500 K (see plot_ZadorMiller2015_rates.ipynb).")
+lines.append("! with one or two modified Arrhenius terms per pressure, valid 300-2500 K")
+lines.append("! (see plot_ZadorMiller2015_rates.ipynb).")
 print("\n".join(lines))
