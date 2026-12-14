@@ -35,9 +35,8 @@
 # one expression twice, and one reaction has physically odd parameters. These problems are in the
 # paper's fits, not ThInK's transcription.
 #
-# The supplement files are not in git; they are expected in `zador-miller-2015/supplements/`
-# next to this notebook. Running this (as a notebook or with `python`) also writes the figures as
-# PNG files next to it.
+# The supplement files are not in git; they are expected in `supplements/` next to this notebook.
+# Running this (as a notebook or with `python`) also writes the figures as PNG files next to it.
 
 # %%
 import csv
@@ -55,7 +54,7 @@ R = 1.987204  # cal/(mol*K)
 NA = 6.02214076e23
 ATM_PER_BAR = 1 / 1.01325
 HERE = Path(__file__).parent if "__file__" in globals() else Path.cwd()
-SUPP = HERE / "zador-miller-2015" / "supplements"
+SUPP = HERE / "supplements"
 CHEMKIN = SUPP / "1-s2.0-S1540748914001060-mmc3.txt"
 TABLE = SUPP / "1-s2.0-S1540748914001060-mmc2.xlsx"
 
@@ -880,7 +879,7 @@ The published PLOG fits use extreme parameters and are poor (stated maximum erro
 100 Torr). Refit to the paper's tabulated master-equation rates (mmc2.xlsx), using a smooth
 surface to fill missing and suspect values, with one or two modified Arrhenius terms (positive A)
 per pressure, fitted jointly so that k rises with pressure and stays below k_inf. Valid 300-2500 K.
-See testing/think/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+See testing/think/zador-miller-2015/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
 """))
 
 # %% [markdown]
@@ -1006,7 +1005,7 @@ The published 0.1 bar (0.0987 atm) fit went negative at 306-370 K, and the 0.133
 0.131 atm) fit was one expression written twice (stated errors 25% mean, 66% max). Both were
 refit to the paper's tabulated master-equation rates (mmc2.xlsx) over 300-1100 K, each as two
 modified Arrhenius terms with positive A (errors under 3%). Other pressures as published.
-See testing/think/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+See testing/think/zador-miller-2015/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
 """))
 
 # %% [markdown]
