@@ -8,7 +8,7 @@
 #       format_version: '1.3'
 #       jupytext_version: 1.19.3
 #   kernelspec:
-#     display_name: py313
+#     display_name: rmg_env18
 #     language: python
 #     name: python3
 # ---
