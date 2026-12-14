@@ -3584,8 +3584,17 @@ entry(
     index = 445,
     label = "CH3C(OH)CH <=> CH2CO + CH3",
     degeneracy = 1.0,
-    kinetics = PDepArrhenius(pressures=([0.000987,0.00987,0.0987,0.131,0.987,9.87,98.7],'atm'), arrhenius=[MultiArrhenius(arrhenius=[Arrhenius(A=(-6.13e+21,'s^-1'), n=-4.41, Ea=(23590,'cal/mol'), T0=(1,'K')), Arrhenius(A=(9.32e+11,'s^-1'), n=-1.09, Ea=(21380,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.1e+24,'s^-1'), n=-4.45, Ea=(30460,'cal/mol'), T0=(1,'K')), Arrhenius(A=(4.55,'s^-1'), n=-10.09, Ea=(-22120,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(-1.61e+24,'s^-1'), n=-4.59, Ea=(27290,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.67e+14,'s^-1'), n=-1.22, Ea=(25040,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.86e+19,'s^-1'), n=-2.78, Ea=(29820,'cal/mol'), T0=(1,'K')), Arrhenius(A=(3.86e+19,'s^-1'), n=-2.78, Ea=(29820,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.88e+45,'s^-1'), n=-10.25, Ea=(43340,'cal/mol'), T0=(1,'K')), Arrhenius(A=(3.67e+21,'s^-1'), n=-3.65, Ea=(29870,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(1.17e+41,'s^-1'), n=-8.56, Ea=(44710,'cal/mol'), T0=(1,'K')), Arrhenius(A=(5.81e+15,'s^-1'), n=-1.66, Ea=(29940,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(6.8e+31,'s^-1'), n=-5.55, Ea=(44620,'cal/mol'), T0=(1,'K')), Arrhenius(A=(231000,'s^-1'), n=1.67, Ea=(28360,'cal/mol'), T0=(1,'K'))])]),
+    kinetics = PDepArrhenius(pressures=([0.000987,0.00987,0.0987,0.131,0.987,9.87,98.7],'atm'), arrhenius=[MultiArrhenius(arrhenius=[Arrhenius(A=(-6.13e+21,'s^-1'), n=-4.41, Ea=(23590,'cal/mol'), T0=(1,'K')), Arrhenius(A=(9.32e+11,'s^-1'), n=-1.09, Ea=(21380,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.1e+24,'s^-1'), n=-4.45, Ea=(30460,'cal/mol'), T0=(1,'K')), Arrhenius(A=(4.55,'s^-1'), n=-10.09, Ea=(-22120,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.77e+48,'s^-1'), n=-11.473, Ea=(42298,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.68e+20,'s^-1'), n=-3.747, Ea=(27568,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(1.83e+48,'s^-1'), n=-11.338, Ea=(42421,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.3e+21,'s^-1'), n=-3.79, Ea=(27916,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(3.88e+45,'s^-1'), n=-10.25, Ea=(43340,'cal/mol'), T0=(1,'K')), Arrhenius(A=(3.67e+21,'s^-1'), n=-3.65, Ea=(29870,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(1.17e+41,'s^-1'), n=-8.56, Ea=(44710,'cal/mol'), T0=(1,'K')), Arrhenius(A=(5.81e+15,'s^-1'), n=-1.66, Ea=(29940,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(6.8e+31,'s^-1'), n=-5.55, Ea=(44620,'cal/mol'), T0=(1,'K')), Arrhenius(A=(231000,'s^-1'), n=1.67, Ea=(28360,'cal/mol'), T0=(1,'K'))])]),
     shortDesc = """The chemkin file reaction is CH3C(OH)CH <=> CH2CO + CH3""",
+    longDesc = """
+J. Zador, J. A. Miller, Proc. Combust. Inst. 35, 181-188 (2015), doi:10.1016/j.proci.2014.05.103,
+as in ThInK 1.0 (Klippenstein et al., Combust. Flame 282, 114501, 2025), with two pressures refit.
+The published 0.1 bar (0.0987 atm) fit went negative at 306-370 K, and the 0.133 bar (100 Torr,
+0.131 atm) fit was one expression written twice (stated errors 25% mean, 66% max). Both were
+refit to the paper's tabulated master-equation rates (mmc2.xlsx) over 300-1100 K, each as two
+modified Arrhenius terms with positive A (errors under 3%). Other pressures as published.
+See testing/think/zador-miller-2015/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+""",
 )
 
 entry(
@@ -5987,7 +5996,7 @@ cm^3/(mol*s) (x 6.022e23):
 
 The paper states its fits are accurate for 250-2500 K. ThInK's single-expression 1 atm line
 (2.88e53 T^-12.51 exp(-16853/RT)) reproduces the uncorrected PLOG, not the paper.
-See testing/think/plot_CH3CCH_H_rate.ipynb on RMG-Py branch think_nora.
+See testing/think/miller-2008/plot_CH3CCH_H_rate.ipynb on RMG-Py branch think_nora.
 """,
 )
 
@@ -6342,8 +6351,17 @@ entry(
     index = 786,
     label = "CH3C(OH)CH <=> CH3C(O)CH2",
     degeneracy = 1.0,
-    kinetics = PDepArrhenius(pressures=([0.000987,0.00987,0.0987,0.137,0.987,9.87,98.7],'atm'), arrhenius=[MultiArrhenius(arrhenius=[Arrhenius(A=(34.7,'s^-1'), n=0, Ea=(7218,'cal/mol'), T0=(1,'K')), Arrhenius(A=(0,'s^-1'), n=0, Ea=(0,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(7.41e-39,'s^-1'), n=10.61, Ea=(-24800,'cal/mol'), T0=(1,'K')), Arrhenius(A=(0,'s^-1'), n=0, Ea=(0,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(1.53e+114,'s^-1'), n=-32.93, Ea=(60850,'cal/mol'), T0=(1,'K')), Arrhenius(A=(0,'s^-1'), n=0, Ea=(0,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(7.46e-127,'s^-1'), n=40.81, Ea=(-32720,'cal/mol'), T0=(1,'K')), Arrhenius(A=(9.9e-161,'s^-1'), n=21.1, Ea=(-154900,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(4.59e+67,'s^-1'), n=-17.76, Ea=(47730,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.7e+37,'s^-1'), n=-16.07, Ea=(-964,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(1.54e-102,'s^-1'), n=26.07, Ea=(-55040,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.06e+47,'s^-1'), n=-10.91, Ea=(42080,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(4.07e+51,'s^-1'), n=-11.66, Ea=(50020,'cal/mol'), T0=(1,'K')), Arrhenius(A=(4.93e+26,'s^-1'), n=-4.92, Ea=(32250,'cal/mol'), T0=(1,'K'))])]),
+    kinetics = PDepArrhenius(pressures=([0.000987,0.00987,0.0987,0.131,0.987,9.87,98.7],'atm'), arrhenius=[Arrhenius(A=(3.61e+41,'s^-1'), n=-12, Ea=(30866,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.61e+41,'s^-1'), n=-11.257, Ea=(31720,'cal/mol'), T0=(1,'K')), Arrhenius(A=(8.02e+38,'s^-1'), n=-9.953, Ea=(31965,'cal/mol'), T0=(1,'K')), Arrhenius(A=(8.21e+38,'s^-1'), n=-9.874, Ea=(32166,'cal/mol'), T0=(1,'K')), MultiArrhenius(arrhenius=[Arrhenius(A=(2.21e+48,'s^-1'), n=-12, Ea=(39415,'cal/mol'), T0=(1,'K')), Arrhenius(A=(4.19e+44,'s^-1'), n=-12, Ea=(32098,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(4.47e+50,'s^-1'), n=-12, Ea=(43831,'cal/mol'), T0=(1,'K')), Arrhenius(A=(6.07e+45,'s^-1'), n=-12, Ea=(33682,'cal/mol'), T0=(1,'K'))]), MultiArrhenius(arrhenius=[Arrhenius(A=(7.4e+45,'s^-1'), n=-10.041, Ea=(45844,'cal/mol'), T0=(1,'K')), Arrhenius(A=(1.11e+20,'s^-1'), n=-3.13, Ea=(28515,'cal/mol'), T0=(1,'K'))])]),
     shortDesc = """The chemkin file reaction is CH3C(OH)CH <=> CH3C(O)CH2""",
+    longDesc = """
+J. Zador, J. A. Miller, Proc. Combust. Inst. 35, 181-188 (2015), doi:10.1016/j.proci.2014.05.103,
+as in ThInK 1.0 (Klippenstein et al., Combust. Flame 282, 114501, 2025), refit.
+The published PLOG fits use extreme parameters and are poor (stated maximum error 18,942% at
+100 Torr). Refit to the paper's tabulated master-equation rates (mmc2.xlsx), using a smooth
+surface to fill missing and suspect values, with one or two modified Arrhenius terms (positive A)
+per pressure, fitted jointly so that k rises with pressure and stays below k_inf. Valid 300-2500 K.
+See testing/think/zador-miller-2015/plot_ZadorMiller2015_rates.ipynb in RMG-Py.
+""",
 )
 
 entry(
